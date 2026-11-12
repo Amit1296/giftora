@@ -1187,6 +1187,7 @@ body.announce-visible .navbar:not(.scrolled) {
 .eggless-truffle-slide .pb-cta { background: #f59e0b; color: #2b1a1a; box-shadow: 0 12px 28px rgba(245,158,11,0.30); }
 .eggless-truffle-slide .premium-banner:hover .pb-cta { box-shadow: 0 16px 34px rgba(245,158,11,0.40); }
 .eggless-truffle-slide .pb-logo { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); opacity: 0.95; }
+.anniv-slide .pb-code { white-space: nowrap; }
 
 @media (max-width: 820px) {
   .premium-banner { padding: 26px 22px; gap: 20px; border-radius: 18px; transform: none !important; }
