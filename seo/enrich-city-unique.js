@@ -27,12 +27,19 @@
  * data/products.json, areas/pincodes/SLA from the data files above, payment
  * and WhatsApp wording copied from existing site copy).
  *
+ * Per-city overrides: a city entry in seo/city-data.json may also carry
+ *   "localGuide": ["<p>…</p>", …]  trusted HTML paragraphs for this city only
+ *   "localFaqs":  [{"q":"…","a":"…"}, …]  plain-text FAQs for this city only
+ * Durgapur uses both to carry hand-authored, city-specific copy. Cities
+ * without the fields keep the deterministic template output.
+ *
  * Idempotent - marker regions are replaced, never duplicated. Safe to re-run
  * after seo/add-cities.js or seo/enrich-cities.js.
  *
  * Usage:
  *   node seo/enrich-city-unique.js            # rewrite all city pages
  *   node seo/enrich-city-unique.js --check    # verify only (exit 1 on drift)
+ *   node seo/enrich-city-unique.js --only=durgapur  # rewrite one city only
  *
  * NOTE: if seo/add-cities.js ever generates NEW cities, re-run this script
  * afterwards (same rule as seo/dedup-city-copy.js).
@@ -46,6 +53,10 @@ const CITY_DATA = path.join(__dirname, "city-data.json");
 const PINCODES = path.join(ROOT, "data", "pincodes.json");
 
 const CHECK_ONLY = process.argv.includes("--check");
+const ONLY_ARG = process.argv.find(function (a) {
+  return a.indexOf("--only=") === 0;
+});
+const ONLY = ONLY_ARG ? new Set(ONLY_ARG.slice(7).split(",").map(function (s) { return s.trim(); }).filter(Boolean)) : null;
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -221,6 +232,13 @@ const PARA_LOGISTICS = [
 // ---------------------------------------------------------------- FAQs
 
 function extraFaqs(c, p) {
+  // Hand-authored override: seo/city-data.json may carry a per-city localFaqs
+  // array so the generated block is not template-derived for that city.
+  if (Array.isArray(c.localFaqs) && c.localFaqs.length) {
+    return c.localFaqs.map(function (f) {
+      return { q: String(f.q), a: String(f.a) };
+    });
+  }
   const last = area(c, c.areas.length - 1);
   const secondLast = area(c, c.areas.length - 2);
   const w = c.zone === "ncr" ? "the same evening" : c.slaText || "within 48 hours";
@@ -256,11 +274,16 @@ function extraFaqs(c, p) {
 
 function localBlock(c, p) {
   const h = hash(c.slug);
-  const paras = [];
-  paras.push(PARA_COVERAGE[pickIdx(h, 0, PARA_COVERAGE.length)](c, p));
-  paras.push(PARA_GIFTS[pickIdx(h, 1, PARA_GIFTS.length)](c, p));
-  const logPara = PARA_LOGISTICS[pickIdx(h, 2, PARA_LOGISTICS.length)](c, p);
-  if (logPara) paras.push(logPara);
+  // Hand-authored override: seo/city-data.json may carry a per-city localGuide
+  // paragraph array (trusted HTML) that replaces the template paragraphs.
+  const paras =
+    Array.isArray(c.localGuide) && c.localGuide.length
+      ? c.localGuide.slice()
+      : [
+          PARA_COVERAGE[pickIdx(h, 0, PARA_COVERAGE.length)](c, p),
+          PARA_GIFTS[pickIdx(h, 1, PARA_GIFTS.length)](c, p),
+          PARA_LOGISTICS[pickIdx(h, 2, PARA_LOGISTICS.length)](c, p),
+        ].filter(Boolean);
 
   const lines = [];
   lines.push("<!-- CITY-LOCAL-START -->");
@@ -409,6 +432,7 @@ function main() {
   const problems = [];
 
   for (const c of cities) {
+    if (ONLY && !ONLY.has(c.slug)) continue;
     const file = path.join(ROOT, "gift-delivery-" + c.slug + ".html");
     if (!fs.existsSync(file)) {
       problems.push(c.slug + ": page file missing");
