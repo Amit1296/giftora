@@ -124,8 +124,8 @@ node seo/check-schema.js          # re-verify -> should be exit 0
 ## Pre-deploy gate — runs on every push
 
 `node seo/pre-deploy-check.js` is wired as a **pre-push hook** (`hooks/pre-push`)
-and must pass before any push is accepted. It re-checks the four bug classes
-that have previously hit the live site:
+and must pass before any push is accepted. It re-checks the bug classes that
+have previously hit the live site:
 
 | # | Check | Catches |
 |---|-------|---------|
@@ -133,6 +133,23 @@ that have previously hit the live site:
 | 2 | `#products/*.html` count == `js/product-pages.js` == `data/products.json`, every slug has a page on disk | catalog drift between Postgres and the repo |
 | 3 | No forbidden files staged or in the pushed range (`data/backups/`, `previews/`, `artifacts/`, `*.exe`/`*.ps1`, credential scripts). `js/products.js` is allowed — it is intentionally tracked | committing secret/scratch files |
 | 4 | Delegates to `seo/check-schema.js` | invalid/truncated structured data |
+| 5 | Every sitemap page has internal inbound links; `robots.txt` does not block all; no sitemap page is `noindex`; `server.js` sends no `X-Robots-Tag: noindex`; no still-live page is dropped from the sitemap | sitewide deindexing |
+| 6 | Delegates to `seo/refresh-sitemap-lastmod.js --check` | stale `<lastmod>` dates (Google sees no freshness signal) |
+
+### Sitemap lastmod freshness
+
+Each `<lastmod>` must be the page file's last git commit date (uncommitted page
+edits count as today). Run the refresh before the gate on every release:
+
+```bash
+node seo/refresh-sitemap-lastmod.js          # rewrite sitemap.xml lastmod lines only
+node seo/refresh-sitemap-lastmod.js --dry    # preview the dates
+node seo/refresh-sitemap-lastmod.js --check  # exit 1 if any date is stale
+```
+
+The script touches only `<lastmod>` values, never titles/meta/URLs, and it is
+also what the `[7/7]` gate section runs. On a shallow clone the gate warns and
+skips instead of failing, because full history is needed to resolve dates.
 
 Skip it once with `GIFTORA_SKIP_CHECK=1 git push`. Install into any clone with
 `git config core.hooksPath hooks`.

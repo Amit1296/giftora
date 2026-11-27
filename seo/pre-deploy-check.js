@@ -19,6 +19,9 @@
  *                              robots "noindex" meta, server.js must not send a
  *                              noindex X-Robots-Tag, and the sitemap may never drop a
  *                              page that is still live on disk.
+ *  6. Stale lastmod dates       (every page same date = no freshness signal) -> each
+ *                              <lastmod> must match the page file's last git commit;
+ *                              delegates to seo/refresh-sitemap-lastmod.js --check.
  *
  * Exit codes: 0 = OK, 1 = FAIL (block the push).
  *
@@ -331,6 +334,28 @@ function checkSitemapShrink(locs) {
   }
 }
 
+// ---- [7] Sitemap freshness ----
+function checkSitemapFreshness() {
+  if (NO_GIT) return "skipped (--no-git)";
+  if (!fs.existsSync(path.join(ROOT, "seo", "refresh-sitemap-lastmod.js"))) {
+    warn("seo/refresh-sitemap-lastmod.js missing; lastmod freshness check skipped");
+    return "skipped (script missing)";
+  }
+  const shallow = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" });
+  if (shallow.status === 0 && (shallow.stdout || "").trim() === "true") {
+    warn("shallow git clone — lastmod dates cannot be verified; run node seo/refresh-sitemap-lastmod.js from a full clone before deploying");
+    return "skipped (shallow clone)";
+  }
+  const r = spawnSync(process.execPath, [path.join("seo", "refresh-sitemap-lastmod.js"), "--check"], { cwd: ROOT, encoding: "utf8" });
+  if (r.status !== 0) {
+    process.stdout.write(r.stdout || "");
+    process.stderr.write(r.stderr || "");
+    fail("sitemap lastmod dates are stale vs git history — run node seo/refresh-sitemap-lastmod.js");
+    return "";
+  }
+  return "";
+}
+
 // ---- Run ----
 console.log("Pre-deploy check — " + SITE_URL);
 console.log("------------------------------------------------------------------");
@@ -338,40 +363,45 @@ function sectionStatus(beforeCount, note) {
   return failures.length > beforeCount ? "FAILED" + (note ? " " + note : "") : "ok";
 }
 
-console.log("  [1/6] sitemap integrity  ");
+console.log("  [1/7] sitemap integrity  ");
 let before = failures.length;
 const sitemapLocs = parseSiteMap();
 const sitemapProductLocs = checkSitemap(sitemapLocs);
 const s1 = failures.length > before;
 console.log("        " + sectionStatus(before) + (sitemapLocs ? `  (${sitemapLocs.length} URLs, ${sitemapProductLocs} products)` : ""));
 
-console.log("  [2/6] catalog sync       ");
+console.log("  [2/7] catalog sync       ");
 before = failures.length;
 checkCatalog(sitemapProductLocs);
 console.log("        " + sectionStatus(before, s1 ? "(blocked — sitemap invalid)" : "(re-run node seo/sync-from-server.js)"));
 
-console.log("  [3/6] internal links    ");
+console.log("  [3/7] internal links    ");
 before = failures.length;
 const linkStats = checkInternalLinks(sitemapLocs);
 console.log("        " + sectionStatus(before) + `  (${linkStats.linksChecked} links across ${linkStats.pagesChecked} pages, ${linkStats.orphanCount} orphans)`);
 
-console.log("  [4/6] staged/pushed files");
+console.log("  [4/7] staged/pushed files");
 before = failures.length;
 checkStagedFiles();
 console.log("        " + sectionStatus(before));
 
-console.log("  [5/6] structured data    ");
+console.log("  [5/7] structured data    ");
 before = failures.length;
 checkSchema();
 console.log("        " + sectionStatus(before));
 
-console.log("  [6/6] deindex guards     ");
+console.log("  [6/7] deindex guards     ");
 before = failures.length;
 checkRobots();
 checkNoindexPages(sitemapLocs);
 checkServerNoindexHeader();
 checkSitemapShrink(sitemapLocs);
 console.log("        " + sectionStatus(before));
+
+console.log("  [7/7] sitemap freshness  ");
+before = failures.length;
+const freshNote = checkSitemapFreshness();
+console.log("        " + sectionStatus(before) + (freshNote ? "  " + freshNote : ""));
 
 if (warnings.length) {
   console.log("\nWARNINGS:");
