@@ -1,0 +1,402 @@
+[
+  {
+    "slug": "agra",
+    "name": "Agra"
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad"
+  },
+  {
+    "slug": "ajmer",
+    "name": "Ajmer"
+  },
+  {
+    "slug": "ambala",
+    "name": "Ambala"
+  },
+  {
+    "slug": "amravati",
+    "name": "Amravati"
+  },
+  {
+    "slug": "amritsar",
+    "name": "Amritsar"
+  },
+  {
+    "slug": "asansol",
+    "name": "Asansol"
+  },
+  {
+    "slug": "aurangabad",
+    "name": "Aurangabad"
+  },
+  {
+    "slug": "bareilly",
+    "name": "Bareilly"
+  },
+  {
+    "slug": "belagavi",
+    "name": "Belagavi"
+  },
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru"
+  },
+  {
+    "slug": "berhampur",
+    "name": "Berhampur"
+  },
+  {
+    "slug": "bhilai",
+    "name": "Bhilai"
+  },
+  {
+    "slug": "bhopal",
+    "name": "Bhopal"
+  },
+  {
+    "slug": "bhubaneswar",
+    "name": "Bhubaneswar"
+  },
+  {
+    "slug": "bikaner",
+    "name": "Bikaner"
+  },
+  {
+    "slug": "chandigarh",
+    "name": "Chandigarh"
+  },
+  {
+    "slug": "chennai",
+    "name": "Chennai"
+  },
+  {
+    "slug": "coimbatore",
+    "name": "Coimbatore"
+  },
+  {
+    "slug": "cuttack",
+    "name": "Cuttack"
+  },
+  {
+    "slug": "dehradun",
+    "name": "Dehradun"
+  },
+  {
+    "slug": "delhi",
+    "name": "Delhi"
+  },
+  {
+    "slug": "delhi-ncr",
+    "name": "Delhi NCR"
+  },
+  {
+    "slug": "dhanbad",
+    "name": "Dhanbad"
+  },
+  {
+    "slug": "durgapur",
+    "name": "Durgapur"
+  },
+  {
+    "slug": "erode",
+    "name": "Erode"
+  },
+  {
+    "slug": "faridabad",
+    "name": "Faridabad"
+  },
+  {
+    "slug": "gaya",
+    "name": "Gaya"
+  },
+  {
+    "slug": "ghaziabad",
+    "name": "Ghaziabad"
+  },
+  {
+    "slug": "gorakhpur",
+    "name": "Gorakhpur"
+  },
+  {
+    "slug": "guntur",
+    "name": "Guntur"
+  },
+  {
+    "slug": "gurugram",
+    "name": "Gurugram"
+  },
+  {
+    "slug": "guwahati",
+    "name": "Guwahati"
+  },
+  {
+    "slug": "gwalior",
+    "name": "Gwalior"
+  },
+  {
+    "slug": "haridwar",
+    "name": "Haridwar"
+  },
+  {
+    "slug": "hubballi",
+    "name": "Hubballi"
+  },
+  {
+    "slug": "hyderabad",
+    "name": "Hyderabad"
+  },
+  {
+    "slug": "indore",
+    "name": "Indore"
+  },
+  {
+    "slug": "jabalpur",
+    "name": "Jabalpur"
+  },
+  {
+    "slug": "jaipur",
+    "name": "Jaipur"
+  },
+  {
+    "slug": "jalandhar",
+    "name": "Jalandhar"
+  },
+  {
+    "slug": "jammu",
+    "name": "Jammu"
+  },
+  {
+    "slug": "jamnagar",
+    "name": "Jamnagar"
+  },
+  {
+    "slug": "jamshedpur",
+    "name": "Jamshedpur"
+  },
+  {
+    "slug": "jhansi",
+    "name": "Jhansi"
+  },
+  {
+    "slug": "jodhpur",
+    "name": "Jodhpur"
+  },
+  {
+    "slug": "kanpur",
+    "name": "Kanpur"
+  },
+  {
+    "slug": "kochi",
+    "name": "Kochi"
+  },
+  {
+    "slug": "kolhapur",
+    "name": "Kolhapur"
+  },
+  {
+    "slug": "kolkata",
+    "name": "Kolkata"
+  },
+  {
+    "slug": "kollam",
+    "name": "Kollam"
+  },
+  {
+    "slug": "kota",
+    "name": "Kota"
+  },
+  {
+    "slug": "kozhikode",
+    "name": "Kozhikode"
+  },
+  {
+    "slug": "lucknow",
+    "name": "Lucknow"
+  },
+  {
+    "slug": "ludhiana",
+    "name": "Ludhiana"
+  },
+  {
+    "slug": "madurai",
+    "name": "Madurai"
+  },
+  {
+    "slug": "mangaluru",
+    "name": "Mangaluru"
+  },
+  {
+    "slug": "mathura",
+    "name": "Mathura"
+  },
+  {
+    "slug": "meerut",
+    "name": "Meerut"
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai"
+  },
+  {
+    "slug": "mysuru",
+    "name": "Mysuru"
+  },
+  {
+    "slug": "nagpur",
+    "name": "Nagpur"
+  },
+  {
+    "slug": "nashik",
+    "name": "Nashik"
+  },
+  {
+    "slug": "nellore",
+    "name": "Nellore"
+  },
+  {
+    "slug": "noida",
+    "name": "Noida"
+  },
+  {
+    "slug": "panaji",
+    "name": "Panaji"
+  },
+  {
+    "slug": "panipat",
+    "name": "Panipat"
+  },
+  {
+    "slug": "patiala",
+    "name": "Patiala"
+  },
+  {
+    "slug": "patna",
+    "name": "Patna"
+  },
+  {
+    "slug": "prayagraj",
+    "name": "Prayagraj"
+  },
+  {
+    "slug": "puducherry",
+    "name": "Puducherry"
+  },
+  {
+    "slug": "pune",
+    "name": "Pune"
+  },
+  {
+    "slug": "raipur",
+    "name": "Raipur"
+  },
+  {
+    "slug": "rajahmundry",
+    "name": "Rajahmundry"
+  },
+  {
+    "slug": "rajkot",
+    "name": "Rajkot"
+  },
+  {
+    "slug": "ranchi",
+    "name": "Ranchi"
+  },
+  {
+    "slug": "rourkela",
+    "name": "Rourkela"
+  },
+  {
+    "slug": "salem",
+    "name": "Salem"
+  },
+  {
+    "slug": "shahjahanpur",
+    "name": "Shahjahanpur"
+  },
+  {
+    "slug": "shillong",
+    "name": "Shillong"
+  },
+  {
+    "slug": "siliguri",
+    "name": "Siliguri"
+  },
+  {
+    "slug": "solapur",
+    "name": "Solapur"
+  },
+  {
+    "slug": "srinagar",
+    "name": "Srinagar"
+  },
+  {
+    "slug": "surat",
+    "name": "Surat"
+  },
+  {
+    "slug": "thane",
+    "name": "Thane"
+  },
+  {
+    "slug": "thanjavur",
+    "name": "Thanjavur"
+  },
+  {
+    "slug": "thiruvananthapuram",
+    "name": "Thiruvananthapuram"
+  },
+  {
+    "slug": "thrissur",
+    "name": "Thrissur"
+  },
+  {
+    "slug": "tiruchirappalli",
+    "name": "Tiruchirappalli"
+  },
+  {
+    "slug": "tirunelveli",
+    "name": "Tirunelveli"
+  },
+  {
+    "slug": "tirupati",
+    "name": "Tirupati"
+  },
+  {
+    "slug": "tiruppur",
+    "name": "Tiruppur"
+  },
+  {
+    "slug": "udaipur",
+    "name": "Udaipur"
+  },
+  {
+    "slug": "ujjain",
+    "name": "Ujjain"
+  },
+  {
+    "slug": "vadodara",
+    "name": "Vadodara"
+  },
+  {
+    "slug": "varanasi",
+    "name": "Varanasi"
+  },
+  {
+    "slug": "vellore",
+    "name": "Vellore"
+  },
+  {
+    "slug": "vijayawada",
+    "name": "Vijayawada"
+  },
+  {
+    "slug": "visakhapatnam",
+    "name": "Visakhapatnam"
+  },
+  {
+    "slug": "warangal",
+    "name": "Warangal"
+  }
+]

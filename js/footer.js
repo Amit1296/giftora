@@ -47,8 +47,9 @@
   const cityStatus = document.getElementById("gtCityStatus");
 
   if (cityInput && cityList && cityStatus) {
-    const items = Array.from(cityList.children);
-    const total = items.length;
+    let items = Array.from(cityList.children);
+    let total = items.length;
+    let hydrated = false;
 
     function render() {
       const v = cityInput.value.trim().toLowerCase();
@@ -64,7 +65,45 @@
         : "";
     }
 
-    cityInput.addEventListener("input", render);
+    /* Pages ship only the metro grid so crawlers get a light footer. The full
+       city list is fetched the first time a visitor actually uses the search,
+       so the filter still covers every city without 100 links in the HTML. */
+    async function hydrate() {
+      if (hydrated) return;
+      hydrated = true;
+      try {
+        const res = await fetch("/js/cities.json", { cache: "force-cache" });
+        const cities = await res.json();
+        if (!Array.isArray(cities) || !cities.length) return;
+        const anyCity = cityList.querySelector('a[href*="gift-delivery-"]');
+        const prefix = anyCity
+          ? anyCity.getAttribute("href").replace(/gift-delivery-[^/]*$/, "")
+          : (/\/products\//.test(location.pathname) ? "../" : "");
+        const hub = cityList.querySelector("li.hub");
+        const frag = document.createDocumentFragment();
+        if (hub) frag.appendChild(hub.cloneNode(true));
+        cities.forEach((c) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = prefix + "gift-delivery-" + c.slug + ".html";
+          a.textContent = c.name;
+          li.appendChild(a);
+          frag.appendChild(li);
+        });
+        cityList.replaceChildren(frag);
+        items = Array.from(cityList.children);
+        total = items.length;
+        render();
+      } catch (e) {
+        /* keep the trimmed metro grid if the feed cannot be loaded */
+      }
+    }
+
+    cityInput.addEventListener("focus", hydrate);
+    cityInput.addEventListener("input", () => {
+      if (!hydrated) hydrate();
+      render();
+    });
     cityInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         cityInput.value = "";
