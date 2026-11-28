@@ -8,30 +8,29 @@
  * and keeps the FAQ schema in sync with the visible page:
  *
  *   1. CITY-LOCAL block: a "local gifting guide" section inserted between the
- *      CITY-BLOCK and the how-it-works section, built from that city's REAL
- *      data only: seo/city-data.json (areas, zone, slaText) +
- *      data/pincodes.json (pincode range). Sentence templates vary
- *      deterministically per slug so pages differ in structure too.
+ *      CITY-BLOCK and the how-it-works section. Authored facts come from
+ *      seo/city-profiles.json; delivery facts come from seo/city-data.json and
+ *      data/pincodes.json. Sentence frames vary deterministically per slug.
  *
- *   2. CITY-LOCAL-FAQ block: three extra city-specific FAQs appended after
+ *   2. CITY-LOCAL-FAQ block: three profile-driven FAQs appended after
  *      CITY-FAQ-END (outside the enrich-cities.js region, so re-running
  *      enrich-cities.js is safe).
  *
- *   3. FAQPage JSON-LD sync: the visible faq-item details are parsed and
- *      written into the existing FAQPage node inside the SEO-JSONLD block.
- *      Previously the schema carried only the 4 generic FAQs, so search
- *      engines saw zero unique FAQ content per city.
+ *   3. Generic FAQ answers: the four city-name-swapped answers are rewritten
+ *      with each city's profile, areas, pincode range and delivery window.
  *
- * Fact-checking: no invented products, prices, festivals or services. Every
- * claim uses data already present in the repo (categories from
- * data/products.json, areas/pincodes/SLA from the data files above, payment
- * and WhatsApp wording copied from existing site copy).
+ *   4. FAQPage JSON-LD sync: the visible faq-item details are parsed and
+ *      written into the existing FAQPage node inside the SEO-JSONLD block.
+ *
+ * Fact-checking: no invented products, prices or services. Product, payment,
+ * tracking, personalised-note and WhatsApp wording is copied from existing
+ * site copy; local facts come from city-profiles.json and route facts come
+ * from the two data files above.
  *
  * Per-city overrides: a city entry in seo/city-data.json may also carry
  *   "localGuide": ["<p>…</p>", …]  trusted HTML paragraphs for this city only
  *   "localFaqs":  [{"q":"…","a":"…"}, …]  plain-text FAQs for this city only
- * Durgapur uses both to carry hand-authored, city-specific copy. Cities
- * without the fields keep the deterministic template output.
+ * Durgapur uses both to carry hand-authored, city-specific copy.
  *
  * Idempotent - marker regions are replaced, never duplicated. Safe to re-run
  * after seo/add-cities.js or seo/enrich-cities.js.
@@ -50,6 +49,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const CITY_DATA = path.join(__dirname, "city-data.json");
+const CITY_PROFILES = path.join(__dirname, "city-profiles.json");
 const PINCODES = path.join(ROOT, "data", "pincodes.json");
 
 const CHECK_ONLY = process.argv.includes("--check");
@@ -86,204 +86,420 @@ function hash(str) {
 }
 
 function pickIdx(h, salt, len) {
-  return (h + salt * 7919) % len;
+  let x = (h ^ Math.imul(salt + 1, 0x9e3779b1)) >>> 0;
+  x ^= x >>> 16;
+  x = Math.imul(x, 0x85ebca6b) >>> 0;
+  x ^= x >>> 13;
+  return (x >>> 0) % len;
 }
 
 // ---------------------------------------------------------------- helpers
-
-function win(c) {
-  return c.zone === "ncr" ? "the same evening on our same-day route" : c.slaText || "within 48 hours";
-}
 
 function area(c, i) {
   return c.areas[i % c.areas.length];
 }
 
+// ------------------------------------------------- profile data + helpers
+
+let PROFILES = {};
+let CITY_BY_SLUG = {};
+
+function article(word) {
+  return /^[aeiou]/i.test(word) ? "An" : "A";
+}
+
+function cityState(c) {
+  return c.state === c.name ? c.name : c.name + ", " + c.state;
+}
+
+function pinRange(p) {
+  return p ? "pincodes " + p.start + "–" + p.end : "all listed localities";
+}
+
+function pinSentence(p) {
+  return p
+    ? "Pincodes " + p.start + "–" + p.end + " are served."
+    : "Every listed locality is served.";
+}
+
+function deliverySentence(c) {
+  if (c.zone === "ncr") {
+    return "Orders placed before the cut-off can reach the receiver the same evening on our same-day route.";
+  }
+  if (/same day/i.test(c.slaText || "")) {
+    return "Orders placed before 5 PM can arrive the same day.";
+  }
+  return "Parcels are typically delivered " + (c.slaText || "within 48 hours") + ".";
+}
+
+function deliveryClause(c) {
+  if (c.zone === "ncr") {
+    return "can reach the receiver the same evening on our same-day route when ordered before the cut-off";
+  }
+  if (/same day/i.test(c.slaText || "")) {
+    return "can arrive the same day when ordered before 5 PM";
+  }
+  return "are typically delivered " + (c.slaText || "within 48 hours");
+}
+
+function listJoin(items) {
+  if (items.length < 2) return items[0] || "";
+  if (items.length === 2) return items[0] + " or " + items[1];
+  return items.slice(0, -1).join(", ") + ", or " + items[items.length - 1];
+}
+
+function nearbySentence(profile) {
+  if (!profile.nearby.length) {
+    return "Browse the full city-delivery list below if you are sending elsewhere in India.";
+  }
+  const links = profile.nearby.map(function (slug) {
+    const city = CITY_BY_SLUG[slug];
+    return '<a href="gift-delivery-' + slug + '.html">' + esc(city.name) + "</a>";
+  });
+  return "Also sending nearby? See gift delivery in " + listJoin(links) + ".";
+}
+
 // ------------------------------------------------- paragraph template pools
-// Each template is a function(city, pincode) -> plain-text paragraph.
-// All tokens (areas, pincodes, SLA, city name) come from the repo's own
-// data files. No invented facts.
 
-const PARA_COVERAGE = [
-  function (c, p) {
+const PROFILE_PLACE = [
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "Our regular " + esc(c.name) + " route runs from " + esc(area(c, 0)) +
-      " through " + esc(area(c, 1)) + " and " + esc(area(c, 2)) +
-      ", with drop-offs in " + esc(area(c, 3)) + " and " + esc(area(c, 4)) +
-      " on the same run. Outer pockets like " + esc(area(c, c.areas.length - 1)) +
-      " and " + esc(area(c, c.areas.length - 2)) +
-      " sit on the later stops of the day, so orders placed before noon still clear the full circuit."
-    );
-  },
-  function (c, p) {
-    return (
+      esc(c.name) + " is known for " + esc(f.known) + ". A visit to " + esc(f.spot) +
+      " gives you a starting point, but the city's character also lives in everyday places: " +
       esc(area(c, 0)) + ", " + esc(area(c, 1)) + " and " + esc(area(c, 2)) +
-      " are our most-ordered neighbourhoods in " + esc(c.name) +
-      ", but the pickup list never stops there \u2014 riders carry gifts into " +
-      esc(area(c, 5)) + ", " + esc(area(c, 3)) + " and the lanes around " +
-      esc(area(c, 4)) + " every delivery day. Whether the address is a society gate in " +
-      esc(area(c, c.areas.length - 1)) + " or a shopfront in " + esc(area(c, 0)) +
-      ", you get a WhatsApp confirmation the moment your gift is out."
+      ". When you cannot be there in person, a cake, bouquet, plant or teddy bear can carry the sentiment without asking the recipient to organise anything. Choose the occasion, add your message and enter the full address; Giftora handles the packing and local handover."
     );
   },
-  function (c, p) {
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "From " + esc(area(c, 0)) + " to " + esc(area(c, c.areas.length - 1)) +
-      ", " + esc(c.name) +
-      " is mapped into everyday delivery loops rather than one long tail. Central addresses in " +
-      esc(area(c, 1)) + " and " + esc(area(c, 2)) +
-      " often receive gifts first, followed by " + esc(area(c, 6)) + ", " + esc(area(c, 7)) +
-      " and the remaining colonies on the same route \u2014 no separate booking needed for any part of the city."
+      "If " + esc(f.spot) + " is the first image that comes to mind when you think of " + esc(c.name) +
+      ", its " + esc(f.known) + " add plenty more context. A gift can be as practical as a desk plant for " +
+      esc(area(c, 3)) + " or as celebratory as cakes and flowers for " + esc(area(c, 4)) +
+      ". It does not need to be elaborate: a hamper, soft toy or bouquet paired with a personal note is enough to mark a birthday, anniversary, housewarming or thank-you."
     );
   },
-  function (c, p) {
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "Riders leave for " + esc(area(c, 0)) + ", " + esc(area(c, 4)) + " and " +
-      esc(area(c, 2)) + " with the morning batch and loop back through " + esc(area(c, 3)) +
-      ", " + esc(area(c, c.areas.length - 2)) + " and " + esc(area(c, c.areas.length - 1)) +
-      " before the day ends. " + esc(c.name) +
-      " addresses inside the core belt often see gifts arrive fastest, but every listed area is served on the same schedule \u2014 pick the locality at checkout and we route it."
+      esc(c.name) + "'s reputation for " + esc(f.known) +
+      " makes it easy to see why people want to send a little of the occasion home. Around " +
+      esc(f.spot) + ", celebrations and family visits often overlap, and the same is true in " +
+      esc(area(c, 0)) + ", " + esc(area(c, 1)) + " and " + esc(area(c, 2)) +
+      ". Choose something the receiver can use or enjoy — indoor plants, teddy bears, flowers, cakes or combo hampers — and let the delivery do the travelling."
+    );
+  },
+  function (c) {
+    const f = PROFILES[c.slug];
+    return (
+      "A trip past " + esc(f.spot) + " is only one way to get to know " + esc(c.name) + "; " +
+      esc(f.known) + " tell the rest of the story. For friends in " + esc(area(c, 0)) +
+      ", a bouquet and handwritten note suit an anniversary; for a new home in " + esc(area(c, 1)) +
+      ", consider a plant or dry-fruit hamper. Giftora's catalogue keeps those choices in one place, whether you are across town or ordering from another country."
     );
   },
 ];
 
-const PARA_GIFTS = [
-  function (c, p) {
+const PROFILE_GIFTS = [
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "Birthdays in " + esc(area(c, 3)) + " flats and anniversaries in " + esc(area(c, 1)) +
-      " keep our " + esc(c.name) +
-      " bakers and florists busiest, but the festive rush is just as real \u2014 rakhi sets and dry-fruit hampers before Raksha Bandhan and Diwali, potted plants for new homes in " +
-      esc(area(c, 4)) + ". Every gift travels with your personalised note."
+      "The gifting calendar around " + esc(f.festival) + " gives " + esc(c.name) +
+      " its own festive rhythm, but gifting does not need a festival date. A birthday in " +
+      esc(area(c, 2)) + ", a new job in " + esc(area(c, 3)) + " or a family reunion in " +
+      esc(area(c, 4)) +
+      " can be just as good a reason to send something. Cakes and roses are a familiar pairing; teddy bears, plants and dry-fruit hampers work well when you want a gift that lasts beyond the first evening. Add a personalised note at checkout so the parcel feels like it came from you, not just from a catalogue."
     );
   },
-  function (c, p) {
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "For birthdays in " + esc(area(c, 0)) + " and housewarmings in " + esc(area(c, 2)) +
-      ", most " + esc(c.name) +
-      " senders pick a cake-and-flowers combo so one delivery covers both. Sending further out \u2014 " +
-      esc(area(c, c.areas.length - 1)) + ", " + esc(area(c, 5)) +
-      " \u2014 works the same way: same catalogue, same delivery window, no extra delivery fuss."
+      "Around " + esc(f.festival) + ", senders often look for a gift that feels connected to the place. You can keep that connection simple: a floral arrangement for a family function, a cake for a birthday in " +
+      esc(area(c, 3)) + ", or a combo hamper for a housewarming in " + esc(area(c, 4)) +
+      ". Choose from flowers, cakes, plants, teddy bears and hampers, then include a short message that matters to the receiver."
     );
   },
-  function (c, p) {
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      "Cakes and roses stay the classic pair for " + esc(c.name) +
-      " anniversaries, while teddy-and-chocolate combos dominate birthday orders to " +
-      esc(area(c, 1)) + " and " + esc(area(c, 3)) +
-      ". If you are sending a thank-you or a congratulations, our combo hampers pack sweets, flowers and a soft toy into one box that travels well to any address in the city."
+      "Whether the calendar points to " + esc(f.festival) +
+      " or an ordinary weekend, the best gift is the one that suits the person. For a home or office in " +
+      esc(area(c, 2)) + ", plants and small hampers are easy choices; for a celebration in " +
+      esc(area(c, 1)) +
+      ", cakes and flowers keep the moment clear. Teddy bears and combo sets work for younger recipients, while dry-fruit hampers are a practical option for family visits. Every order can carry your own note."
     );
   },
-  function (c, p) {
+  function (c) {
+    const f = PROFILES[c.slug];
     return (
-      esc(c.name) +
-      " gifters lean practical in summer and indulgent in winter: indoor plants for " +
-      esc(area(c, 4)) + " desks and new offices, dry-fruit hampers for family visits in " +
-      esc(area(c, 2)) +
-      ", and chocolate-heavy combos everywhere in between. Whatever the occasion, our catalogue ships to " +
-      esc(c.name) + " daily."
+      esc(c.name) + " celebrations shaped by " + esc(f.festival) +
+      " sit alongside birthdays, anniversaries and quieter thank-yous. That variety is useful when you are choosing from afar: send flowers to " +
+      esc(area(c, 0)) + " for a congratulation, a plant to " + esc(area(c, 3)) +
+      " for a new workspace, or a cake or teddy bear for a child's party in " + esc(area(c, 4)) +
+      ". These are existing Giftora categories, so the receiver gets the same catalogue whether you order from " +
+      esc(c.name) + " or from outside India."
     );
   },
 ];
 
-const PARA_LOGISTICS = [
+const PROFILE_DELIVERY = [
   function (c, p) {
-    if (!p) return null;
+    const f = PROFILES[c.slug];
     return (
-      "We deliver to every residential and office pincode from " + esc(p.start) + " to " +
-      esc(p.end) + " in " + esc(c.name) +
-      ", and each parcel is packed, tracked and confirmed on WhatsApp before the rider leaves the hub. Office towers in " +
-      esc(area(c, 1)) + " get reception-desk handovers, while home addresses in " +
-      esc(area(c, c.areas.length - 1)) +
-      " are called first \u2014 nobody has to guess whether the gift arrived."
+      "For delivery inside " + esc(c.name) + ", the route list runs from " + esc(area(c, 0)) +
+      " and " + esc(area(c, 1)) + " to " + esc(area(c, 2)) + ", " + esc(area(c, 3)) +
+      " and " + esc(area(c, c.areas.length - 1)) + ". " + pinSentence(p) + " " +
+      deliverySentence(c) + " Add the receiver's phone number and a nearby landmark at checkout; parcels are tracked, the recipient is called before the drop and you receive a WhatsApp confirmation after handover. " +
+      nearbySentence(f)
     );
   },
   function (c, p) {
-    if (!p) return null;
+    const f = PROFILES[c.slug];
     return (
-      "The " + esc(c.name) + " network covers pincodes " + esc(p.start) + " through " +
-      esc(p.end) +
-      " with end-to-end tracking on every order. If nobody is home in " + esc(area(c, 3)) +
-      ", the rider calls the recipient and re-attempts rather than returning the parcel to the hub \u2014 and you are updated on WhatsApp either way."
+      "Giftora serves " + pinRange(p) + " across " + esc(c.name) + ", including " +
+      esc(area(c, 4)) + ", " + esc(area(c, 5)) + " and " + esc(area(c, c.areas.length - 1)) +
+      ". " + deliverySentence(c) +
+      " The rider calls before the final handover, and you get a WhatsApp confirmation when the parcel changes hands. Use the full building, gate and flat details — especially for office receptions and society entrances — so the first attempt is the right one. " +
+      nearbySentence(f)
     );
   },
   function (c, p) {
-    if (!p) return null;
+    const f = PROFILES[c.slug];
     return (
-      "Address coverage in " + esc(c.name) + " spans pincodes " + esc(p.start) + "\u2013" +
-      esc(p.end) + ", from " + esc(area(c, 0)) + " shopfronts to " +
-      esc(area(c, c.areas.length - 1)) + " apartments. Society gates in " + esc(area(c, 2)) +
-      " and " + esc(area(c, 4)) +
-      " are confirmed by phone before each drop, so cakes and flowers spend minimum time on the road."
+      "Delivery in " + esc(c.name) + " covers " + esc(area(c, 0)) + ", " + esc(area(c, 1)) +
+      " and " + esc(area(c, 2)) + ", plus the outer stops around " + esc(area(c, c.areas.length - 1)) +
+      ". " + pinSentence(p) + " " + deliverySentence(c) +
+      " The parcel is packed with your note, tracked end to end and handed over after a call to the receiver. If you are sending from outside India, an international card works at checkout and the same WhatsApp updates keep you informed. " +
+      nearbySentence(f)
     );
   },
   function (c, p) {
-    if (!p) return null;
+    const f = PROFILES[c.slug];
     return (
-      "Every " + esc(c.name) +
-      " order is tracked from our hub to the door, and the pincode you enter at checkout decides the exact slot. We serve " +
-      esc(p.start) + " to " + esc(p.end) + " daily, including " + esc(area(c, 1)) + ", " +
-      esc(area(c, 5)) + " and the far side of " + esc(area(c, c.areas.length - 1)) +
-      " \u2014 same catalogue, same " + esc(win(c)) +
-      " promise, wherever the receiver is."
+      "The checkout address decides the local slot for " + esc(c.name) +
+      "; use the exact pincode, building name and receiver's number. We cover " + pinRange(p) +
+      ", from " + esc(area(c, 0)) + " to " + esc(area(c, c.areas.length - 1)) +
+      ", and parcels " + deliveryClause(c) +
+      ". The parcel is tracked, with a call before the drop and WhatsApp confirmation after handover. " +
+      nearbySentence(f)
     );
   },
 ];
+
+const PROFILE_DETAIL = [
+  function (c) {
+    const f = PROFILES[c.slug];
+    return (
+      article(c.name) + " " + esc(c.name) + " gift can be practical without losing its sense of place. For a family in " +
+      esc(area(c, 5)) + ", a plant or dry-fruit hamper suits a housewarming; for an office in " +
+      esc(area(c, 6)) +
+      ", flowers and a combo box are easy to hand over at reception. If the recipient has a connection to " +
+      esc(f.spot) + ", mention it in your note rather than adding an extra item. During " + esc(f.festival) +
+      ", order ahead and choose a slot that leaves time for the receiver's own plans."
+    );
+  },
+  function (c) {
+    const f = PROFILES[c.slug];
+    return (
+      "Think about where the gift will be opened. A cake for a birthday in " + esc(area(c, 7)) +
+      " needs the flat or room number; a bouquet for " + esc(area(c, 8)) +
+      " may need a gate or reception name. " + esc(c.name) + "'s " + esc(f.known) +
+      " are conversation starters, not requirements for the parcel. Choose the person's favourite category, add a line about " +
+      esc(f.spot) + " or " + esc(f.festival) + ", and keep the delivery details precise."
+    );
+  },
+  function (c) {
+    const f = PROFILES[c.slug];
+    return (
+      "Sending to " + esc(c.name) +
+      " from another city or country works best when the note carries the context. You might be congratulating someone near " +
+      esc(area(c, 9)) + ", wishing a family well after a visit to " + esc(f.spot) +
+      ", or simply marking " + esc(f.festival) +
+      " from afar. A cake, flowers, teddy bear or hamper covers those moments; the personalised message explains why you chose it."
+    );
+  },
+  function (c) {
+    const f = PROFILES[c.slug];
+    return (
+      "For a recipient in " + esc(area(c, 0)) + ", a small bouquet and a handwritten message can feel more personal than a large hamper. For a family in " +
+      esc(area(c, c.areas.length - 1)) + ", a plant, dry-fruit box or cake may be easier to share. If the occasion is " +
+      esc(f.festival) +
+      ", book early; if it is an ordinary birthday or anniversary, the same catalogue and delivery process apply."
+    );
+  },
+];
+
+function profileGuide(c, p) {
+  const h = hash(c.slug);
+  return [
+    PROFILE_PLACE[pickIdx(h, 0, PROFILE_PLACE.length)](c, p),
+    PROFILE_GIFTS[pickIdx(h, 1, PROFILE_GIFTS.length)](c, p),
+    PROFILE_DETAIL[pickIdx(h, 3, PROFILE_DETAIL.length)](c, p),
+    PROFILE_DELIVERY[pickIdx(h, 2, PROFILE_DELIVERY.length)](c, p),
+  ];
+}
 
 // ---------------------------------------------------------------- FAQs
 
+function profileFaqs(c, p) {
+  const f = PROFILES[c.slug];
+  const h = hash(c.slug);
+  const last = area(c, c.areas.length - 1);
+  const giftAnswers = [
+    "Choose something that fits the person and the occasion. " + c.name + " is known for " +
+      f.known + ", and " + f.spot +
+      " is a useful reminder of the place, but the parcel itself can stay simple: flowers for a congratulation, a cake for a birthday, a plant for a new home or a dry-fruit hamper for a family visit. Add a personalised note at checkout.",
+    "A bouquet, celebration cake or combo hamper works for most occasions. For something connected to " +
+      c.name + ", think about " + f.known + "; for a recipient who has just visited " +
+      f.spot +
+      ", a small teddy bear, indoor plant or sweet hamper can be a lasting reminder. The catalogue is the same whether you order locally or from abroad.",
+    "During " + f.festival +
+      ", flowers, cakes and festive hampers are natural choices, but birthdays and anniversaries need no special theme. Pick from teddy bears, plants, dry-fruit hampers or combos, then add your own note. Every " +
+      c.name + " parcel is packed and tracked for the local handover.",
+  ];
+  const coverageAnswers = [
+    "Yes. Both sit on the " + c.name + " route, and the listed coverage spans " + pinRange(p) +
+      ". " + deliverySentence(c) +
+      " The rider calls before the drop and you receive a WhatsApp confirmation after handover; include the building name, gate and receiver's number to make the first attempt count.",
+    "Yes. " + area(c, 1) + ", " + area(c, 2) + ", " + area(c, 3) + " and the outer " +
+      last + " belt use the same " + c.name + " schedule. " + pinSentence(p) + " " +
+      deliverySentence(c) +
+      " Add a landmark if the street is hard to find; the parcel is tracked and the receiver is called before handover.",
+    "Yes. Enter the full address for " + area(c, 0) + " or " + last +
+      " at checkout and we route it with the rest of " + c.name + ". " + pinSentence(p) + " " +
+      deliverySentence(c) +
+      " Society gates and office receptions are handled with a call-ahead, followed by a WhatsApp confirmation to you.",
+  ];
+  const abroadAnswers = [
+    "Yes. International cards are accepted at checkout, and your personalised note travels with the gift. " +
+      deliverySentence(c) +
+      " The recipient is called before the drop, while you receive tracking and WhatsApp confirmation wherever you are.",
+    "Yes. Choose from the same Giftora catalogue and pay by international card. " +
+      deliverySentence(c) +
+      " The receiver gets a call before handover and you get a WhatsApp confirmation after the gift changes hands.",
+    "Yes. You can order online from abroad using an international card, then add the receiver's local phone number and complete address. " +
+      deliverySentence(c) +
+      " Every parcel is tracked, the recipient is called before handover, and the WhatsApp confirmation reaches you outside India too.",
+  ];
+  return [
+    {
+      q: "What is a thoughtful gift to send to " + c.name + "?",
+      a: giftAnswers[pickIdx(h, 3, giftAnswers.length)],
+    },
+    {
+      q: "Do you deliver to " + area(c, 0) + " and " + last + "?",
+      a: coverageAnswers[pickIdx(h, 4, coverageAnswers.length)],
+    },
+    {
+      q: "Can I send " + article(c.name).toLowerCase() + " " + c.name + " gift from outside India?",
+      a: abroadAnswers[pickIdx(h, 5, abroadAnswers.length)],
+    },
+  ];
+}
+
 function extraFaqs(c, p) {
-  // Hand-authored override: seo/city-data.json may carry a per-city localFaqs
-  // array so the generated block is not template-derived for that city.
   if (Array.isArray(c.localFaqs) && c.localFaqs.length) {
     return c.localFaqs.map(function (f) {
       return { q: String(f.q), a: String(f.a) };
     });
   }
+  return profileFaqs(c, p);
+}
+
+function genericFaqAnswer(q, c, p) {
+  const f = PROFILES[c.slug];
+  const h = hash(c.slug);
   const last = area(c, c.areas.length - 1);
-  const secondLast = area(c, c.areas.length - 2);
-  const w = c.zone === "ncr" ? "the same evening" : c.slaText || "within 48 hours";
-  const pinTxt = p ? ", covering pincodes " + p.start + " to " + p.end : "";
-  return [
-    {
-      q: "Which parts of " + c.name + " do you deliver to fastest?",
-      a:
-        "Central " + c.name + " addresses in " + area(c, 0) + ", " + area(c, 1) + " and " +
-        area(c, 2) + " usually receive gifts first on the daily route, while " + secondLast +
-        " and " + last + " follow on the same run" + pinTxt + ". All listed areas are served " + w + ".",
-    },
-    {
-      q: "Can I send flowers or a cake to " + area(c, 3) + " in " + c.name + "?",
-      a:
-        "Yes \u2014 fresh bouquets, celebration cakes and combo hampers all deliver to " +
-        area(c, 3) + ", " + area(c, 4) + " and every other " + c.name +
-        " locality on the same schedule. Order from the flowers, cakes or combo pages and enter the full address at checkout.",
-    },
-    {
-      q: "How will I know my gift reached " + c.name + "?",
-      a:
-        "Every " + c.name +
-        " parcel is tracked end to end and the recipient is called before each drop" +
-        (p ? " anywhere in " + c.name : "") +
-        ". You get a WhatsApp confirmation once the gift is handed over \u2014 whether the address is a " +
-        area(c, 1) + " office reception or a " + last + " society gate.",
-    },
+  if (q === "Can I get gifts delivered in " + c.name + "?") {
+    return [
+      "Yes. Giftora delivers cakes, flowers, teddy bears, rakhi and gift combos to " + cityState(c) +
+        ". " + c.name + "'s " + f.known +
+        " give you plenty of reasons to mark an occasion, and the same catalogue covers birthdays, anniversaries, housewarmings and festivals. Add a personalised note; the parcel is tracked and the receiver is called before handover.",
+      "Yes. Cakes, bouquets, plants, teddies, rakhi sets and combo hampers are delivered to " +
+        cityState(c) + ". Whether the occasion is " + f.festival +
+        " or an ordinary birthday, choose online and enter the full address. Your note is included, every parcel is tracked and you receive a WhatsApp confirmation after handover.",
+      "Yes. Giftora's full gifting catalogue reaches " + cityState(c) +
+        ", from " + area(c, 0) + " to " + last + ". " + deliverySentence(c) +
+        " Choose cakes, flowers, plants, teddy bears or hampers, add your message and let the local rider coordinate the handover by phone.",
+    ][pickIdx(h, 6, 3)];
+  }
+  if (q === "Can I send a cake to " + c.name + "?") {
+    return [
+      "Yes. Fresh celebration cakes can be delivered to " + area(c, 0) + ", " +
+        area(c, 1) + ", " + area(c, 2) + " and the other listed " + c.name +
+        " localities. " + deliverySentence(c) +
+        " Choose the cake online, add a note and include the receiver's number so the rider can confirm the drop.",
+      "Yes. Order a celebration cake for " + c.name +
+        " delivery and enter the complete address, including the building or society name. Coverage includes " +
+        area(c, 3) + ", " + area(c, 4) + " and " + pinRange(p) +
+        ". The parcel is tracked, the recipient is called and you get a WhatsApp confirmation after handover.",
+      "Yes. Cake delivery runs across " + cityState(c) + ", including " +
+        area(c, 0) + " and " + last + ". " + deliverySentence(c) +
+        " Select the flavour and size available on the product page, add your personalised message and checkout online; no separate local booking is needed.",
+    ][pickIdx(h, 7, 3)];
+  }
+  if (q === "Can I order a rakhi gift for delivery in " + c.name + "?") {
+    return [
+      "Yes. Rakhi combos, teddy bears, flowers, cakes and gift sets can be sent to " + area(c, 3) +
+        ", " + area(c, 4) + " and the rest of " + c.name +
+        ". During Raksha Bandhan, order early to secure a preferred slot; after handover you receive a WhatsApp confirmation.",
+      "Yes. Choose a rakhi combo or build a gift with flowers, a cake or a teddy bear for delivery in " +
+        c.name + ". The same route covers " + area(c, 0) + ", " + area(c, 1) +
+        " and " + last +
+        ". Add a note at checkout and keep the receiver's phone number current for the call before the drop.",
+      "Yes. Giftora's rakhi and gift-set range is available for " + cityState(c) +
+        ". " + deliverySentence(c) +
+        " Enter the full address for the recipient, add your message and track the parcel through to the WhatsApp handover confirmation.",
+    ][pickIdx(h, 8, 3)];
+  }
+  if (q === "How do I pay for a gift order in " + c.name + "?") {
+    return [
+      "Pay by card, UPI or UPI QR at Giftora checkout; international cards are also accepted. " +
+        deliverySentence(c) +
+        " Keep the phone number used for checkout handy for WhatsApp updates, and the receiver will get a call before the final drop in " +
+        c.name + ".",
+      "Card, UPI and UPI QR payments all work at checkout, including international cards. Your " +
+        c.name +
+        " order can be placed from India or abroad, with a personalised note included. The parcel is tracked, the receiver is called and you receive a WhatsApp confirmation after handover.",
+      "Use a card, UPI or UPI QR at Giftora checkout; international cards are accepted too. Deliveries to " +
+        area(c, 0) + ", " + area(c, 1) + " and the other " + c.name +
+        " areas follow the local delivery window. " + deliverySentence(c) +
+        " You also get call-ahead handover and WhatsApp confirmation as the sender.",
+    ][pickIdx(h, 9, 3)];
+  }
+  return null;
+}
+
+function rewriteGenericFaqs(html, c, p) {
+  let rewritten = 0;
+  let legacy = 0;
+  const legacyPatterns = [
+    /^Yes\. Giftora delivers cakes, flowers, teddy bears, rakhi and gift combos to /,
+    /^Yes\. Order fresh celebration cakes online at Giftora for delivery in /,
+    /^Yes\. Giftora has dedicated rakhi combos, teddy bears, flowers, cakes and gift sets delivered across India\./,
+    /^Pay by card, UPI or UPI QR at Giftora checkout\. International cards are also accepted\./,
   ];
+  const next = html.replace(FAQ_ITEM_RE, function (full, qRaw, aRaw) {
+    const answer = genericFaqAnswer(unesc(qRaw), c, p);
+    if (!answer) {
+      const plain = unesc(aRaw);
+      if (legacyPatterns.some(function (re) { return re.test(plain); })) legacy++;
+      return full;
+    }
+    rewritten++;
+    return full.replace(/<p>[\s\S]*?<\/p>/, "<p>" + esc(answer) + "</p>");
+  });
+  return [next, { rewritten: rewritten, legacy: legacy }];
 }
 
 // ---------------------------------------------------------------- blocks
 
 function localBlock(c, p) {
-  const h = hash(c.slug);
-  // Hand-authored override: seo/city-data.json may carry a per-city localGuide
-  // paragraph array (trusted HTML) that replaces the template paragraphs.
   const paras =
     Array.isArray(c.localGuide) && c.localGuide.length
       ? c.localGuide.slice()
-      : [
-          PARA_COVERAGE[pickIdx(h, 0, PARA_COVERAGE.length)](c, p),
-          PARA_GIFTS[pickIdx(h, 1, PARA_GIFTS.length)](c, p),
-          PARA_LOGISTICS[pickIdx(h, 2, PARA_LOGISTICS.length)](c, p),
-        ].filter(Boolean);
+      : profileGuide(c, p);
 
   const lines = [];
   lines.push("<!-- CITY-LOCAL-START -->");
@@ -379,6 +595,23 @@ function syncFaqSchema(html) {
 function inject(html, c, p) {
   const changed = [];
 
+  if (c.state === c.name && html.includes(c.name + ", " + c.state)) {
+    html = html.split(c.name + ", " + c.state).join(c.name);
+    changed.push("duplicate-city-state-removed");
+  }
+  if (c.state === c.name) {
+    const headingDuplicate = c.name + ", <span class=\"text-gradient\">" + c.state + "</span>";
+    const keywordDuplicate = "gift delivery " + c.name + " " + c.state;
+    if (html.includes(headingDuplicate)) {
+      html = html.split(headingDuplicate).join(c.name);
+      changed.push("duplicate-city-state-heading-removed");
+    }
+    if (html.includes(keywordDuplicate)) {
+      html = html.split(keywordDuplicate).join("gift delivery " + c.name);
+      changed.push("duplicate-city-state-keyword-removed");
+    }
+  }
+
   // 1. Local guide section: between CITY-BLOCK-END and the how-it-works section.
   // Replacement strings are byte-identical to the insert form below so the
   // script converges (run N output === run N+1 output).
@@ -395,7 +628,13 @@ function inject(html, c, p) {
     changed.push("LOCAL-BLOCK-SKIPPED(no-anchor)");
   }
 
-  // 2. Extra FAQs AFTER CITY-FAQ-END (outside the enrich-cities.js region).
+  // 2. Rewrite the four generic city-name-swapped FAQ answers.
+  const genericRes = rewriteGenericFaqs(html, c, p);
+  html = genericRes[0];
+  changed.push("generic-faqs-rewritten(" + genericRes[1].rewritten + ")");
+  if (genericRes[1].legacy) changed.push("GENERIC-FAQ-SKIPPED(" + genericRes[1].legacy + " legacy answers)");
+
+  // 3. Extra FAQs AFTER CITY-FAQ-END (outside the enrich-cities.js region).
   const faqBlock = localFaqBlock(c, p);
   const faqRe = /(?:\r?\n)?[\t ]*<!-- CITY-LOCAL-FAQ-START -->[\s\S]*?<!-- CITY-LOCAL-FAQ-END -->[\t ]*(?:\r?\n[\t ]*){0,2}/;
   const faqEnd = /(\s*<!-- CITY-FAQ-END -->)/;
@@ -409,7 +648,7 @@ function inject(html, c, p) {
     changed.push("LOCAL-FAQ-SKIPPED(no-anchor)");
   }
 
-  // 3. FAQPage schema sync (last - reads the final visible FAQs).
+  // 4. FAQPage schema sync (last - reads the final visible FAQs).
   const res = syncFaqSchema(html);
   html = res[0];
   changed.push(res[1]);
@@ -419,9 +658,37 @@ function inject(html, c, p) {
 
 // ---------------------------------------------------------------- main
 
+function validateProfiles(cities, profiles) {
+  const errors = [];
+  const slugs = new Set(cities.map(function (c) { return c.slug; }));
+  for (const c of cities) {
+    const p = profiles[c.slug];
+    if (!p || typeof p !== "object") {
+      errors.push(c.slug + ": missing city profile");
+      continue;
+    }
+    for (const key of ["known", "spot", "festival"]) {
+      if (typeof p[key] !== "string" || !p[key].trim()) errors.push(c.slug + ": empty " + key);
+    }
+    if (!Array.isArray(p.nearby)) {
+      errors.push(c.slug + ": nearby must be an array");
+      continue;
+    }
+    for (const slug of p.nearby) {
+      if (!slugs.has(slug)) errors.push(c.slug + ": unknown nearby slug " + slug);
+    }
+  }
+  for (const slug of Object.keys(profiles)) {
+    if (!slugs.has(slug)) errors.push(slug + ": profile has no city-data entry");
+  }
+  return errors;
+}
+
 function main() {
   const cities = JSON.parse(fs.readFileSync(CITY_DATA, "utf8"));
   const pincodes = JSON.parse(fs.readFileSync(PINCODES, "utf8"));
+  PROFILES = JSON.parse(fs.readFileSync(CITY_PROFILES, "utf8"));
+  CITY_BY_SLUG = Object.fromEntries(cities.map(function (c) { return [c.slug, c]; }));
   const pinMap = new Map(
     pincodes.map(function (p) {
       return [p.slug, p];
@@ -429,7 +696,7 @@ function main() {
   );
 
   let updated = 0;
-  const problems = [];
+  const problems = validateProfiles(cities, PROFILES);
 
   for (const c of cities) {
     if (ONLY && !ONLY.has(c.slug)) continue;

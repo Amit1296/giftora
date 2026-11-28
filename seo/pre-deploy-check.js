@@ -3,25 +3,14 @@
  *
  * Catches the bug classes that hit the live site in Sept 2026:
  *
- *  1. Dead sitemap URLs        (stray on-disk folders must not leak into the sitemap)  -> every <loc>
- *                              must resolve to a real file in an allowed directory
- *                              (repo root *.html OR products/*.html).
- *  2. Catalog drift            (repo 117/137 vs live Postgres 143)    -> the number of
- *                              product pages must match js/product-pages.js AND
- *                              data/products.json; every slug must have a page on disk.
- *  3. Derived/secret files     (data/backups/, previews/, artifacts/ and binaries)
- *                              are not repo content and must never be staged.
- *                              js/products.js IS tracked — see FORBIDDEN_STAGED.
- *  4. Invalid structured data  (truncated JSON-LD descriptions)       -> delegates to
- *                              seo/check-schema.js (exit != 0 fails the gate).
- *  5. Deindexing risks          (the Sept 2026 disappearance)          -> robots.txt must
- *                              not Disallow: /, no sitemap page may carry a
- *                              robots "noindex" meta, server.js must not send a
- *                              noindex X-Robots-Tag, and the sitemap may never drop a
- *                              page that is still live on disk.
- *  6. Stale lastmod dates       (every page same date = no freshness signal) -> each
- *                              <lastmod> must match the page file's last git commit;
- *                              delegates to seo/refresh-sitemap-lastmod.js --check.
+ *  1. Dead sitemap URLs        -> every <loc> resolves to a real file in an allowed directory.
+ *  2. Catalog drift            -> product pages match js/product-pages.js and data/products.json.
+ *  3. Dead/orphan internal links -> every sitemap page has inbound links and local targets exist.
+ *  4. Derived/secret files     -> backups, previews, artifacts and credential scripts cannot ship.
+ *  5. Invalid structured data  -> delegates to seo/check-schema.js.
+ *  6. Deindexing risks         -> no crawl block, noindex, or silently dropped live sitemap URL.
+ *  7. Stale lastmod dates      -> delegates to seo/refresh-sitemap-lastmod.js --check.
+ *  8. Templated city copy      -> delegates to seo/check-city-uniqueness.js.
  *
  * Exit codes: 0 = OK, 1 = FAIL (block the push).
  *
@@ -356,6 +345,19 @@ function checkSitemapFreshness() {
   return "";
 }
 
+// ---- [8] City uniqueness ----
+function checkCityUniqueness() {
+  const file = path.join(ROOT, "seo", "check-city-uniqueness.js");
+  if (!fs.existsSync(file)) {
+    warn("seo/check-city-uniqueness.js missing; city uniqueness check skipped");
+    return;
+  }
+  const r = spawnSync(process.execPath, [file], { cwd: ROOT, encoding: "utf8" });
+  process.stdout.write(r.stdout || "");
+  process.stderr.write(r.stderr || "");
+  if (r.status !== 0) fail(`seo/check-city-uniqueness.js reported errors (exit ${r.status})`);
+}
+
 // ---- Run ----
 console.log("Pre-deploy check — " + SITE_URL);
 console.log("------------------------------------------------------------------");
@@ -363,34 +365,34 @@ function sectionStatus(beforeCount, note) {
   return failures.length > beforeCount ? "FAILED" + (note ? " " + note : "") : "ok";
 }
 
-console.log("  [1/7] sitemap integrity  ");
+console.log("  [1/8] sitemap integrity  ");
 let before = failures.length;
 const sitemapLocs = parseSiteMap();
 const sitemapProductLocs = checkSitemap(sitemapLocs);
 const s1 = failures.length > before;
 console.log("        " + sectionStatus(before) + (sitemapLocs ? `  (${sitemapLocs.length} URLs, ${sitemapProductLocs} products)` : ""));
 
-console.log("  [2/7] catalog sync       ");
+console.log("  [2/8] catalog sync       ");
 before = failures.length;
 checkCatalog(sitemapProductLocs);
 console.log("        " + sectionStatus(before, s1 ? "(blocked — sitemap invalid)" : "(re-run node seo/sync-from-server.js)"));
 
-console.log("  [3/7] internal links    ");
+console.log("  [3/8] internal links    ");
 before = failures.length;
 const linkStats = checkInternalLinks(sitemapLocs);
 console.log("        " + sectionStatus(before) + `  (${linkStats.linksChecked} links across ${linkStats.pagesChecked} pages, ${linkStats.orphanCount} orphans)`);
 
-console.log("  [4/7] staged/pushed files");
+console.log("  [4/8] staged/pushed files");
 before = failures.length;
 checkStagedFiles();
 console.log("        " + sectionStatus(before));
 
-console.log("  [5/7] structured data    ");
+console.log("  [5/8] structured data    ");
 before = failures.length;
 checkSchema();
 console.log("        " + sectionStatus(before));
 
-console.log("  [6/7] deindex guards     ");
+console.log("  [6/8] deindex guards     ");
 before = failures.length;
 checkRobots();
 checkNoindexPages(sitemapLocs);
@@ -398,10 +400,15 @@ checkServerNoindexHeader();
 checkSitemapShrink(sitemapLocs);
 console.log("        " + sectionStatus(before));
 
-console.log("  [7/7] sitemap freshness  ");
+console.log("  [7/8] sitemap freshness  ");
 before = failures.length;
 const freshNote = checkSitemapFreshness();
 console.log("        " + sectionStatus(before) + (freshNote ? "  " + freshNote : ""));
+
+console.log("  [8/8] city uniqueness    ");
+before = failures.length;
+checkCityUniqueness();
+console.log("        " + sectionStatus(before));
 
 if (warnings.length) {
   console.log("\nWARNINGS:");

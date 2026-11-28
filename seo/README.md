@@ -13,6 +13,10 @@ page automatically.
 | `generate-products.js` | Generates a dedicated SEO page for every product (in `products/`) |
 | `render-product.js` | Builds a dynamic product page (Product + FAQPage JSON-LD, offers) from a product object (used by the live server) |
 | `check-schema.js` | **Schema audit** — validates every Product JSON-LD on every page for Google-required fields. Fails the deploy on invalid schema. |
+| `city-data.json` | City names, states, delivery zones, areas and hand-authored local FAQs/guides |
+| `city-profiles.json` | Authored landmarks, city identity, festivals and nearby-city slugs used to differentiate city copy |
+| `enrich-city-unique.js` | Regenerates marker-guarded local guides and FAQs, rewrites generic FAQ answers and syncs FAQPage JSON-LD |
+| `check-city-uniqueness.js` | **City-copy audit** — verifies profiles, generated blocks, FAQ schema and pairwise text overlap |
 | `google-search-console-guide.md` | Step-by-step guide to get the site indexed on Google/Bing |
 | `README.md` | This guide |
 
@@ -121,6 +125,40 @@ node seo/generate-products.js     # regenerate products/*.html (already has imag
 node seo/check-schema.js          # re-verify -> should be exit 0
 ```
 
+## City copy differentiation
+
+The 99 `gift-delivery-<city>.html` pages generated from `city-data.json` use
+`city-profiles.json` for authored local facts. Delivery promises still come from
+`city-data.json` and `data/pincodes.json`; no product, price or service claim is
+invented by the generator.
+
+```bash
+node seo/enrich-city-unique.js            # regenerate all 99 city pages
+node seo/enrich-city-unique.js --check    # fail if generated copy is stale
+node seo/check-city-uniqueness.js         # full integrity + overlap audit
+```
+
+The generator replaces, rather than duplicates, the `CITY-LOCAL` and
+`CITY-LOCAL-FAQ` marker regions. It also rewrites the four standard generic FAQ
+answers and rebuilds FAQPage JSON-LD from the visible `<details>` items. Durgapur
+keeps its hand-authored `localGuide` and `localFaqs`; the custom Delhi NCR page is
+included in overlap and schema checks but does not require a generated profile.
+
+`check-city-uniqueness.js` compares every pair of the 100 city pages using
+five-word-shingle containment over visible `<main>` text. It also measures only
+`#about-city`, `#city-local-guide` and `#faq`, so shared navigation, category cards
+and footer copy cannot hide thin local content. Current release limits are:
+
+| Scope | Median containment | Maximum pair containment |
+|-------|-------------------:|-------------------------:|
+| Full visible page | 50% | 70% |
+| City-specific sections | 30% | 60% |
+
+The audit fails on missing/extra profiles, invalid nearby slugs, missing generated
+markers, stale generator output, absent profile facts or nearby links, duplicate
+city/state wording, double-escaped entities, FAQ schema drift, or exceeded
+overlap limits.
+
 ## Pre-deploy gate — runs on every push
 
 `node seo/pre-deploy-check.js` is wired as a **pre-push hook** (`hooks/pre-push`)
@@ -131,10 +169,12 @@ have previously hit the live site:
 |---|-------|---------|
 | 1 | Every sitemap `<loc>` resolves to a real file in an **allowed dir** (repo root `*.html` or `products/*.html`), no duplicates | dead URLs from stray folders outside the allow-list (rejected even if a matching file exists) |
 | 2 | `#products/*.html` count == `js/product-pages.js` == `data/products.json`, every slug has a page on disk | catalog drift between Postgres and the repo |
-| 3 | No forbidden files staged or in the pushed range (`data/backups/`, `previews/`, `artifacts/`, `*.exe`/`*.ps1`, credential scripts). `js/products.js` is allowed — it is intentionally tracked | committing secret/scratch files |
-| 4 | Delegates to `seo/check-schema.js` | invalid/truncated structured data |
-| 5 | Every sitemap page has internal inbound links; `robots.txt` does not block all; no sitemap page is `noindex`; `server.js` sends no `X-Robots-Tag: noindex`; no still-live page is dropped from the sitemap | sitewide deindexing |
-| 6 | Delegates to `seo/refresh-sitemap-lastmod.js --check` | stale `<lastmod>` dates (Google sees no freshness signal) |
+| 3 | Every sitemap page has internal inbound links and every local link target exists | orphan pages and broken navigation |
+| 4 | No forbidden files staged or in the pushed range (`data/backups/`, `previews/`, `artifacts/`, `*.exe`/`*.ps1`, credential scripts). `js/products.js` is allowed — it is intentionally tracked | committing secret/scratch files |
+| 5 | Delegates to `seo/check-schema.js` | invalid/truncated structured data |
+| 6 | `robots.txt` does not block all; no sitemap page is `noindex`; `server.js` sends no `X-Robots-Tag: noindex`; no still-live page is dropped from the sitemap | sitewide deindexing |
+| 7 | Delegates to `seo/refresh-sitemap-lastmod.js --check` | stale `<lastmod>` dates (Google sees no freshness signal) |
+| 8 | Delegates to `seo/check-city-uniqueness.js` | missing city facts, FAQ schema drift and template-like city copy |
 
 ### Sitemap lastmod freshness
 
@@ -148,7 +188,7 @@ node seo/refresh-sitemap-lastmod.js --check  # exit 1 if any date is stale
 ```
 
 The script touches only `<lastmod>` values, never titles/meta/URLs, and it is
-also what the `[7/7]` gate section runs. On a shallow clone the gate warns and
+also what the `[7/8]` gate section runs. On a shallow clone the gate warns and
 skips instead of failing, because full history is needed to resolve dates.
 
 Skip it once with `GIFTORA_SKIP_CHECK=1 git push`. Install into any clone with
