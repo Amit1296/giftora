@@ -747,7 +747,7 @@
       const p = PRODUCTS.find((x) => x.id === Number(id));
       if (!p) return "";
       const size = p.sizes && p.sizes.length
-        ? `<select class="cart-item-size" data-size="${p.id}" aria-label="Size">${p.sizes.map((s) => {
+        ? `<select class="cart-item-size" name="cart-size-${p.id}" data-size="${p.id}" aria-label="Size">${p.sizes.map((s) => {
             const sp = hasSizePrices(p) && p.sizePrices[s] != null ? ` (${formatPrice(p.sizePrices[s])})` : "";
             return `<option value="${escAttr(s)}">${escAttr(s)}${sp}</option>`;
           }).join("")}</select>`
@@ -1770,7 +1770,7 @@
       const p = PRODUCTS.find((x) => x.id === Number(id));
       if (!p) return "";
       const size = p.sizes && p.sizes.length
-        ? `<select class="cart-item-size" data-size="${id}" aria-label="Size">
+        ? `<select class="cart-item-size" name="cart-size-${id}" data-size="${id}" aria-label="Size">
              ${p.sizes.map((s) => {
                const sp = hasSizePrices(p) && p.sizePrices[s] != null ? ` (${formatPrice(p.sizePrices[s])})` : "";
                return `<option value="${escAttr(s)}"${s === n.size ? " selected" : ""}>${escAttr(s)}${sp}</option>`;
@@ -1808,7 +1808,7 @@
   }
 
   function sizeSelectHtml(p) {
-    return `<select class="product-size" data-size="${p.id}" aria-label="Size of ${escAttr(p.name)}">
+    return `<select class="product-size" name="product-size-${p.id}" data-size="${p.id}" aria-label="Size of ${escAttr(p.name)}">
       ${(p.sizes || []).map((s) => {
         const sp = hasSizePrices(p) && p.sizePrices[s] != null ? ` (${formatPrice(p.sizePrices[s])})` : "";
         return `<option value="${escAttr(s)}">${escAttr(s)}${sp}</option>`;

@@ -622,7 +622,7 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
 }
 
 function sizeSelectHtml(p) {
-  return `<select class="product-size" data-size="${p.id}" aria-label="Size of ${esc(p.name)}">
+  return `<select class="product-size" name="product-size-${p.id}" data-size="${p.id}" aria-label="Size of ${esc(p.name)}">
     ${(p.sizes || []).map((s) => {
       const sp = hasSizePrices(p) && p.sizePrices[s] != null ? ` (${fmtPrice(p.sizePrices[s])})` : "";
       return `<option value="${esc(s)}">${esc(s)}${sp}</option>`;
