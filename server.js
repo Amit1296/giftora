@@ -651,7 +651,7 @@ async function handleRequest(req, res) {
           try {
             data = JSON.parse(raw);
           } catch {
-            throw expectedError("Invalid request body.");
+            return badRequest(res, null, "Invalid request body.");
           }
         }
         const code = String(data.code || "").trim().toUpperCase();
@@ -673,8 +673,11 @@ async function handleRequest(req, res) {
         });
       } catch (e) {
         const msg = (e && e.message) || "Invalid coupon code.";
-        if (e && e.expected) console.log("Coupon validate rejected:", msg);
-        else console.error("Coupon validate error:", msg);
+        if (e && e.expected) {
+          console.log("Coupon validate rejected:", msg);
+          return sendJson(res, 200, { success: false, message: msg });
+        }
+        console.error("Coupon validate error:", msg);
         return badRequest(res, e, msg);
       }
     }
@@ -1911,16 +1914,16 @@ async function createCoupons(body) {
 async function evaluateCoupon(code, subtotal) {
   const coupons = await db.getCoupons();
   const c = coupons.find((x) => x.code === code);
-  if (!c) throw new Error("Invalid coupon code.");
-  if (!c.active) throw new Error("This coupon code is not active right now.");
+  if (!c) throw expectedError("Invalid coupon code.");
+  if (!c.active) throw expectedError("This coupon code is not active right now.");
   const today = istDate(new Date());
-  if (c.validFrom && today < c.validFrom.slice(0, 10)) throw new Error("This coupon is not valid yet.");
-  if (c.validUntil && today > c.validUntil.slice(0, 10)) throw new Error("This coupon has expired.");
+  if (c.validFrom && today < c.validFrom.slice(0, 10)) throw expectedError("This coupon is not valid yet.");
+  if (c.validUntil && today > c.validUntil.slice(0, 10)) throw expectedError("This coupon has expired.");
   const limit = Number(c.usageLimit) || 0;
-  if (limit > 0 && (Number(c.used) || 0) >= limit) throw new Error("This coupon code has been fully used.");
+  if (limit > 0 && (Number(c.used) || 0) >= limit) throw expectedError("This coupon code has been fully used.");
   const minOrder = Number(c.minOrder) || 0;
   if (minOrder > 0 && subtotal < minOrder) {
-    throw new Error("Minimum order value for this coupon is Rs." + minOrder.toLocaleString("en-IN"));
+    throw expectedError("Minimum order value for this coupon is Rs." + minOrder.toLocaleString("en-IN"));
   }
   let discount = 0;
   if (c.type === "fixed") {

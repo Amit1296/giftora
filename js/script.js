@@ -2259,7 +2259,7 @@
         '<span class="delivery-check-icon"><img src="/logo.svg" width="260" height="220" alt="Giftora"></span>' +
         '<div><h3>Check delivery to your area</h3><p>Enter your pincode to see if we deliver there — and how fast.</p></div>' +
         "</div>" +
-        '<form class="delivery-check-form" id="deliveryCheckForm" action="#" onsubmit="return false;">' +
+        '<form class="delivery-check-form" id="deliveryCheckForm" action="#">' +
         '<input type="text" id="pinCheckInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code">' +
         '<button type="submit" class="btn btn-primary" id="pinCheckBtn">Check</button>' +
         '<span class="delivery-check-hint">e.g. 110001</span>' +
