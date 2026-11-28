@@ -1959,6 +1959,7 @@ async function computeCart(data, prefix) {
     const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
     const p = products.find((x) => x.id === id);
     if (!p) E("A product in your cart is no longer available.");
+    if (!(Number(p.price) > 0)) E(p.name + " is coming soon.");
     const cap = typeof p.stock === "number" && p.stock >= 0 ? p.stock : Infinity;
     // Enforce the cap across every line for this product, not per line, or the
     // same product split over two lines (or two sizes) would oversell.

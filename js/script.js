@@ -757,8 +757,8 @@
         <div class="cart-item-thumb" style="background:${p.gradient}">${p.emoji}</div>
         <div class="cart-item-info">
           <p class="cart-item-name">${escAttr(p.name)}</p>
-          <p class="cart-item-price">${formatPrice(effPrice(p, wishSize))}</p>
-          <div class="cart-item-row">${size}<button class="add-to-cart wish-add" data-id="${p.id}">Add to Cart</button></div>
+          <p class="cart-item-price">${displayPrice(p, wishSize)}</p>
+          <div class="cart-item-row">${size}<button class="add-to-cart wish-add" data-id="${p.id}"${isDraft(p) ? " disabled" : ""}>${isDraft(p) ? "Coming Soon" : "Add to Cart"}</button></div>
         </div>
         <button class="cart-item-remove" data-wish-remove="${p.id}" aria-label="Remove from wishlist">✕</button>
       </div>`;
@@ -795,7 +795,7 @@
         <div class="product-info">
           <span class="product-category">${escAttr(p.category)}</span>
           ${u ? `<a class="product-card-link" href="${u}"><h3 class="product-name">${escAttr(p.name)}</h3></a>` : `<h3 class="product-name">${escAttr(p.name)}</h3>`}
-          <div class="product-price"><span class="price">${formatPrice(effPrice(p, defaultSize(p)))}</span></div>
+          <div class="product-price"><span class="price">${displayPrice(p, defaultSize(p))}</span></div>
         </div>
       </article>`;
     }).join("");
@@ -1542,17 +1542,28 @@
     return d.length > 130 ? d.slice(0, 127).trimEnd() + "..." : d;
   }
 
+  function isDraft(p) {
+    return !!(p && !(Number(p.price) > 0));
+  }
+
+  function displayPrice(p, size) {
+    return isDraft(p) ? "Price coming soon" : formatPrice(effPrice(p, size));
+  }
+
   function cardHTML(p) {
     const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
     const badge = PAGE_CATEGORY === "special" && discount > 0 ? `${discount}% OFF` : p.badge;
     const stock = stockOf(p);
     const oos = stock <= 0;
-    const lowStock = !oos && stock !== Infinity && stock <= 5;
+    const draft = isDraft(p);
+    const lowStock = !oos && !draft && stock !== Infinity && stock <= 5;
     const startSize = defaultSize(p);
-    const showOld = !!p.oldPrice && (!hasSizePrices(p) || Number(p.sizePrices[startSize]) === Number(p.price));
-    const addControl = oos
-      ? `<button class="add-to-cart" data-id="${p.id}" disabled>Out of Stock</button>`
-      : `${p.sizes && p.sizes.length ? sizeSelectHtml(p) : ""}<button class="add-to-cart" data-id="${p.id}">Add to Cart</button>`;
+    const showOld = !draft && !!p.oldPrice && (!hasSizePrices(p) || Number(p.sizePrices[startSize]) === Number(p.price));
+    const addControl = draft
+      ? `<button class="add-to-cart" data-id="${p.id}" disabled>Coming Soon</button>`
+      : oos
+        ? `<button class="add-to-cart" data-id="${p.id}" disabled>Out of Stock</button>`
+        : `${p.sizes && p.sizes.length ? sizeSelectHtml(p) : ""}<button class="add-to-cart" data-id="${p.id}">Add to Cart</button>`;
     return `
       <article class="product-card reveal">
         <div class="product-media" style="background:${p.gradient || "#f1f5f9"}">
@@ -1570,7 +1581,7 @@
           ${p.description ? `<p class="product-desc">${escAttr(shortDesc(p))}</p>` : ""}
           <div class="product-rating">${ratingLine(p)}</div>
           <div class="product-price">
-            <span class="price">${formatPrice(effPrice(p, startSize))}</span>
+            <span class="price">${displayPrice(p, startSize)}</span>
             ${showOld ? `<span class="old-price">${formatPrice(effOldPrice(p))}</span>` : ""}
           </div>
           ${lowStock ? `<span class="stock-note">Only ${stock} left</span>` : ""}
@@ -1676,6 +1687,10 @@
   function addToCart(id, size) {
     const p = PRODUCTS.find((x) => x.id === Number(id));
     if (!p) return;
+    if (isDraft(p)) {
+      toast(`${p.name} is coming soon`);
+      return;
+    }
     const n = normEntry(cart[Number(id)]);
     const cap = stockOf(p);
     if (cap <= 0) {
@@ -1698,6 +1713,10 @@
     addToCartQty: (id, qty, size) => {
       const p = PRODUCTS.find((x) => x.id === Number(id));
       if (!p) return;
+      if (isDraft(p)) {
+        toast(`${p.name} is coming soon`);
+        return;
+      }
       const n = normEntry(cart[Number(id)]);
       const cap = stockOf(p);
       let add = Math.max(1, parseInt(qty, 10) || 1);

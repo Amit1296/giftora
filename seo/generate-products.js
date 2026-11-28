@@ -230,6 +230,14 @@ function fmtPrice(n) {
   return "₹" + Number(n).toLocaleString("en-IN");
 }
 
+function isDraft(p) {
+  return !!(p && !(Number(p.price) > 0));
+}
+
+function displayPrice(p, value) {
+  return isDraft(p) ? "Price coming soon" : fmtPrice(value);
+}
+
 function hasSizePrices(p) {
   return !!(p && p.sizePrices && Object.keys(p.sizePrices).length);
 }
@@ -316,20 +324,30 @@ function keywordList(list) {
 
 function buildMeta(product, slug, catMeta, site, description) {
   const url = `${site.url}/products/${slug}.html`;
-  const title = fit(`${product.name} — Buy Online at Giftora`, 60);
+  const draft = isDraft(product);
+  const title = fit(`${product.name} — ${draft ? "Coming Soon" : "Buy Online"} at Giftora`, 60);
   const custom = PRODUCT_KEYWORDS[product.id];
   const keywords = keywordList(custom && custom.length
     ? custom
-    : [
-      product.name,
-      `${product.name} online`,
-      `buy ${catMeta.name} online`,
-      `${catMeta.name} gifts`,
-      `${product.name} price`,
-      `same day ${catMeta.name} delivery`,
-      "online gift shop India",
-      "gift delivery India",
-    ]);
+    : draft
+      ? [
+        product.name,
+        `${product.name} online`,
+        `${product.name} coming soon`,
+        `${catMeta.name} gifts`,
+        "online gift shop India",
+        "gift delivery India",
+      ]
+      : [
+        product.name,
+        `${product.name} online`,
+        `buy ${catMeta.name} online`,
+        `${catMeta.name} gifts`,
+        `${product.name} price`,
+        `same day ${catMeta.name} delivery`,
+        "online gift shop India",
+        "gift delivery India",
+      ]);
   const lines = [
     "<!-- SEO-BLOCK-START -->",
     `<meta name="keywords" content="${esc(keywords.join(", "))}">`,
@@ -357,6 +375,18 @@ function buildMeta(product, slug, catMeta, site, description) {
 }
 
 function faqEntries(product) {
+  if (isDraft(product)) {
+    return [
+      {
+        q: `When will ${product.name} be available?`,
+        a: `${product.name} is coming soon. Final contents, photography, price, and availability will be updated on this page.`,
+      },
+      {
+        q: `Can I order ${product.name} now?`,
+        a: `${product.name} is not available for online ordering yet. Please contact Giftora for current gift options.`,
+      },
+    ];
+  }
   const extra = [];
   if (product.sizes && product.sizes.length) {
     extra.push({
@@ -556,7 +586,7 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
         { "@type": "ListItem", position: 3, name: pageName, item: url },
       ],
     },
-    {
+    ...(isDraft(product) ? [] : [{
       "@context": "https://schema.org",
       "@type": "Product",
       name: pageName,
@@ -598,7 +628,7 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
       })(),
       ...(aggregateRating ? { aggregateRating } : {}),
       ...(reviewNodes.length ? { review: reviewNodes } : {}),
-    },
+    }]),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -640,10 +670,13 @@ function relatedCards(product, products) {
     const slug = slugify(p.name);
     const stock = typeof p.stock === "number" && p.stock >= 0 ? p.stock : Infinity;
     const oos = stock <= 0;
-    const lowStock = !oos && stock !== Infinity && stock <= 5;
-    const addControl = oos
-      ? `<button class="add-to-cart" data-id="${p.id}" disabled>Out of Stock</button>`
-      : `${p.sizes && p.sizes.length ? sizeSelectHtml(p) : ""}<button class="add-to-cart" data-id="${p.id}">Add to Cart</button>`;
+    const draft = isDraft(p);
+    const lowStock = !oos && !draft && stock !== Infinity && stock <= 5;
+    const addControl = draft
+      ? `<button class="add-to-cart" data-id="${p.id}" disabled>Coming Soon</button>`
+      : oos
+        ? `<button class="add-to-cart" data-id="${p.id}" disabled>Out of Stock</button>`
+        : `${p.sizes && p.sizes.length ? sizeSelectHtml(p) : ""}<button class="add-to-cart" data-id="${p.id}">Add to Cart</button>`;
     return `
       <article class="product-card reveal">
         <div class="product-media" style="background:${p.gradient || "#f1f5f9"}">
@@ -656,7 +689,7 @@ function relatedCards(product, products) {
           <a class="product-card-link" href="${slug}.html"><h3 class="product-name">${esc(p.name)}</h3></a>
           ${ratingRow(p, false)}
           <div class="product-price">
-            <span class="price">${fmtPrice(p.price)}</span>
+            <span class="price">${displayPrice(p, p.price)}</span>
             ${p.oldPrice ? `<span class="old-price">${fmtPrice(p.oldPrice)}</span>` : ""}
           </div>
           ${lowStock ? `<span class="stock-note">Only ${stock} left</span>` : ""}
@@ -678,6 +711,7 @@ function faqHtml(faqs) {
 
 function productDescription(product, site) {
   const d = (product.description || "").trim();
+  if (isDraft(product)) return d || `${product.name} is coming soon at ${site.name}.`;
   if (d) return d;
   return `${product.name} for just ${fmtPrice(product.price)} with same-day delivery at ${site.name}. Free gift wrapping and secure online payments. Order online now!`;
 }
@@ -685,7 +719,8 @@ function productDescription(product, site) {
 function productBody(product, slug, catMeta, site, products, faqs) {
   const catName = esc(catMeta.name);
   const startSize = defaultSizeOf(product);
-  const showOld = !!product.oldPrice && (!hasSizePrices(product) || Number(product.sizePrices[startSize]) === Number(product.price));
+  const draft = isDraft(product);
+  const showOld = !draft && !!product.oldPrice && (!hasSizePrices(product) || Number(product.sizePrices[startSize]) === Number(product.price));
   const oldPrice = showOld
     ? `\n            <span class="old-price" id="detailOldPrice">${fmtPrice(product.oldPrice)}</span>`
     : "";
@@ -695,12 +730,14 @@ function productBody(product, slug, catMeta, site, products, faqs) {
 
   const stock = typeof product.stock === "number" && product.stock >= 0 ? product.stock : Infinity;
   const oos = stock <= 0;
-  const stockLine = oos
-    ? `<p class="stock-line out">Out of stock</p>`
-    : stock <= 5
-      ? `<p class="stock-line low">Only ${stock} left in stock</p>`
-      : `<p class="stock-line ok">In stock</p>`;
-  const sizeSelector = product.sizes && product.sizes.length
+  const stockLine = draft
+    ? `<p class="stock-line out">Coming soon</p>`
+    : oos
+      ? `<p class="stock-line out">Out of stock</p>`
+      : stock <= 5
+        ? `<p class="stock-line low">Only ${stock} left in stock</p>`
+        : `<p class="stock-line ok">In stock</p>`;
+  const sizeSelector = !draft && product.sizes && product.sizes.length
     ? `<div class="size-selector" role="group" aria-label="Select size">
         <span class="size-label">Size:</span>
         ${product.sizes.map((s, i) => {
@@ -709,9 +746,11 @@ function productBody(product, slug, catMeta, site, products, faqs) {
         }).join("")}
       </div>`
     : "";
-  const addBtn = oos
-    ? `<button class="add-to-cart" id="addToCartBtn" disabled>Out of Stock</button>`
-    : `<button class="add-to-cart" id="addToCartBtn">Add to Cart</button>`;
+  const addBtn = draft
+    ? `<button class="add-to-cart" id="addToCartBtn" disabled>Coming Soon</button>`
+    : oos
+      ? `<button class="add-to-cart" id="addToCartBtn" disabled>Out of Stock</button>`
+      : `<button class="add-to-cart" id="addToCartBtn">Add to Cart</button>`;
 
   return `
 <section class="category-hero product-hero">
@@ -726,23 +765,23 @@ function productBody(product, slug, catMeta, site, products, faqs) {
         <h1>${esc(product.name)}</h1>
         ${ratingRow(product, true)}
         <div class="product-price">
-          <span class="price" id="detailPrice">${fmtPrice(basePriceOf(product, startSize))}</span>${oldPrice}
+          <span class="price" id="detailPrice">${displayPrice(product, basePriceOf(product, startSize))}</span>${oldPrice}
         </div>
         ${stockLine}
         <p class="product-detail-desc">${esc(product.description || productDescription(product, site))}</p>
         ${sizeSelector}
         <div class="product-detail-actions">
-          <div class="qty-selector" data-id="${product.id}">
+          ${draft ? "" : `<div class="qty-selector" data-id="${product.id}">
             <button type="button" data-action="dec" aria-label="Decrease quantity">−</button>
             <span>1</span>
             <button type="button" data-action="inc" aria-label="Increase quantity">+</button>
-          </div>
+          </div>`}
           ${addBtn}
         </div>
-        <div class="product-perks">
+        ${draft ? "" : `<div class="product-perks">
           <span>🚚 Same-day delivery</span>
           <span>🎁 Free gift wrapping</span>
-        </div>
+        </div>`}
       </div>
     </div>
   </div>

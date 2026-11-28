@@ -3323,5 +3323,21 @@ window.GIFT_PRODUCTS = [
     "oldPrice": 0,
     "sizePrices": {},
     "description": "A hand-arranged basket of crunchy almonds and companion dry fruits — the classic Indian gift basket for festive visits, congratulations and quick thank-yous.\n\nProduct Details:\n\nContents: whole almonds paired with an assortment of premium dry fruits, arranged in a ready-to-gift basket.\n\nPackaging: gift basket finished with ribbon and a blank gift card.\n\nFreshness: packed in small batches and sealed to stay crisp.\n\nIdeal For:\n\nFestive visits, congratulations, thank-you gifts, corporate gifting and care packages.\n\nShips with free gift wrapping and same-day delivery in Delhi NCR, with express delivery to 99+ cities across India."
+  },
+  {
+    "id": 259,
+    "sku": "GFT-MB-001",
+    "name": "Money Bouquet",
+    "badge": null,
+    "emoji": "💐",
+    "image": "",
+    "price": 0,
+    "sizes": [],
+    "stock": 0,
+    "category": "flowers",
+    "gradient": "linear-gradient(135deg,#22c55e,#f1f5f9)",
+    "oldPrice": 0,
+    "sizePrices": {},
+    "description": "Money Bouquet is coming soon. Final contents, photography, price, and availability will be updated here shortly. Please contact Giftora for current gift options."
   }
 ];
