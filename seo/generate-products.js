@@ -64,6 +64,13 @@ const CATEGORY_META = {
 // Product-specific long-tail keywords, keyed by product id (js/products.js).
 // These replace the generic "buy <category> online" keywords on the product page.
 const PRODUCT_KEYWORDS = {
+  259: [
+    "money bouquet online India",
+    "cash bouquet delivery",
+    "money bouquet gift",
+    "money bouquet with chocolates",
+    "Money Bouquet coming soon",
+  ],
   9: [
     "red rose bouquet price online",
     "send red roses to Delhi same day",

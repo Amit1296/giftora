@@ -48,6 +48,8 @@ const OCCASION_FILTERS = {
   "engagement-gifts": ["flowers", "cakes", "combo", "teddy"],
   "graduation-gifts": ["combo", "cakes", "flowers", "toys"],
   "teachers-day-gifts": ["flowers", "cakes", "plants", "combo", "teddy"],
+  "christmas-gifts": ["cakes", "flowers", "plants", "chocolate bouquets", "dry fruit hampers", "combo", "teddy", "toys"],
+  "new-year-gifts": ["cakes", "flowers", "combo", "dry fruit hampers", "plants", "teddy"],
   "gifts-for-men": ["shoes", "belts", "sunglasses", "clothes"],
   "gifts-for-women": ["jewellery", "flowers", "teddy", "sunglasses"],
   "gifts-for-kids": ["toys", "teddy"],

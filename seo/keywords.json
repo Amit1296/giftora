@@ -232,7 +232,12 @@
         "flowers near me",
         "flower shop",
         "send flowers",
-        "flowers online"
+        "flowers online",
+        "Christmas flowers delivery India",
+        "Christmas bouquet online",
+        "red rose Christmas bouquet",
+        "Christmas flower and chocolate combo",
+        "New Year flowers delivery"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -254,7 +259,12 @@
         "indoor plants gift under 1000",
         "send plant gift to India same day",
         "plant delivery with gift wrapping",
-        "buy plants online Delhi NCR"
+        "buy plants online Delhi NCR",
+        "Christmas plant gifts India",
+        "sustainable Christmas gifts",
+        "plant gifts for Secret Santa",
+        "money plant gifts",
+        "snake plant gifts"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -291,7 +301,12 @@
         "eggless cake for birthday",
         "photo cake with flowers birthday",
         "flower cake for birthday",
-        "eggless flower cake delivery delhi"
+        "eggless flower cake delivery delhi",
+        "Christmas cake delivery India",
+        "Christmas photo cake",
+        "personalised Christmas cake",
+        "Christmas chocolate cake",
+        "New Year cake delivery"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -313,7 +328,12 @@
         "toys gift box for kids online",
         "birthday gift toys for kids",
         "safe educational toys India",
-        "send toys to India online"
+        "send toys to India online",
+        "Christmas gifts for kids India",
+        "Christmas toys for kids",
+        "kids cycle gift",
+        "ride-on car gift",
+        "Christmas gifts under ₹5,000 for kids"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -335,7 +355,11 @@
         "cake flower teddy combo Delhi",
         "value gift bundles online India",
         "combo gift delivery same day NCR",
-        "buy gift combo online under 2500"
+        "buy gift combo online under 2500",
+        "New Year flower and cake combo",
+        "cake and flowers gift combo",
+        "Christmas cake and flower hamper",
+        "teddy chocolate cake combo"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -362,7 +386,12 @@
         "premium nuts in India",
         "dry fruit gift packs",
         "dry fruits online delivery",
-        "affordable dry fruit gift basket"
+        "affordable dry fruit gift basket",
+        "Christmas dry fruit hamper India",
+        "Christmas gift hamper for family",
+        "dry fruit gift box",
+        "corporate Christmas hamper",
+        "New Year dry fruit gifts"
       ],
       "sitemap": {
         "priority": "0.8",
@@ -545,6 +574,49 @@
       "sitemap": {
         "priority": "0.3",
         "changefreq": "yearly"
+      }
+    },
+    "christmas-gifts.html": {
+      "type": "page",
+      "title": "Christmas Gifts Online India — Hampers, Cakes & Flowers | Giftora",
+      "description": "Shop Christmas gifts online in India — Christmas gift hampers, cakes, flowers, plants, combos, kids' gifts and Secret Santa gifts under ₹1,000 with delivery across India.",
+      "keywords": [
+        "Christmas gifts online India",
+        "Christmas gift hampers",
+        "Christmas combo gifts",
+        "Christmas gifts for family",
+        "Christmas gifts for friends",
+        "Christmas gifts under ₹1,000",
+        "Secret Santa gifts under ₹1,000 India",
+        "Secret Santa gifts for colleagues",
+        "office Christmas gift ideas",
+        "Secret Santa chocolate gifts",
+        "Secret Santa plant gifts"
+      ],
+      "sitemap": {
+        "priority": "0.9",
+        "changefreq": "weekly"
+      }
+    },
+    "new-year-gifts.html": {
+      "type": "page",
+      "title": "New Year Gifts Online — Cakes, Flowers & Corporate Hampers | Giftora",
+      "description": "Order New Year gifts online in India — cakes, flowers, gift combos, dry fruit hampers and corporate gifts for colleagues, employees, family and friends.",
+      "keywords": [
+        "New Year gifts online India",
+        "New Year gifts for colleagues India",
+        "Corporate New Year gifts",
+        "employee New Year gifts",
+        "New Year gift hampers",
+        "office New Year gifting",
+        "New Year gifts under ₹1,000",
+        "New Year cake delivery",
+        "New Year flowers delivery",
+        "New Year flower and cake combo"
+      ],
+      "sitemap": {
+        "priority": "0.9",
+        "changefreq": "weekly"
       }
     },
     "admin.html": {
