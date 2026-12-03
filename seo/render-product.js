@@ -481,14 +481,82 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
   ];
 }
 
-function productDescription(product, site) {
-  let txt = "";
-  if (product.description) {
-    txt = String(product.description).replace(/\s+/g, " ").trim();
+/* Supplier descriptions in the catalogue are pasted from marketplaces and often
+   carry "Product Title:", "Key Features:", "Ideal For:" labels and trailing
+   hashtag blocks. Strip that formatting so product pages and their meta
+   descriptions read as real copy instead of an import dump. */
+function cleanCatalogText(raw) {
+  if (!raw) return "";
+  let t = String(raw).replace(/\r\n?/g, "\n");
+  // Drop a trailing "Hashtags" / "Hashtags:" block and any leftover hashtags.
+  t = t.replace(/\n\s*hashtags?\b\s*:?[\s\S]*$/i, "\n");
+  t = t.replace(/(^|\s)#[A-Za-z0-9_]+/g, " ");
+  // Remove supplier labels while keeping the text that follows them.
+  t = t.replace(
+    /\b(product\s+title|product\s+name|title|product\s+description|description|key\s+features|features|product\s+details|product\s+specifications|specifications|ideal\s+for|ideal\s+gift\s+for)\s*:\s*/gi,
+    ""
+  );
+  t = t.replace(
+    /^\s*(product\s+title|product\s+name|title|hashtags?|key\s+features|features|product\s+details|product\s+specifications|specifications|ideal\s+for|ideal\s+gift\s+for|description)\s*$/gim,
+    ""
+  );
+  return t
+    .split("\n")
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function productParagraphs(product, site) {
+  const clean = cleanCatalogText(product.description);
+  if (!clean) return [productDescription(product, site)];
+  return clean.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).slice(0, 12);
+}
+
+/* Pick whole sentences up to `max` characters so snippets never end mid-word. */
+function sentenceSnippet(text, max) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const sentences = clean.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (const sentence of sentences) {
+    if (!out) { out = sentence; continue; }
+    if ((out + " " + sentence).length > max) break;
+    out += " " + sentence;
   }
+  if (out.length <= max) return out;
+  let cut = out.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  if (space > max * 0.6) cut = cut.slice(0, space);
+  return cut.replace(/[.,;:\s]+$/, "") + "\u2026";
+}
+
+function buildMetaDescription(product, cleanText, site) {
+  const paragraphs = String(cleanText || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const completeSentence = (p) => /[.!?][")']?$/.test(p);
+  const chosen =
+    paragraphs.find((p) => completeSentence(p) && p.length >= 60) ||
+    paragraphs.find(completeSentence) ||
+    paragraphs.find((p) => p.length >= 60) ||
+    paragraphs[0] ||
+    "";
+  const snippet = sentenceSnippet(chosen, 150);
+  const tail = ` Order online at ${site.name} with same-day delivery.`;
+  if (!snippet) {
+    return `${product.name} \u2014 order online at ${site.name} with same-day delivery and free gift wrapping.`;
+  }
+  if (snippet.length >= 90) return snippet;
+  const combined = snippet + tail;
+  return combined.length <= 158 ? combined : snippet;
+}
+
+function productDescription(product, site) {
+  const txt = cleanCatalogText(product.description);
   if (isDraft(product)) return txt || `${product.name} is coming soon at ${site.name}.`;
   return txt
-    ? `Buy ${product.name} online with same-day delivery at ${site.name}. ${txt}`
+    ? `${product.name}: ${txt}`
     : `Buy ${product.name} online with same-day delivery at ${site.name} at just ${fmtPrice(product.price)}. Free gift wrapping and secure payments.`;
 }
 
@@ -578,6 +646,9 @@ function productBody(product, slug, catMeta, site, products, faqs) {
     : oos
       ? `<button class="add-to-cart" id="addToCartBtn" disabled>Out of Stock</button>`
       : `<button class="add-to-cart" id="addToCartBtn">Add to Cart</button>`;
+  const descParas = productParagraphs(product, site)
+    .map((p) => `<p class="product-detail-desc">${esc(p)}</p>`)
+    .join("\n        ");
 
   return `
 <section class="category-hero product-hero">
@@ -595,7 +666,7 @@ function productBody(product, slug, catMeta, site, products, faqs) {
           <span class="price" id="detailPrice">${displayPrice(product, basePriceOf(product, startSize))}</span>${oldPrice}
         </div>
         ${stockLine}
-        <p class="product-detail-desc">${esc(product.description || productDescription(product, site))}</p>
+        ${descParas}
         ${sizeSelector}
         <div class="product-detail-actions">
           ${draft ? "" : `<div class="qty-selector" data-id="${product.id}">
@@ -702,7 +773,7 @@ function pageScript(product) {
 
 function buildPage(product, slug, catMeta, site, chrome, products) {
   const description = productDescription(product, site);
-  const metaDescription = fitEscaped(description, 156);
+  const metaDescription = buildMetaDescription(product, cleanCatalogText(product.description), site);
   const faqs = faqEntries(product);
   const meta = buildMeta(product, slug, catMeta, site, metaDescription);
   const jsonLd = JSON.stringify(buildJsonLd(product, slug, catMeta, site, description, faqs), null, 2);
