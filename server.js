@@ -1143,15 +1143,11 @@ async function handleRequest(req, res) {
   pathname = path.posix.normalize(pathname);
   if (!pathname.startsWith("/")) pathname = "/" + pathname;
 
-  /* /index.html is an alias of "/" (its canonical). 301 it instead of
-     serving 200, otherwise Google reports the homepage as
-     "Alternate page with proper canonical tag". Use an absolute Location:
-     Google recommends absolute redirect URLs so mis-hosted / proxied requests
-     cannot resolve the target relative to a wrong host. */
-  if (!requestedRoot && pathname === "/index.html") {
-    res.writeHead(301, { Location: SITE_URL + "/" + (url.search || ""), "Cache-Control": "public, max-age=86400" });
-    return res.end();
-  }
+  /* /index.html is an alias of "/" (its canonical). It is served as a 200
+     here, not 301'd, so Search Console classifies it as "Alternate page with
+     proper canonical tag" instead of "Page with redirect" and the redirect
+     validation can clear. The canonical tag, sitemap and every internal link
+     still point at "/", so Google consolidates the homepage there. */
 
   /* /products/index.html is the directory-index path of /products/ and was
      never a real page. 301 it to the homepage instead of 404ing, so it can
