@@ -510,8 +510,21 @@ const server = http.createServer(async (req, res) => {
 });
 
 async function handleRequest(req, res) {
-  const url = new URL(req.url, "http://localhost");
   const method = req.method;
+  /* A request-target starting with "//" (e.g. "///index.html") is parsed by
+     WHATWG URL as an authority, so its path collapses to "/" and the URL gets
+     served as a 200 duplicate of the homepage. Collapse the extra leading
+     slashes and 301 to the canonical single-slash path instead. */
+  const rawPath = (req.url || "/").split("?")[0];
+  if ((method === "GET" || method === "HEAD") && /^\/{2,}/.test(rawPath)) {
+    const collapsed = rawPath
+      .replace(/^\/{2,}/, "/")
+      .replace(/^\/index\.html$/i, "/");
+    const search = req.url.slice(rawPath.length);
+    res.writeHead(301, { Location: SITE_URL + collapsed + search, "Cache-Control": "public, max-age=86400" });
+    return res.end();
+  }
+  const url = new URL((req.url || "/").replace(/^\/{2,}/, "/"), "http://localhost");
   const ip = clientIp(req);
 
   if (method === "GET" || method === "HEAD") {
@@ -1144,6 +1157,29 @@ async function handleRequest(req, res) {
     return res.end();
   }
 
+  /* /products and /products/ are the parent directory of the product pages and
+     have no index.html; the extension allowlist used to answer them with a bare
+     403. Redirect to the homepage, matching /products/index.html above. */
+  if ((pathname === "/products" || pathname === "/products/") && method === "GET") {
+    res.writeHead(301, { Location: SITE_URL + "/" + (url.search || ""), "Cache-Control": "public, max-age=86400" });
+    return res.end();
+  }
+
+  /* Legacy .htm aliases (/index.htm, /about.htm) used to fall through the
+     extension allowlist and return a bare 403. 301 them to the equivalent
+     .html page when one exists; index's canonical is "/". Unknown .htm paths
+     now fall through to the branded 404 instead of a 403. */
+  const htmPath = pathname.replace(/\/+$/, "");
+  if (/\.htm$/i.test(htmPath)) {
+    const twin = path.basename(htmPath).toLowerCase().replace(/\.htm$/, ".html");
+    const onDisk = ROOT_HTML_FILES.get(twin);
+    if (onDisk) {
+      const dest = twin === "index.html" ? "/" : "/" + onDisk;
+      res.writeHead(301, { Location: SITE_URL + dest + (url.search || ""), "Cache-Control": "public, max-age=86400" });
+      return res.end();
+    }
+  }
+
   /* Trailing slash after a page name (/gift-delivery-lucknow.html/): crawlers
      and chat apps invent this variant on their own. 301 to the real page so a
      guessed URL costs neither a dead end nor a wasted crawl. */
@@ -1383,7 +1419,7 @@ async function handleRequest(req, res) {
      source/config/artifact file is denied the moment it lands in the repo,
      with no server.js edit required. */
   const PUBLIC_EXTS = new Set([
-    ".html", ".css", ".js", ".json", ".txt", ".xml", ".svg",
+    ".html", ".htm", ".css", ".js", ".json", ".txt", ".xml", ".svg",
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2",
   ]);
   /* Root-level non-asset files that must stay reachable regardless of extension. */
@@ -1391,7 +1427,7 @@ async function handleRequest(req, res) {
     "robots.txt", "llms.txt", "sitemap.xml", "bingSiteAuth.xml".toLowerCase(),
     "google7700e6aeefbc94c5.html", "logo.svg",
   ]);
-  const PUBLIC_ROOT_EXTS = new Set([".html", ".svg", ".xml"]);
+  const PUBLIC_ROOT_EXTS = new Set([".html", ".htm", ".svg", ".xml"]);
 
   /* IndexNow key file (<key>.txt at the root) must stay reachable so search
      engines accept instant crawl pings (`npm run seo:ping`). */
@@ -1423,9 +1459,12 @@ async function handleRequest(req, res) {
     ((lowerPath.startsWith("/products/") && pathname.length > "/products/".length) ||
       /^\/gift-delivery-[a-z-]+\/?$/.test(lowerPath));
   if (bareHtml) {
+    const isProduct = lowerPath.startsWith("/products/");
     const htmlDest =
-      (lowerPath.startsWith("/products/") ? pathname : lowerPath.replace(/\/$/, "")) + ".html";
-    if (fs.existsSync(path.join(ROOT, htmlDest))) {
+      (isProduct ? pathname : lowerPath.replace(/\/$/, "")) + ".html";
+    /* Product pages are rendered from the catalogue, not stored on disk, so a
+       bare /products/<slug> must redirect even when no file exists. */
+    if (isProduct || fs.existsSync(path.join(ROOT, htmlDest))) {
       res.writeHead(301, {
         Location: SITE_URL + htmlDest + (url.search || ""),
         "Cache-Control": "public, max-age=86400",
@@ -1495,7 +1534,7 @@ async function handleRequest(req, res) {
     }
     /* Branded 404 for page requests; missing assets keep the plain reply so a
        broken image never returns HTML. */
-    const wantsHtml = !requestExt || requestExt === ".html";
+    const wantsHtml = !requestExt || requestExt === ".html" || requestExt === ".htm";
     const notFoundFile = path.join(ROOT, "404.html");
     if (wantsHtml && fs.existsSync(notFoundFile)) {
       try {
