@@ -516,15 +516,19 @@ async function handleRequest(req, res) {
      served as a 200 duplicate of the homepage. Collapse the extra leading
      slashes and 301 to the canonical single-slash path instead. */
   const rawPath = (req.url || "/").split("?")[0];
-  if ((method === "GET" || method === "HEAD") && /^\/{2,}/.test(rawPath)) {
-    const collapsed = rawPath
+  /* Browsers and chat apps treat "\" as "/" too; WHATWG URL also does, which
+     turns "/\index.html" into the authority "index.html" and serves a 200
+     homepage duplicate. Normalize before parsing so it 301s like //index.html. */
+  const slashPath = rawPath.replace(/\\/g, "/");
+  if ((method === "GET" || method === "HEAD") && (slashPath !== rawPath || /^\/{2,}/.test(slashPath))) {
+    const collapsed = slashPath
       .replace(/^\/{2,}/, "/")
       .replace(/^\/index\.html$/i, "/");
     const search = req.url.slice(rawPath.length);
     res.writeHead(301, { Location: SITE_URL + collapsed + search, "Cache-Control": "public, max-age=86400" });
     return res.end();
   }
-  const url = new URL((req.url || "/").replace(/^\/{2,}/, "/"), "http://localhost");
+  const url = new URL((req.url || "/").replace(/\\/g, "/").replace(/^\/{2,}/, "/"), "http://localhost");
   const ip = clientIp(req);
 
   if (method === "GET" || method === "HEAD") {
