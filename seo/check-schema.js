@@ -109,7 +109,19 @@ function localImagePath(ref) {
 
 function imageMissing(ref) {
   const full = localImagePath(ref);
-  return full ? !fs.existsSync(full) : false;
+  if (!full) return false;
+  if (fs.existsSync(full)) return false;
+  /* Product photos are stored as PNG/JPG in git and converted to WebP on the
+   * server, so a .webp reference has no matching file in the working copy even
+   * though it resolves (200 image/webp) in production. Accept the same
+   * basename with another image extension instead of failing the deploy. */
+  const ext = path.extname(full);
+  if (!/^\.(webp|png|jpe?g)$/i.test(ext)) return true;
+  const base = full.slice(0, -ext.length);
+  for (const alt of [".webp", ".png", ".jpg", ".jpeg"]) {
+    if (alt !== ext.toLowerCase() && fs.existsSync(base + alt)) return false;
+  }
+  return true;
 }
 
 const errors = [];

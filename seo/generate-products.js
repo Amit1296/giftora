@@ -268,6 +268,23 @@ function fit(s, max) {
   return out.trimEnd() + "\u2026";
 }
 
+/* Titles must never end mid-phrase: a literal "..." in <title>/og:title reads
+ * as auto-generated content and wastes SERP space. Keep the whole product name
+ * and shorten the trailing qualifier until the phrase fits. */
+function titleFor(name, draft) {
+  const tail = draft ? "Coming Soon" : "Buy Online";
+  const candidates = [
+    `${name} \u2014 ${tail} at Giftora`,
+    `${name} \u2014 ${tail}`,
+    `${name} \u2014 Giftora`,
+    name,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= 60) return candidate;
+  }
+  return name;
+}
+
 function fixPaths(html) {
   return html.replace(/(href|src)="(?!https?:|data:|#|\/|mailto:|tel:)([^"]+)"/g, '$1="../$2"');
 }
@@ -332,7 +349,7 @@ function keywordList(list) {
 function buildMeta(product, slug, catMeta, site, description) {
   const url = `${site.url}/products/${slug}.html`;
   const draft = isDraft(product);
-  const title = fit(`${product.name} — ${draft ? "Coming Soon" : "Buy Online"} at Giftora`, 60);
+  const title = titleFor(product.name, draft);
   const custom = PRODUCT_KEYWORDS[product.id];
   const keywords = keywordList(custom && custom.length
     ? custom

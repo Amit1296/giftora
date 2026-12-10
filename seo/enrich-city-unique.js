@@ -706,7 +706,13 @@ function main() {
       continue;
     }
     const original = fs.readFileSync(file, "utf8");
-    const res = inject(original, c, pinMap.get(c.slug) || null);
+    /* Compare and regenerate on LF only: the repo is checked out with CRLF on
+     * Windows, while inject() emits LF, so a raw string compare reported drift
+     * on every page that had already been generated. Remember the file's own
+     * EOL style and restore it on write so a no-op run stays a no-op. */
+    const usesCrlf = original.indexOf("\r\n") !== -1;
+    const normalized = original.replace(/\r\n/g, "\n");
+    const res = inject(normalized, c, pinMap.get(c.slug) || null);
     const next = res[0];
     const changes = res[1];
 
@@ -716,12 +722,12 @@ function main() {
     if (bad.length) problems.push(c.slug + ": " + bad.join(", "));
 
     if (CHECK_ONLY) {
-      if (next !== original) problems.push(c.slug + ": drift (run script without --check)");
+      if (next !== normalized) problems.push(c.slug + ": drift (run script without --check)");
       continue;
     }
 
-    if (next !== original) {
-      fs.writeFileSync(file, next, "utf8");
+    if (next !== normalized) {
+      fs.writeFileSync(file, usesCrlf ? next.replace(/\n/g, "\r\n") : next, "utf8");
       updated++;
       console.log("  " + c.slug + ": " + changes.join(", "));
     } else {
