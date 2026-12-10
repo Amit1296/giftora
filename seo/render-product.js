@@ -125,6 +125,26 @@ function fit(s, max) {
   return out.trimEnd() + "\u2026";
 }
 
+/* A <title> must never end mid-phrase: a literal "\u2026" reads as
+ * auto-generated metadata and wastes SERP space. Keep the whole product name
+ * (so the page keeps ranking for what it always ranked for) and shorten only
+ * the trailing qualifier until the phrase fits inside 60 characters.
+ * Mirrors titleFor() in seo/generate-products.js so the generated files and
+ * the runtime-rendered pages always agree. */
+function titleFor(name, draft) {
+  const tail = draft ? "Coming Soon" : "Buy Online";
+  const candidates = [
+    `${name} \u2014 ${tail} at Giftora`,
+    `${name} \u2014 ${tail}`,
+    `${name} \u2014 Giftora`,
+    name,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= 60) return candidate;
+  }
+  return name;
+}
+
 function trimLastChar(s) {
   if (!s.length) return s;
   return /[\uDC00-\uDFFF]$/.test(s) ? s.slice(0, -2) : s.slice(0, -1);
@@ -204,7 +224,7 @@ function keywordList(list) {
 function buildMeta(product, slug, catMeta, site, description) {
   const url = `${site.url}/products/${slug}.html`;
   const draft = isDraft(product);
-  const title = fit(`${product.name} \u2014 ${draft ? "Coming Soon" : "Buy Online"} at Giftora`, 60);
+  const title = titleFor(product.name, draft);
   const custom = PRODUCT_KEYWORDS[product.id];
   const keywords = keywordList(custom && custom.length
     ? custom
