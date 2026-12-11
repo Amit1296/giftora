@@ -1,5 +1,29 @@
 [
   {
+    "code": "NEWYEAR15",
+    "type": "percent",
+    "value": 15,
+    "active": true,
+    "validFrom": "2026-12-11",
+    "validUntil": "2027-01-06",
+    "minOrder": 0,
+    "maxDiscount": 300,
+    "usageLimit": 0,
+    "used": 0
+  },
+  {
+    "code": "XMAS15",
+    "type": "percent",
+    "value": 15,
+    "active": true,
+    "validFrom": "2026-12-11",
+    "validUntil": "2026-12-31",
+    "minOrder": 0,
+    "maxDiscount": 300,
+    "usageLimit": 0,
+    "used": 0
+  },
+  {
     "code": "TEACHER15",
     "type": "percent",
     "value": 15,

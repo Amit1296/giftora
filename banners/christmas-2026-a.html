@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — Christmas Evergreen &amp; Gold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 36px 24px 60px; background: #efeae2; font-family: "Poppins", sans-serif; }
+  .preview-label { max-width: 1200px; margin: 0 auto 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6b6459; font-weight: 700; }
+
+  /* ================= BANNER A ================= */
+  .xmA {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 46px; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto; min-height: 336px;
+    padding: 44px 54px;
+    border-radius: 26px;
+    border: 1px solid rgba(21, 68, 52, .16);
+    background:
+      radial-gradient(80% 120% at 92% 2%, rgba(214, 176, 96, .30) 0%, rgba(255, 255, 255, 0) 58%),
+      radial-gradient(70% 110% at 4% 100%, rgba(21, 68, 52, .10) 0%, rgba(255, 255, 255, 0) 62%),
+      linear-gradient(116deg, #fdfaf2 0%, #f7f0e0 52%, #f2e8d3 100%);
+    box-shadow: 0 24px 56px rgba(48, 40, 26, .16);
+  }
+  /* dotted evergreen ring, top right */
+  .xmA::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    width: 470px; height: 470px; right: -140px; top: -190px;
+    background: repeating-radial-gradient(circle at 50% 50%,
+      rgba(21, 68, 52, .28) 0 2px, rgba(21, 68, 52, 0) 2px 18px);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 40%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 40%, transparent 72%);
+    animation: xmA-spin 160s linear infinite;
+  }
+  /* gold dotted ring, lower left */
+  .xmA::after {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    width: 280px; height: 280px; left: -110px; bottom: -140px;
+    background: repeating-radial-gradient(circle at 50% 50%,
+      rgba(196, 152, 66, .50) 0 1.5px, transparent 1.5px 13px);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 70%);
+  }
+  @keyframes xmA-spin { to { rotate: 360deg; } }
+
+  /* hanging baubles */
+  .xmA-bauble {
+    position: absolute; z-index: 0; width: 18px; height: 18px; border-radius: 50%;
+    top: var(--hang, 84px);
+    transform-origin: 50% calc(-1 * var(--hang, 84px));
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,.18);
+  }
+  /* the thread runs from the top edge of the banner down to the bauble */
+  .xmA-bauble::before {
+    content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--hang, 84px);
+    background: linear-gradient(rgba(21,68,52,.42), rgba(21,68,52,.18));
+    translate: -50% 0;
+  }
+  .xmA-bauble::after {
+    content: ""; position: absolute; left: 50%; top: -3px; translate: -50% 0;
+    width: 6px; height: 5px; border-radius: 1px;
+    background: #b98f45;
+  }
+  .xmA-bauble.b1 { --hang: 62px; left: 78%; background: radial-gradient(circle at 32% 28%, #ffe9a8, #c49a42 62%, #8f6a1f); animation: xmA-sway 7s ease-in-out infinite; }
+  .xmA-bauble.b2 { --hang: 106px; left: 85%; width: 14px; height: 14px; background: radial-gradient(circle at 32% 28%, #e8f2ea, #2f6b52 60%, #16402f); animation: xmA-sway 8.5s ease-in-out infinite .8s; }
+  .xmA-bauble.b3 { --hang: 46px; left: 92%; background: radial-gradient(circle at 32% 28%, #fff3df, #cfae7a 62%, #9a7a44); animation: xmA-sway 6.4s ease-in-out infinite 1.6s; }
+  @keyframes xmA-sway { 0%, 100% { rotate: -3.5deg; } 50% { rotate: 3.5deg; } }
+
+  .xmA-media {
+    position: relative; z-index: 1; flex: 0 0 auto;
+    width: 246px; height: 296px;
+    border-radius: 150px 150px 22px 22px;
+    border: 1.5px solid rgba(21, 68, 52, .40);
+    background: #fbf6ea;
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, .55), 0 22px 46px rgba(43, 35, 20, .22);
+    overflow: hidden; display: block; text-decoration: none;
+  }
+  .xmA-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .xmA-tag {
+    position: absolute; z-index: 2; left: 50%; bottom: 14px; translate: -50% 0;
+    font-size: .74rem; font-weight: 800; letter-spacing: .06em;
+    color: #fdfaf2; background: #154434;
+    padding: 7px 15px; border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(21, 68, 52, .35); white-space: nowrap;
+  }
+
+  .xmA-copy { position: relative; z-index: 1; flex: 1 1 420px; min-width: 280px; display: flex; flex-direction: column; gap: 13px; }
+  .xmA-delivery {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: #154434; background: rgba(21, 68, 52, .07);
+    border: 1px solid rgba(21, 68, 52, .20);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .xmA-delivery i { width: 6px; height: 6px; border-radius: 50%; background: #1f9d63; box-shadow: 0 0 8px rgba(31, 157, 99, .8); }
+  .xmA-eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #977033; }
+  .xmA-title {
+    margin: 0; font-family: "Fraunces", serif; font-weight: 800;
+    font-size: clamp(1.95rem, 3.5vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em;
+    color: #154434;
+  }
+  .xmA-title em { font-style: italic; color: #a97c2e; }
+  .xmA-sub { margin: 0; max-width: 48ch; color: #4c4a42; font-size: 1rem; line-height: 1.58; }
+  .xmA-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+  .xmA-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .8rem; font-weight: 600; color: #2c3d33;
+    background: rgba(255, 255, 255, .78);
+    border: 1.5px dashed rgba(169, 124, 46, .45);
+    padding: 8px 14px; border-radius: 12px;
+  }
+  .xmA-count {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .8rem; font-weight: 700; letter-spacing: .03em;
+    color: #fdfaf2; background: linear-gradient(135deg, #1c5741, #123a2c);
+    padding: 9px 15px; border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(21, 68, 52, .26);
+  }
+  .xmA-cta {
+    align-self: flex-start; margin-top: 6px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: .98rem; color: #fdfaf2; text-decoration: none;
+    background: linear-gradient(135deg, #1c5741, #103528);
+    padding: 14px 28px; border-radius: 999px;
+    box-shadow: 0 14px 28px rgba(21, 68, 52, .26);
+    transition: transform .22s, box-shadow .22s;
+  }
+  .xmA-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(21, 68, 52, .34); }
+  .xmA-cta span { font-size: 1.05em; }
+
+
+  /* ===== Santa + gift sack ===== */
+  .xmA-santa {
+    position: relative; z-index: 1; flex: 0 0 auto; order: 3;
+    align-self: flex-end; width: clamp(150px, 17.5vw, 208px); margin-bottom: -14px;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 26px rgba(48, 40, 26, .22));
+  }
+  .xmA-santa::before { content: ""; position: absolute; z-index: -1; inset: -12% -18% -6% -18%; border-radius: 50%; background: radial-gradient(circle at 50% 62%, rgba(255, 232, 196, .55) 0%, rgba(255, 232, 196, 0) 68%); }
+  .xmA-santa svg { display: block; width: 100%; height: auto; }
+
+  /* hide the ornament set once the copy column reaches the right edge */
+  @media (max-width: 1060px) { .xmA-bauble { display: none; } }
+  @media (max-width: 900px) { .xmA-santa { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .xmA-santa { filter: drop-shadow(0 16px 26px rgba(48, 40, 26, .22)); } }
+
+  @media (max-width: 860px) {
+    .xmA { padding: 30px 24px; gap: 26px; border-radius: 20px; }
+    .xmA-media { width: 158px; height: 178px; border-radius: 96px 96px 16px 16px; }
+    .xmA-title { font-size: 1.7rem; }
+    .xmA-sub { font-size: .93rem; }
+    .xmA::before { width: 330px; height: 330px; right: -130px; top: -170px; }
+    .xmA-bauble { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmA::before, .xmA-bauble { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-label">Concept A · Christmas — Evergreen &amp; Gold, ivory paper, hanging baubles</div>
+
+  <section class="xmA">
+
+    <div class="xmA-santa" aria-hidden="true">
+      <svg viewBox="0 0 240 300" role="img" aria-label="Santa with his gift sack">
+            <!-- ===== sack ===== -->
+            <g>
+              <path d="M156 196 C146 204 140 240 148 262 C156 282 192 286 214 278 C232 271 238 246 234 226 C230 206 216 190 198 190 C180 190 164 188 156 196 Z" fill="#a9743c"/>
+              <path d="M156 196 C170 216 178 246 174 276 C186 280 204 278 216 272 C232 265 237 244 233 226 C229 208 216 192 198 191 C180 190 164 189 156 196 Z" fill="#8a5a2c" opacity=".5"/>
+              <!-- sack neck + tie -->
+              <path d="M158 196 C166 184 180 180 192 182 C204 184 214 190 216 196 C204 202 190 202 180 200 C170 198 162 198 158 196 Z" fill="#c1904f"/>
+              <path d="M176 190 C180 178 192 176 198 184" fill="none" stroke="#f0d9a8" stroke-width="4" stroke-linecap="round"/>
+              <!-- gifts in the sack -->
+              <rect x="176" y="158" width="28" height="26" rx="3" fill="#b3342f"/>
+              <rect x="186" y="158" width="7" height="26" fill="#e8c076"/>
+              <rect x="176" y="168" width="28" height="7" fill="#e8c076"/>
+              <rect x="150" y="166" width="22" height="20" rx="3" fill="#2f6b52"/>
+              <rect x="159" y="166" width="5" height="20" fill="#e8c076"/>
+              <rect x="195" y="170" width="18" height="18" rx="3" fill="#e8c076"/>
+              <rect x="202" y="170" width="4" height="18" fill="#b3342f"/>
+            </g>
+      
+            <!-- ===== legs ===== -->
+            <rect x="72" y="252" width="26" height="40" rx="10" fill="#241c1b"/>
+            <rect x="108" y="252" width="26" height="40" rx="10" fill="#241c1b"/>
+      
+            <!-- ===== coat ===== -->
+            <path d="M68 150 C58 176 54 214 54 250 Q54 258 62 258 L142 258 Q150 258 150 250 C150 214 146 176 136 150 Q102 140 68 150 Z" fill="#a3232b"/>
+            <path d="M68 150 C58 176 54 214 54 250 Q54 258 62 258 L78 258 C78 220 80 176 88 152 Z" fill="#8c1b24" opacity=".5"/>
+            <rect x="54" y="244" width="96" height="15" rx="7" fill="#fbf6ec"/>
+            <!-- belt -->
+            <rect x="54" y="206" width="96" height="15" fill="#241c1b"/>
+            <rect x="90" y="202" width="20" height="23" rx="4" fill="#d8ab52"/>
+            <rect x="95" y="208" width="10" height="11" rx="2" fill="#241c1b"/>
+      
+            <!-- ===== arms ===== -->
+            <path d="M74 160 C60 170 52 186 50 200" fill="none" stroke="#ad262e" stroke-width="19" stroke-linecap="round"/>
+            <path d="M132 158 C148 166 160 178 166 190" fill="none" stroke="#ad262e" stroke-width="19" stroke-linecap="round"/>
+            <circle cx="49" cy="204" r="8.5" fill="#f2c6a4"/>
+            <circle cx="168" cy="192" r="8.5" fill="#f2c6a4"/>
+      
+            <!-- ===== head ===== -->
+            <circle cx="102" cy="104" r="28" fill="#f2c6a4"/>
+            <circle cx="75" cy="107" r="5.5" fill="#eab894"/>
+            <circle cx="129" cy="107" r="5.5" fill="#eab894"/>
+            <!-- beard -->
+            <path d="M77 98 C72 128 84 160 102 160 C120 160 132 128 127 98 C118 91 86 91 77 98 Z" fill="#fbf6ec"/>
+            <path d="M84 132 C90 140 96 143 102 143 C108 143 114 140 120 132" fill="none" stroke="#eee4d3" stroke-width="1.6"/>
+            <!-- moustache -->
+            <path d="M102 116 C96 111 88 111 84 116 C88 123 96 124 102 119 C108 124 116 123 120 116 C116 111 108 111 102 116 Z" fill="#fbf6ec"/>
+            <!-- nose -->
+            <ellipse cx="102" cy="112" rx="6.4" ry="6" fill="#e08a70"/>
+            <!-- eyes -->
+            <circle cx="92" cy="100" r="2.5" fill="#2b2320"/>
+            <circle cx="112" cy="100" r="2.5" fill="#2b2320"/>
+            <path d="M87 94 q5 -2.5 9 0" fill="none" stroke="#fbf6ec" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M108 94 q5 -2.5 9 0" fill="none" stroke="#fbf6ec" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="84" cy="107" r="4.6" fill="#e79a86" opacity=".4"/>
+            <circle cx="120" cy="107" r="4.6" fill="#e79a86" opacity=".4"/>
+      
+            <!-- ===== hat ===== -->
+            <path d="M76 86 C64 62 76 30 100 26 C122 22 144 34 148 48 C138 58 122 64 106 68 C94 71 83 77 76 86 Z" fill="#a3232b"/>
+            <path d="M76 86 C64 62 76 30 100 26 C110 24.5 120 26 128 30 C114 36 100 44 92 54 C84 64 79 75 76 86 Z" fill="#8c1b24" opacity=".5"/>
+            <rect x="70" y="76" width="66" height="14" rx="7" fill="#fbf6ec" transform="rotate(-7 103 83)"/>
+            <circle cx="149" cy="51" r="9.5" fill="#fbf6ec"/>
+          </svg>
+    </div>
+
+    <span class="xmA-bauble b1" aria-hidden="true"></span>
+    <span class="xmA-bauble b2" aria-hidden="true"></span>
+    <span class="xmA-bauble b3" aria-hidden="true"></span>
+
+    <a class="xmA-media" href="/products/grand-dry-fruits-chocolate-hamper.html" aria-label="Grand Dry Fruits &amp; Chocolate Hamper">
+      <img src="../uploads/img_2026_09_12_18_06_07e34ed8.png" width="246" height="296" alt="Grand Dry Fruits &amp; Chocolate Hamper from Giftora">
+      <span class="xmA-tag">₹1,999</span>
+    </a>
+
+    <div class="xmA-copy">
+      <span class="xmA-delivery"><i></i> Same-Day Delivery in Delhi NCR</span>
+      <span class="xmA-eyebrow">Christmas 2026 · 25 December</span>
+      <h2 class="xmA-title">Christmas, <em>Wrapped in Gold</em></h2>
+      <p class="xmA-sub">Dry-fruit hampers, white-forest cakes and roses — gift-wrapped free and delivered before the tree goes up.</p>
+      <div class="xmA-row">
+        <span class="xmA-chip">Free gift wrapping</span>
+        <span class="xmA-chip">Use code <strong>XMAS15</strong> · 15% off</span>
+        <span class="xmA-count">Christmas in 14 days</span>
+      </div>
+      <a class="xmA-cta" href="/christmas-gifts.html">Shop Christmas Gifts <span>→</span></a>
+    </div>
+  </section>
+</body>
+</html>

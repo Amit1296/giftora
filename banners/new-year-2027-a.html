@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C — New Year Champagne Noir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 36px 24px 60px; background: #efeae2; font-family: "Poppins", sans-serif; }
+  .preview-label { max-width: 1200px; margin: 0 auto 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6b6459; font-weight: 700; }
+
+  /* ================= BANNER C ================= */
+  .nyA {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 46px; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto; min-height: 336px;
+    padding: 44px 54px;
+    border-radius: 26px;
+    border: 1px solid rgba(226, 187, 106, .28);
+    background:
+      radial-gradient(70% 120% at 90% 0%, rgba(226, 187, 106, .22) 0%, rgba(9, 9, 12, 0) 58%),
+      radial-gradient(60% 110% at 4% 100%, rgba(120, 96, 44, .26) 0%, rgba(9, 9, 12, 0) 60%),
+      linear-gradient(118deg, #08080b 0%, #0f0f14 50%, #16130f 100%);
+    box-shadow: 0 26px 60px rgba(8, 8, 10, .42);
+  }
+  /* ghost year numeral */
+  .nyA::before {
+    content: "2027"; position: absolute; z-index: 0; pointer-events: none;
+    right: -18px; bottom: -74px;
+    font-family: "Fraunces", serif; font-weight: 800; font-size: 260px; line-height: 1;
+    letter-spacing: -.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(226, 187, 106, .18);
+    background: linear-gradient(180deg, rgba(226, 187, 106, .13), rgba(226, 187, 106, 0));
+    -webkit-background-clip: text; background-clip: text;
+  }
+  /* fine gold rays from lower left */
+  .nyA::after {
+    content: ""; position: absolute; z-index: 0; inset: -20%; pointer-events: none;
+    background: conic-gradient(from 200deg at 6% 100%,
+      rgba(226, 187, 106, 0) 0deg, rgba(226, 187, 106, .14) 11deg, rgba(226, 187, 106, 0) 22deg,
+      rgba(226, 187, 106, 0) 40deg, rgba(255, 228, 170, .10) 50deg, rgba(226, 187, 106, 0) 62deg);
+    -webkit-mask-image: radial-gradient(120% 120% at 6% 100%, #000 8%, transparent 60%);
+    mask-image: radial-gradient(120% 120% at 6% 100%, #000 8%, transparent 60%);
+  }
+
+  .nyA-spark { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffe9bd; box-shadow: 0 0 11px 2px rgba(255, 220, 150, .8); animation: nyA-twinkle 4.2s ease-in-out infinite; }
+  .nyA-spark.s1 { top: 16%; left: 33%; }
+  .nyA-spark.s2 { top: 66%; left: 45%; animation-delay: 1.1s; width: 3px; height: 3px; }
+  .nyA-spark.s3 { top: 26%; right: 30%; animation-delay: 2.1s; }
+  .nyA-spark.s4 { bottom: 15%; right: 13%; animation-delay: 3s; width: 3px; height: 3px; }
+  @keyframes nyA-twinkle { 0%, 100% { opacity: .12; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.4); } }
+
+  .nyA-media {
+    position: relative; z-index: 1; flex: 0 0 auto;
+    width: 246px; height: 292px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(226, 187, 106, .52);
+    background: #12100c;
+    box-shadow: 0 0 0 6px rgba(226, 187, 106, .08), 0 24px 52px rgba(0, 0, 0, .5);
+    overflow: hidden; display: block; text-decoration: none;
+  }
+  .nyA-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nyA-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9, 9, 12, .16) 0%, transparent 36%, rgba(9, 9, 12, .40) 100%);
+  }
+  .nyA-tag {
+    position: absolute; z-index: 2; left: 14px; bottom: 14px;
+    font-size: .74rem; font-weight: 800; letter-spacing: .05em;
+    color: #21180a; background: linear-gradient(135deg, #f4d69a, #dcb264);
+    padding: 7px 13px; border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+  }
+
+  .nyA-copy { position: relative; z-index: 1; flex: 1 1 420px; min-width: 280px; display: flex; flex-direction: column; gap: 13px; }
+  .nyA-delivery {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: #f3ddb4; background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(226, 187, 106, .34);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .nyA-delivery i { width: 6px; height: 6px; border-radius: 50%; background: #7fe0b0; box-shadow: 0 0 8px #7fe0b0; }
+  .nyA-eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #dcb264; }
+  .nyA-title {
+    margin: 0; font-family: "Fraunces", serif; font-weight: 800;
+    font-size: clamp(1.95rem, 3.5vw, 2.8rem); line-height: 1.06; letter-spacing: -.015em;
+    background: linear-gradient(100deg, #fff4dc 0%, #e8c17a 36%, #fffaf0 58%, #c79a4d 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nyA-sub { margin: 0; max-width: 47ch; color: rgba(243, 236, 224, .74); font-size: 1rem; line-height: 1.58; }
+  .nyA-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+  .nyA-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .8rem; font-weight: 600; color: #f0dcb6;
+    background: rgba(226, 187, 106, .08);
+    border: 1.5px dashed rgba(226, 187, 106, .42);
+    padding: 8px 14px; border-radius: 12px;
+  }
+  .nyA-count {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+    color: #21180a; background: linear-gradient(135deg, #f4d69a, #dcb264);
+    padding: 9px 15px; border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(220, 178, 100, .22);
+  }
+  .nyA-cta {
+    align-self: flex-start; margin-top: 6px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: .98rem; color: #1c1408; text-decoration: none;
+    background: linear-gradient(135deg, #f7dfa8, #dcb264);
+    padding: 14px 30px; border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(220, 178, 100, .26);
+    transition: transform .22s, box-shadow .22s;
+  }
+  .nyA-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(220, 178, 100, .38); }
+  .nyA-cta span { font-size: 1.05em; }
+
+
+  /* ===== fireworks ===== */
+  .nf { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
+  .nf .fw-burst { transform-origin: 50% 50%; filter: drop-shadow(0 0 5px rgba(255, 225, 160, .55)); animation: nf-burst 3.2s linear infinite both; animation-delay: var(--d, 0s); }
+  .nf .fw-tips { transform-origin: 50% 50%; animation: nf-burst 3.2s linear infinite both; animation-delay: var(--d, 0s); }
+  @keyframes nf-burst {
+    0% { transform: scale(.06); opacity: 0; }
+    4% { opacity: 1; }
+    26% { transform: scale(1); opacity: .95; }
+    100% { transform: scale(1.14); opacity: 0; }
+  }
+
+  @media (max-width: 1150px) { .nf { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .nf .fw-burst, .nf .fw-tips { animation: none; opacity: .4; } }
+
+  @media (max-width: 860px) {
+    .nyA { padding: 30px 24px; gap: 26px; border-radius: 20px; }
+    .nyA-media { width: 152px; height: 170px; border-radius: 16px; }
+    .nyA-title { font-size: 1.7rem; }
+    .nyA-sub { font-size: .93rem; }
+    .nyA::before { font-size: 150px; bottom: -40px; right: -10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nyA-spark { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-label">Concept C · New Year — Champagne Noir, black paper, gold foil, ghost 2027</div>
+
+  <section class="nyA">
+    <svg class="nf" style="left:77%;top:-6%;width:200px;height:200px;--d:0s" viewBox="-55 -55 110 110" aria-hidden="true">
+      <g stroke="#ffe6ac" stroke-linecap="round" fill="none" class="fw-burst">
+        <g stroke-width="2" stroke-opacity="0.95">
+          <line x1="0" y1="0" x2="0" y2="-40" transform="rotate(-2.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-44" transform="rotate(25.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-37" transform="rotate(43.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-47" transform="rotate(70.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-41" transform="rotate(88.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-36" transform="rotate(115.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-40" transform="rotate(133.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-44" transform="rotate(160.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-37" transform="rotate(178.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-47" transform="rotate(205.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-41" transform="rotate(223.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-36" transform="rotate(250.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-40" transform="rotate(268.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-44" transform="rotate(295.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-37" transform="rotate(313.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-47" transform="rotate(340.0)"/>
+        </g>
+        <g stroke-width="1.5" stroke-opacity="0.5">
+          <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(20.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-19" transform="rotate(70.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-29" transform="rotate(110.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-23" transform="rotate(160.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-18" transform="rotate(200.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-22" transform="rotate(250.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(290.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-19" transform="rotate(340.0)"/>
+        </g>
+      </g>
+      <g fill="#ffe6ac" class="fw-tips">
+        <circle cx="1.40" cy="-39.98" r="1.7"/>
+        <circle cx="-18.60" cy="-39.88" r="1.7"/>
+        <circle cx="-25.23" cy="-27.06" r="1.7"/>
+        <circle cx="-44.17" cy="-16.07" r="1.7"/>
+        <circle cx="-40.98" cy="-1.43" r="1.7"/>
+        <circle cx="-32.63" cy="15.21" r="1.7"/>
+        <circle cx="-29.25" cy="27.28" r="1.7"/>
+        <circle cx="-15.05" cy="41.35" r="1.7"/>
+        <circle cx="-1.29" cy="36.98" r="1.7"/>
+        <circle cx="19.86" cy="42.60" r="1.7"/>
+        <circle cx="27.96" cy="29.99" r="1.7"/>
+        <circle cx="33.83" cy="12.31" r="1.7"/>
+        <circle cx="39.98" cy="1.40" r="1.7"/>
+        <circle cx="39.88" cy="-18.60" r="1.7"/>
+        <circle cx="27.06" cy="-25.23" r="1.7"/>
+        <circle cx="16.07" cy="-44.17" r="1.7"/>
+      </g>
+    </svg>
+    <svg class="nf" style="right:-3%;top:30%;width:160px;height:160px;--d:0.9s" viewBox="-55 -55 110 110" aria-hidden="true">
+      <g stroke="#e9c98d" stroke-linecap="round" fill="none" class="fw-burst">
+        <g stroke-width="2" stroke-opacity="0.95">
+          <line x1="0" y1="0" x2="0" y2="-34" transform="rotate(-2.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-38" transform="rotate(32.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-31" transform="rotate(58.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-41" transform="rotate(92.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-35" transform="rotate(118.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-30" transform="rotate(152.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-34" transform="rotate(178.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-38" transform="rotate(212.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-31" transform="rotate(238.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-41" transform="rotate(272.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-35" transform="rotate(298.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-30" transform="rotate(332.5)"/>
+        </g>
+        <g stroke-width="1.5" stroke-opacity="0.5">
+          <line x1="0" y1="0" x2="0" y2="-22.7" transform="rotate(28.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-15.7" transform="rotate(92.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-25.7" transform="rotate(148.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-19.7" transform="rotate(212.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-14.7" transform="rotate(268.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-18.7" transform="rotate(332.5)"/>
+        </g>
+      </g>
+      <g fill="#e9c98d" class="fw-tips">
+        <circle cx="1.19" cy="-33.98" r="1.7"/>
+        <circle cx="-20.42" cy="-32.05" r="1.7"/>
+        <circle cx="-26.29" cy="-16.43" r="1.7"/>
+        <circle cx="-40.96" cy="1.79" r="1.7"/>
+        <circle cx="-30.90" cy="16.43" r="1.7"/>
+        <circle cx="-13.85" cy="26.61" r="1.7"/>
+        <circle cx="-1.19" cy="33.98" r="1.7"/>
+        <circle cx="20.42" cy="32.05" r="1.7"/>
+        <circle cx="26.29" cy="16.43" r="1.7"/>
+        <circle cx="40.96" cy="-1.79" r="1.7"/>
+        <circle cx="30.90" cy="-16.43" r="1.7"/>
+        <circle cx="13.85" cy="-26.61" r="1.7"/>
+      </g>
+    </svg>
+    <svg class="nf" style="left:89%;bottom:-1%;width:125px;height:125px;--d:1.8s" viewBox="-55 -55 110 110" aria-hidden="true">
+      <g stroke="#fff0cf" stroke-linecap="round" fill="none" class="fw-burst">
+        <g stroke-width="2" stroke-opacity="0.95">
+          <line x1="0" y1="0" x2="0" y2="-30" transform="rotate(-2.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-34" transform="rotate(38.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-27" transform="rotate(70.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-37" transform="rotate(110.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-31" transform="rotate(142.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(182.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-30" transform="rotate(214.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-34" transform="rotate(254.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-27" transform="rotate(286.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-37" transform="rotate(326.5)"/>
+        </g>
+        <g stroke-width="1.5" stroke-opacity="0.5">
+          <line x1="0" y1="0" x2="0" y2="-20.5" transform="rotate(34.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-13.5" transform="rotate(110.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-23.5" transform="rotate(178.0)"/>
+          <line x1="0" y1="0" x2="0" y2="-17.5" transform="rotate(254.5)"/>
+          <line x1="0" y1="0" x2="0" y2="-12.5" transform="rotate(322.0)"/>
+        </g>
+      </g>
+      <g fill="#fff0cf" class="fw-tips">
+        <circle cx="1.05" cy="-29.98" r="1.7"/>
+        <circle cx="-21.17" cy="-26.61" r="1.7"/>
+        <circle cx="-25.37" cy="-9.23" r="1.7"/>
+        <circle cx="-34.66" cy="12.96" r="1.7"/>
+        <circle cx="-19.09" cy="24.43" r="1.7"/>
+        <circle cx="1.13" cy="25.98" r="1.7"/>
+        <circle cx="16.78" cy="24.87" r="1.7"/>
+        <circle cx="32.76" cy="9.09" r="1.7"/>
+        <circle cx="25.95" cy="-7.44" r="1.7"/>
+        <circle cx="20.42" cy="-30.85" r="1.7"/>
+      </g>
+    </svg>
+    <span class="nyA-spark s1" aria-hidden="true"></span>
+    <span class="nyA-spark s2" aria-hidden="true"></span>
+    <span class="nyA-spark s3" aria-hidden="true"></span>
+    <span class="nyA-spark s4" aria-hidden="true"></span>
+
+    <a class="nyA-media" href="/products/ferrero-rocher-hazelnut-drizzle-cake.html" aria-label="Ferrero Rocher Hazelnut Drizzle Cake">
+      <img src="../uploads/img_2026_08_09_16_22_58cd4937.png" width="246" height="292" alt="Ferrero Rocher Hazelnut Drizzle Cake from Giftora">
+      <span class="nyA-tag">₹1,999</span>
+    </a>
+
+    <div class="nyA-copy">
+      <span class="nyA-delivery"><i></i> Same-Day Delivery in Delhi NCR</span>
+      <span class="nyA-eyebrow">New Year 2027 · 1 January</span>
+      <h2 class="nyA-title">Toast the New Year in Gold</h2>
+      <p class="nyA-sub">Ferrero-Rocher cakes, celebration hampers and roses for the midnight countdown — delivered on the day, not after it.</p>
+      <div class="nyA-row">
+        <span class="nyA-chip">Free gift wrapping</span>
+        <span class="nyA-chip">Use code <strong>NEWYEAR15</strong> · 15% off</span>
+        <span class="nyA-count">New Year in 21 days</span>
+      </div>
+      <a class="nyA-cta" href="/new-year-gifts.html">Shop New Year Gifts <span>→</span></a>
+    </div>
+  </section>
+</body>
+</html>

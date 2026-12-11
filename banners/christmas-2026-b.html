@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — Christmas Midnight Snow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 36px 24px 60px; background: #efeae2; font-family: "Poppins", sans-serif; }
+  .preview-label { max-width: 1200px; margin: 0 auto 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6b6459; font-weight: 700; }
+
+  /* ================= BANNER B ================= */
+  .xmB {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 46px; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto; min-height: 336px;
+    padding: 44px 54px;
+    border-radius: 26px;
+    border: 1px solid rgba(214, 226, 235, .16);
+    background:
+      radial-gradient(70% 120% at 88% 10%, rgba(255, 196, 108, .26) 0%, rgba(7, 22, 30, 0) 56%),
+      radial-gradient(60% 100% at 6% 96%, rgba(72, 132, 138, .30) 0%, rgba(7, 22, 30, 0) 62%),
+      linear-gradient(118deg, #071018 0%, #0b1d26 46%, #102b32 100%);
+    box-shadow: 0 26px 60px rgba(6, 16, 22, .40);
+  }
+  /* drifting snow, two layers */
+  .xmB::before,
+  .xmB::after {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    inset: -60% -20%;
+    background-image:
+      radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1.6px 1.6px at 28% 62%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(2.4px 2.4px at 44% 30%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1.4px 1.4px at 58% 74%, rgba(255,255,255,.65), transparent 60%),
+      radial-gradient(2px 2px at 72% 44%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1.6px 1.6px at 86% 66%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(2px 2px at 94% 22%, rgba(255,255,255,.6), transparent 60%);
+    background-size: 320px 320px;
+    animation: xmB-fall 26s linear infinite;
+  }
+  .xmB::after { inset: -40% -30%; background-size: 210px 210px; opacity: .55; animation-duration: 17s; animation-delay: -6s; }
+  @keyframes xmB-fall { from { transform: translateY(-320px); } to { transform: translateY(320px); } }
+
+  /* warm window glow behind the product */
+  .xmB-glow {
+    position: absolute; z-index: 0; pointer-events: none;
+    width: 420px; height: 420px; left: 6%; top: 50%; translate: 0 -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 206, 140, .30) 0%, rgba(255, 190, 110, .10) 45%, rgba(255, 190, 110, 0) 70%);
+    filter: blur(6px);
+  }
+
+  .xmB-media {
+    position: relative; z-index: 1; flex: 0 0 auto;
+    width: 250px; height: 288px;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 238, 244, .30);
+    background: #0e2730;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 26px 54px rgba(0, 0, 0, .45);
+    overflow: hidden; display: block; text-decoration: none;
+  }
+  .xmB-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .xmB-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7, 16, 24, .10) 0%, rgba(7, 16, 24, 0) 34%, rgba(7, 16, 24, .42) 100%);
+  }
+  .xmB-tag {
+    position: absolute; z-index: 2; left: 14px; bottom: 14px;
+    font-size: .74rem; font-weight: 800; letter-spacing: .05em;
+    color: #0b1d26; background: #f2e3c6;
+    padding: 7px 13px; border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .30);
+  }
+
+  .xmB-copy { position: relative; z-index: 1; flex: 1 1 420px; min-width: 280px; display: flex; flex-direction: column; gap: 13px; }
+  .xmB-delivery {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: #d6e6ee; background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(214, 226, 235, .22);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .xmB-delivery i { width: 6px; height: 6px; border-radius: 50%; background: #7fe0b0; box-shadow: 0 0 8px #7fe0b0; }
+  .xmB-eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #f0c98a; }
+  .xmB-title {
+    margin: 0; font-family: "Fraunces", serif; font-weight: 800;
+    font-size: clamp(1.95rem, 3.5vw, 2.8rem); line-height: 1.06; letter-spacing: -.015em;
+    background: linear-gradient(100deg, #ffffff 0%, #e6f2f6 38%, #ffe7bd 72%, #d9b980 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .xmB-sub { margin: 0; max-width: 47ch; color: rgba(224, 236, 242, .76); font-size: 1rem; line-height: 1.58; }
+  .xmB-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+  .xmB-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .8rem; font-weight: 600; color: #e9dcc4;
+    background: rgba(255, 255, 255, .06);
+    border: 1.5px dashed rgba(240, 201, 138, .40);
+    padding: 8px 14px; border-radius: 12px;
+  }
+  .xmB-count {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .8rem; font-weight: 700; letter-spacing: .03em;
+    color: #21150a; background: linear-gradient(135deg, #ffe6bd, #e9c48a);
+    padding: 9px 15px; border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(233, 196, 138, .22);
+  }
+  .xmB-cta {
+    align-self: flex-start; margin-top: 6px;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: .98rem; color: #0b1d26; text-decoration: none;
+    background: linear-gradient(135deg, #ffffff, #dceaf0);
+    padding: 14px 28px; border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(220, 234, 240, .18);
+    transition: transform .22s, box-shadow .22s;
+  }
+  .xmB-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(220, 234, 240, .28); }
+  .xmB-cta span { font-size: 1.05em; }
+
+
+  /* ===== Santa + gift sack ===== */
+  .xmB-santa {
+    position: relative; z-index: 1; flex: 0 0 auto; order: 3;
+    align-self: flex-end; width: clamp(150px, 16.5vw, 198px); margin-bottom: -18px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 30px rgba(255, 196, 120, .28)) drop-shadow(0 18px 30px rgba(0, 0, 0, .45));
+  }
+  .xmB-santa::before { content: ""; position: absolute; z-index: -1; inset: -12% -18% -6% -18%; border-radius: 50%; background: radial-gradient(circle at 50% 62%, rgba(255, 198, 128, .18) 0%, rgba(255, 198, 128, 0) 70%); }
+  .xmB-santa svg { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 900px) { .xmB-santa { display: none; } }
+
+  @media (max-width: 860px) {
+    .xmB { padding: 30px 24px; gap: 26px; border-radius: 20px; }
+    .xmB-glow { display: none; }
+    .xmB-media { width: 156px; height: 176px; border-radius: 16px; }
+    .xmB-title { font-size: 1.7rem; }
+    .xmB-sub { font-size: .93rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmB::before, .xmB::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-label">Concept B · Christmas — Midnight Snow, pine-teal night, warm window glow</div>
+
+  <section class="xmB">
+
+    <div class="xmB-santa" aria-hidden="true">
+      <svg viewBox="0 0 240 300" role="img" aria-label="Santa with his gift sack">
+            <!-- ===== sack ===== -->
+            <g>
+              <path d="M156 196 C146 204 140 240 148 262 C156 282 192 286 214 278 C232 271 238 246 234 226 C230 206 216 190 198 190 C180 190 164 188 156 196 Z" fill="#a9743c"/>
+              <path d="M156 196 C170 216 178 246 174 276 C186 280 204 278 216 272 C232 265 237 244 233 226 C229 208 216 192 198 191 C180 190 164 189 156 196 Z" fill="#8a5a2c" opacity=".5"/>
+              <!-- sack neck + tie -->
+              <path d="M158 196 C166 184 180 180 192 182 C204 184 214 190 216 196 C204 202 190 202 180 200 C170 198 162 198 158 196 Z" fill="#c1904f"/>
+              <path d="M176 190 C180 178 192 176 198 184" fill="none" stroke="#f0d9a8" stroke-width="4" stroke-linecap="round"/>
+              <!-- gifts in the sack -->
+              <rect x="176" y="158" width="28" height="26" rx="3" fill="#b3342f"/>
+              <rect x="186" y="158" width="7" height="26" fill="#e8c076"/>
+              <rect x="176" y="168" width="28" height="7" fill="#e8c076"/>
+              <rect x="150" y="166" width="22" height="20" rx="3" fill="#2f6b52"/>
+              <rect x="159" y="166" width="5" height="20" fill="#e8c076"/>
+              <rect x="195" y="170" width="18" height="18" rx="3" fill="#e8c076"/>
+              <rect x="202" y="170" width="4" height="18" fill="#b3342f"/>
+            </g>
+      
+            <!-- ===== legs ===== -->
+            <rect x="72" y="252" width="26" height="40" rx="10" fill="#241c1b"/>
+            <rect x="108" y="252" width="26" height="40" rx="10" fill="#241c1b"/>
+      
+            <!-- ===== coat ===== -->
+            <path d="M68 150 C58 176 54 214 54 250 Q54 258 62 258 L142 258 Q150 258 150 250 C150 214 146 176 136 150 Q102 140 68 150 Z" fill="#a3232b"/>
+            <path d="M68 150 C58 176 54 214 54 250 Q54 258 62 258 L78 258 C78 220 80 176 88 152 Z" fill="#8c1b24" opacity=".5"/>
+            <rect x="54" y="244" width="96" height="15" rx="7" fill="#fbf6ec"/>
+            <!-- belt -->
+            <rect x="54" y="206" width="96" height="15" fill="#241c1b"/>
+            <rect x="90" y="202" width="20" height="23" rx="4" fill="#d8ab52"/>
+            <rect x="95" y="208" width="10" height="11" rx="2" fill="#241c1b"/>
+      
+            <!-- ===== arms ===== -->
+            <path d="M74 160 C60 170 52 186 50 200" fill="none" stroke="#ad262e" stroke-width="19" stroke-linecap="round"/>
+            <path d="M132 158 C148 166 160 178 166 190" fill="none" stroke="#ad262e" stroke-width="19" stroke-linecap="round"/>
+            <circle cx="49" cy="204" r="8.5" fill="#f2c6a4"/>
+            <circle cx="168" cy="192" r="8.5" fill="#f2c6a4"/>
+      
+            <!-- ===== head ===== -->
+            <circle cx="102" cy="104" r="28" fill="#f2c6a4"/>
+            <circle cx="75" cy="107" r="5.5" fill="#eab894"/>
+            <circle cx="129" cy="107" r="5.5" fill="#eab894"/>
+            <!-- beard -->
+            <path d="M77 98 C72 128 84 160 102 160 C120 160 132 128 127 98 C118 91 86 91 77 98 Z" fill="#fbf6ec"/>
+            <path d="M84 132 C90 140 96 143 102 143 C108 143 114 140 120 132" fill="none" stroke="#eee4d3" stroke-width="1.6"/>
+            <!-- moustache -->
+            <path d="M102 116 C96 111 88 111 84 116 C88 123 96 124 102 119 C108 124 116 123 120 116 C116 111 108 111 102 116 Z" fill="#fbf6ec"/>
+            <!-- nose -->
+            <ellipse cx="102" cy="112" rx="6.4" ry="6" fill="#e08a70"/>
+            <!-- eyes -->
+            <circle cx="92" cy="100" r="2.5" fill="#2b2320"/>
+            <circle cx="112" cy="100" r="2.5" fill="#2b2320"/>
+            <path d="M87 94 q5 -2.5 9 0" fill="none" stroke="#fbf6ec" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M108 94 q5 -2.5 9 0" fill="none" stroke="#fbf6ec" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="84" cy="107" r="4.6" fill="#e79a86" opacity=".4"/>
+            <circle cx="120" cy="107" r="4.6" fill="#e79a86" opacity=".4"/>
+      
+            <!-- ===== hat ===== -->
+            <path d="M76 86 C64 62 76 30 100 26 C122 22 144 34 148 48 C138 58 122 64 106 68 C94 71 83 77 76 86 Z" fill="#a3232b"/>
+            <path d="M76 86 C64 62 76 30 100 26 C110 24.5 120 26 128 30 C114 36 100 44 92 54 C84 64 79 75 76 86 Z" fill="#8c1b24" opacity=".5"/>
+            <rect x="70" y="76" width="66" height="14" rx="7" fill="#fbf6ec" transform="rotate(-7 103 83)"/>
+            <circle cx="149" cy="51" r="9.5" fill="#fbf6ec"/>
+          </svg>
+    </div>
+
+    <span class="xmB-glow" aria-hidden="true"></span>
+
+    <a class="xmB-media" href="/products/heavenly-white-forest-whisper.html" aria-label="Heavenly White Forest Whisper cake">
+      <img src="../uploads/img_2026_09_02_15_43_29f3c1ca.png" width="250" height="288" alt="Heavenly White Forest Whisper cake from Giftora">
+      <span class="xmB-tag">₹549</span>
+    </a>
+
+    <div class="xmB-copy">
+      <span class="xmB-delivery"><i></i> Same-Day Delivery in Delhi NCR</span>
+      <span class="xmB-eyebrow">Christmas 2026 · 25 December</span>
+      <h2 class="xmB-title">A White Christmas, Delivered</h2>
+      <p class="xmB-sub">White-forest cakes, dry-fruit hampers and winter roses — sent to their door, gift-wrapped, before the snow settles.</p>
+      <div class="xmB-row">
+        <span class="xmB-chip">Free gift wrapping</span>
+        <span class="xmB-chip">Use code <strong>XMAS15</strong> · 15% off</span>
+        <span class="xmB-count">Christmas in 14 days</span>
+      </div>
+      <a class="xmB-cta" href="/christmas-gifts.html">Shop Christmas Gifts <span>→</span></a>
+    </div>
+  </section>
+</body>
+</html>
