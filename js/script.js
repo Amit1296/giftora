@@ -2280,8 +2280,11 @@
         '<span class="delivery-check-icon"><img src="/logo.svg" width="260" height="220" alt="Giftora"></span>' +
         '<div><h3>Check delivery to your area</h3><p>Enter your pincode to see if we deliver there — and how fast.</p></div>' +
         "</div>" +
-        '<form class="delivery-check-form" id="deliveryCheckForm" action="#">' +
-        '<input type="text" id="pinCheckInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code">' +
+        '<form class="delivery-check-form" id="deliveryCheckForm" action="#"' +
+        ' toolname="check_delivery_availability"' +
+        ' tooldescription="Check whether Giftora delivers gifts to an Indian pincode, and the estimated delivery timeframe.">' +
+        '<input type="text" id="pinCheckInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code"' +
+        ' toolparamdescription="6 digit Indian pincode, for example 110001">' +
         '<button type="submit" class="btn btn-primary" id="pinCheckBtn">Check</button>' +
         '<span class="delivery-check-hint">e.g. 110001</span>' +
         "</form>" +
