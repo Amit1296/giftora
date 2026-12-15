@@ -2,19 +2,21 @@
 
 Open (Google logged-in as **gift-ora.online** owner), click any link below to run URL Inspection, then hit **Request Indexing**.
 
-Generated from `sitemap.xml` by `seo/gen-gsc-lists.js`: **363 URLs**. Re-run it after any sitemap change.
+Generated from `sitemap.xml` by `seo/gen-gsc-lists.js`: **368 URLs**. Re-run it after any sitemap change.
 
 ## One-shot tool link (paste any URL)
 
 https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online
 
-## Sitemap URLs (363)
+## Sitemap URLs (368)
 
 | Page | Inspect |
 |---|---|
 | index.html (/) | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lLw |
 | chocolate-bouquets.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2Nob2NvbGF0ZS1ib3VxdWV0cy5odG1s |
 | deepawali-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2RlZXBhd2FsaS1naWZ0cy5odG1s |
+| ferrero-rocher-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2ZlcnJlcm8tcm9jaGVyLWdpZnRzLmh0bWw |
+| snack-bouquets.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL3NuYWNrLWJvdXF1ZXRzLmh0bWw |
 | dried-preserved-flowers.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2RyaWVkLXByZXNlcnZlZC1mbG93ZXJzLmh0bWw |
 | eco-friendly-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2Vjby1mcmllbmRseS1naWZ0cy5odG1s |
 | everyday-occasion-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2V2ZXJ5ZGF5LW9jY2FzaW9uLWdpZnRzLmh0bWw |
@@ -32,6 +34,8 @@ https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-or
 | special-offers.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL3NwZWNpYWwtb2ZmZXJzLmh0bWw |
 | teachers-day-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL3RlYWNoZXJzLWRheS1naWZ0cy5odG1s |
 | teddy-bear-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL3RlZGR5LWJlYXItZ2lmdHMuaHRtbA |
+| christmas-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2NocmlzdG1hcy1naWZ0cy5odG1s |
+| new-year-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL25ldy15ZWFyLWdpZnRzLmh0bWw |
 | anniversary-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2Fubml2ZXJzYXJ5LWdpZnRzLmh0bWw |
 | baby-shower-gifts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2JhYnktc2hvd2VyLWdpZnRzLmh0bWw |
 | belts.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2JlbHRzLmh0bWw |
@@ -65,6 +69,7 @@ https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-or
 | gift-delivery-cuttack.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktY3V0dGFjay5odG1s |
 | gift-delivery-dehradun.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZGVocmFkdW4uaHRtbA |
 | gift-delivery-delhi.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZGVsaGkuaHRtbA |
+| gift-delivery-delhi-ncr.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZGVsaGktbmNyLmh0bWw |
 | gift-delivery-dhanbad.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZGhhbmJhZC5odG1s |
 | gift-delivery-durgapur.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZHVyZ2FwdXIuaHRtbA |
 | gift-delivery-erode.html | https://search.google.com/search-console/inspect?resource_id=sc-domain%3Agift-ora.online&id=dXJsPWh0dHBzOi8vZ2lmdC1vcmEub25saW5lL2dpZnQtZGVsaXZlcnktZXJvZGUuaHRtbA |
