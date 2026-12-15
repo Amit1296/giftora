@@ -185,6 +185,5 @@ window.GIFT_PRODUCT_PAGES = [
   "grand-dry-fruits-chocolate-hamper",
   "royal-dry-fruits-celebration-hamper",
   "premium-kaju-cashew-gift-box",
-  "crunchy-almonds-dry-fruit-basket",
-  "money-bouquet"
+  "crunchy-almonds-dry-fruit-basket"
 ];

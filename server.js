@@ -1201,6 +1201,24 @@ async function handleRequest(req, res) {
       const site = cfg.site;
       const products = await db.getProducts();
       const slug = productMatch[1];
+
+      // Retired catalogue slugs. Checked before the catalogue lookup so an
+      // already-indexed URL keeps resolving to a live page even if a stale row
+      // is still present in the database.
+      const retiredProductSlugs = {
+        // "Money Bouquet" shipped as a "coming soon" placeholder with no price,
+        // no stock and no photography, so Google read it as a soft 404. It is
+        // no longer in the catalogue; send the URL to the flowers category.
+        "money-bouquet": "/flowers.html",
+      };
+      if (retiredProductSlugs[slug]) {
+        res.writeHead(301, {
+          Location: `${site.url}${retiredProductSlugs[slug]}`,
+          "Cache-Control": "public, max-age=86400",
+        });
+        return res.end();
+      }
+
       const product = products.find((p) => renderProduct.slugifyName(p.name) === slug);
       if (!product) {
         // Permanent 301s for slugs from before product names were cleaned up.
