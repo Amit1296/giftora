@@ -85,8 +85,7 @@
 
 
 <!-- SEO-JSONLD-START -->
-<script type="application/ld+json">
-[
+<script type="application/ld+json">[
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -116,9 +115,62 @@
     "name": "Giftora",
     "url": "https://gift-ora.online"
   }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I track my Giftora order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your order ID in the box at the top of this page and press Track Order. The status shows where the gift is: Placed, Confirmed, Out for delivery or Delivered. The same updates reach you by phone, WhatsApp or email."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find my order ID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is on the order confirmation screen and in the confirmation email or WhatsApp message sent after checkout. It looks like GIFT-12345 - enter it without the # symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does delivery take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Same-day delivery is available in Delhi NCR and major metros for orders placed before the cut-off shown at checkout. Everywhere else in India the gift travels on our express network, and the window for your pincode is confirmed by phone after you order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I schedule a gift for a future date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Scheduled deliveries can be booked up to 10 days in advance at checkout. The tracker keeps showing the booked date until the gift leaves our facility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is midnight delivery available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Midnight delivery is offered for selected occasions. Choose the Midnight Delivery option at checkout (additional ₹300) and our team confirms the exact midnight window on the day of delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My status has not changed - what should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Message us on WhatsApp , call +91 70880 84046 or email support@gift-ora.online with the order ID. We are available 9 AM to 9 PM every day. Delivery timelines are in our shipping policy , and refunds or replacements are covered by our refund policy ."
+      }
+    }
+  ]
 }
-]
-</script>
+]</script>
 <!-- SEO-JSONLD-END -->
 </head>
 <body>
@@ -241,14 +293,149 @@
 		</div>
 	</section>
 
+	<section class="features" id="delivery-windows">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-tag">Delivery windows</span>
+				<h2>When your gift <span class="text-gradient">can arrive</span></h2>
+				<p>The window you booked at checkout is the one this tracker reports against.</p>
+			</div>
+			<div class="features-grid">
+				<div class="feature">
+					<div class="feature-icon">⚡</div>
+					<h3>Same-day delivery</h3>
+					<p>Available in Delhi NCR and the major metros - Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Pune and Jaipur - for orders placed before the cut-off time shown at checkout.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">📅</div>
+					<h3>Scheduled delivery</h3>
+					<p>Choose a future date at checkout, up to 10 days ahead. Until the gift leaves our facility, the tracker shows the booked date rather than a day-by-day movement.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">🌙</div>
+					<h3>Midnight delivery</h3>
+					<p>Offered for selected occasions only. Add the Midnight Delivery option at checkout (additional ₹300) and our team confirms the exact midnight window on the day of delivery.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">🚚</div>
+					<h3>Express across India</h3>
+					<p>Outside the same-day zones, gifts travel on our express network. The window for your pincode is calculated at checkout and confirmed by phone once the order is placed.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="features" id="tracking-steps">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-tag">Step by step</span>
+				<h2>How order tracking <span class="text-gradient">works</span></h2>
+				<p>What happens between checkout and handover, and what you see at each point.</p>
+			</div>
+			<div class="steps-grid">
+				<div class="step-card">
+					<span class="step-num">1</span>
+					<h3>We confirm the order</h3>
+					<p>A Giftora executive calls to confirm the delivery details and address. The tracker reads "Placed" until that call is done.</p>
+				</div>
+				<div class="step-card">
+					<span class="step-num">2</span>
+					<h3>The gift is prepared</h3>
+					<p>The cake, flowers or hamper is packed with your personalised note. The tracker moves to "Confirmed" and the delivery window is fixed.</p>
+				</div>
+				<div class="step-card">
+					<span class="step-num">3</span>
+					<h3>It goes out for delivery</h3>
+					<p>Our delivery team leaves with the parcel and calls the recipient before handover. The tracker shows "Out for delivery".</p>
+				</div>
+				<div class="step-card">
+					<span class="step-num">4</span>
+					<h3>Delivery is confirmed</h3>
+					<p>Once the gift changes hands the tracker shows "Delivered", and we send you a WhatsApp confirmation with the update.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section class="page-body" id="tracking-help">
 		<div class="container">
 			<div class="section-header">
 				<span class="section-tag">Need help?</span>
 				<h2>Finding your order ID</h2>
 			</div>
-			<p>Your order ID is shown on the order confirmation screen and in the confirmation email or WhatsApp message we send after checkout. It looks like <strong>GIFT-12345</strong>. Enter it above without the # symbol.</p>
-			<p>If the status has not changed or the gift has not arrived by the delivery window, message us on <a href="https://api.whatsapp.com/send?phone=917088084046">WhatsApp</a>, call <a href="tel:+917088084046">+91 70880 84046</a> or email <a href="mailto:support@gift-ora.online">support@gift-ora.online</a> with the order ID. Our team is available 9 AM to 9 PM every day. Delivery timelines are explained in our <a href="shipping-policy.html">shipping policy</a>, and refunds or replacements are covered by our <a href="refund-policy.html">refund policy</a>.</p>
+			<p>Your order ID is shown on the order confirmation screen and in the confirmation email or WhatsApp message we send after checkout. It looks like <strong>GIFT-12345</strong>. Enter it above without the # symbol - the tracker ignores case, so GIFT-12345 and gift-12345 reach the same order.</p>
+			<p>Keep the phone number you used at checkout handy. Order updates reach it by phone, WhatsApp or email, and it is also the number our team uses if the delivery needs to be re-confirmed.</p>
+			<p>Your order ID never changes. If you ordered more than once, use the ID from the confirmation message of the order you want to follow - the tracker shows one order at a time.</p>
+		</div>
+	</section>
+
+	<section class="features" id="tracking-troubleshooting">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-tag">Troubleshooting</span>
+				<h2>If the status <span class="text-gradient">has not moved</span></h2>
+				<p>Three common reasons, and what to do about each.</p>
+			</div>
+			<div class="features-grid">
+				<div class="feature">
+					<div class="feature-icon">⏳</div>
+					<h3>It still says "Placed"</h3>
+					<p>The confirmation call usually happens within a few hours. If you placed the order late at night, expect the call the next morning - our team works 9 AM to 9 PM every day.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">📦</div>
+					<h3>It still says "Confirmed"</h3>
+					<p>Scheduled and midnight orders stay "Confirmed" until the booked date arrives. For a same-day or express order, the next update comes when the parcel leaves our facility.</p>
+				</div>
+				<div class="feature">
+					<div class="feature-icon">📵</div>
+					<h3>The recipient was unavailable</h3>
+					<p>Our team contacts the recipient and you to reschedule. Rescheduling before the gift leaves our facility is free; if a delivery cannot be completed after reasonable attempts, the order may be returned and a redelivery charge may apply.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="faq" id="faq">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-tag">FAQ</span>
+				<h2>Order tracking <span class="text-gradient">questions</span></h2>
+			</div>
+			<div class="faq-list">
+				<details class="faq-item" open>
+					<summary>How do I track my Giftora order?</summary>
+					<p>Enter your order ID in the box at the top of this page and press Track Order. The status shows where the gift is: Placed, Confirmed, Out for delivery or Delivered. The same updates reach you by phone, WhatsApp or email.</p>
+				</details>
+				<details class="faq-item">
+					<summary>Where do I find my order ID?</summary>
+					<p>It is on the order confirmation screen and in the confirmation email or WhatsApp message sent after checkout. It looks like GIFT-12345 - enter it without the # symbol.</p>
+				</details>
+				<details class="faq-item">
+					<summary>How long does delivery take?</summary>
+					<p>Same-day delivery is available in Delhi NCR and major metros for orders placed before the cut-off shown at checkout. Everywhere else in India the gift travels on our express network, and the window for your pincode is confirmed by phone after you order.</p>
+				</details>
+				<details class="faq-item">
+					<summary>Can I schedule a gift for a future date?</summary>
+					<p>Yes. Scheduled deliveries can be booked up to 10 days in advance at checkout. The tracker keeps showing the booked date until the gift leaves our facility.</p>
+				</details>
+				<details class="faq-item">
+					<summary>Is midnight delivery available?</summary>
+					<p>Midnight delivery is offered for selected occasions. Choose the Midnight Delivery option at checkout (additional ₹300) and our team confirms the exact midnight window on the day of delivery.</p>
+				</details>
+				<details class="faq-item">
+					<summary>My status has not changed - what should I do?</summary>
+					<p>Message us on <a href="https://api.whatsapp.com/send?phone=917088084046">WhatsApp</a>, call <a href="tel:+917088084046">+91 70880 84046</a> or email <a href="mailto:support@gift-ora.online">support@gift-ora.online</a> with the order ID. We are available 9 AM to 9 PM every day. Delivery timelines are in our <a href="shipping-policy.html">shipping policy</a>, and refunds or replacements are covered by our <a href="refund-policy.html">refund policy</a>.</p>
+				</details>
+			</div>
+		</div>
+	</section>
+
+	<section class="intl-banner">
+		<div class="container">
+			<h2>Still waiting on an update?</h2>
+			<p>Send us your order ID on WhatsApp or call +91 70880 84046 - we are available 9 AM to 9 PM every day.</p>
+			<a href="https://api.whatsapp.com/send?phone=917088084046" class="btn btn-primary">Message us on WhatsApp</a>
 		</div>
 	</section>
 </main>
