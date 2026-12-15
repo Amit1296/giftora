@@ -662,8 +662,10 @@
       "Always attach a card - wedding crowds make unnamed gifts get lost."
     ],
     "faqs": [
-      { "q": "What is an appropriate wedding gift for a colleague?", "a": "A dry-fruit box, premium chocolates or a tasteful plant is appropriate and does not feel overly personal." },
-      { "q": "Can you deliver a wedding gift discreetly?", "a": "Yes. We can deliver to the couple's home or a specified address with a card and no price details." }
+      { "q": "Can you deliver a wedding gift discreetly?", "a": "Yes. We can deliver to the couple's home or a specified address with a card and no price details." },
+      { "q": "What is an appropriate wedding gift for a colleague?", "a": "Something useful and moderate — a dry-fruit box, a plant or a chocolate hamper. Office relationships rarely call for a large gift, and a card with a warm message is expected alongside it." },
+      { "q": "Can the gift be delivered to the wedding venue?", "a": "It can be delivered to any address you provide, but the couple's home is usually safer. Venues receive many deliveries on the same day and gifts can be misplaced in the rush." },
+      { "q": "Should I send a wedding gift if I cannot attend?", "a": "Yes. Send it to arrive around the wedding date with a card, and let the couple know separately that you could not make it. The gift does not need to be larger to compensate for the absence." }
     ],
     "links": [
       { "href": "combo.html", "text": "gift hampers" },
@@ -710,8 +712,9 @@
       "A celebration cake makes the shower itself feel complete."
     ],
     "faqs": [
-      { "q": "What is a safe baby shower gift?", "a": "Soft plush toys in hypoallergenic fabric and baby-care hampers are safe and universally welcomed. Avoid items with small detachable parts." },
-      { "q": "Can I send a cake for the baby shower event?", "a": "Yes. Order a celebration cake with a personalised message for the shower date and we will deliver it on time." }
+      { "q": "What is a safe baby shower gift?", "a": "Soft plush toys without small parts, hampers for the parents and celebration cakes for the gathering are all safe choices. Avoid anything with loose buttons, batteries or strong fragrance around a newborn." },
+      { "q": "Can I send a cake to the baby shower venue?", "a": "Yes, if the venue accepts deliveries and someone can receive it. Schedule it for the morning of the event so it is not sitting in a reception area during the ceremony." },
+      { "q": "Should I gift the mother or the baby?", "a": "Both, but the mother is often overlooked. A hamper of treats or flowers for her, alongside a soft toy for the baby, is the combination that tends to be remembered." }
     ],
     "links": [
       { "href": "teddy.html", "text": "soft plush toys" },
@@ -771,7 +774,9 @@
     ],
     "faqs": [
       { "q": "What is a good congratulations gift for a promotion?", "a": "A premium hamper or a desk plant with a card praising the specific achievement is ideal." },
-      { "q": "Can I send a congratulations gift the same day?", "a": "Yes, same-day delivery is available across Delhi NCR for most items when ordered before the daily cut-off." }
+      { "q": "What is a good congratulations gift for a colleague?", "a": "A cake to share with the team or a desk plant for the new role. Both are appropriate from a colleague and neither puts the recipient in an awkward position about cost." },
+      { "q": "Can I send a congratulations gift the same day?", "a": "Yes, in Delhi NCR and major metros when you order before the daily cut-off. Cakes, flowers and hampers are the quickest to arrange at short notice." },
+      { "q": "Should I send flowers or a cake?", "a": "Either works; the choice depends on where the recipient is. A cake is easier to share in an office or with family, while flowers suit a home and last longer than an evening." }
     ],
     "links": [
       { "href": "plants.html", "text": "congratulatory plants" },
@@ -842,8 +847,9 @@
       "Name the course or result in your congratulatory note."
     ],
     "faqs": [
-      { "q": "What is a good graduation gift for a new job?", "a": "A desk plant, a leather belt or a premium chocolate hamper are all thoughtful for someone starting their first job." },
-      { "q": "Can I send a graduation gift to a hostel or campus?", "a": "Yes. Share the hostel or campus address and the receiver's number and our rider will coordinate the handover." }
+      { "q": "What is a good graduation gift for a new job?", "a": "Something useful at work: a desk plant, a leather accessory or a keepsake they will carry daily. A cake can be added for the family celebration, but the useful item is what lasts." },
+      { "q": "Can you deliver to a hostel or campus address?", "a": "Yes, as long as someone can receive the gift and the address is specific. Hostels often have restricted entry, so share a phone number for the warden or the student." },
+      { "q": "Is a gift expected if I attend the graduation?", "a": "It is not compulsory, but flowers or a small hamper handed over on the day is common. If you are travelling to attend, a gift that is easy to carry home is the practical choice." }
     ],
     "links": [
       { "href": "plants.html", "text": "desk plants" },
