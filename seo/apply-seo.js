@@ -124,32 +124,114 @@ function sitePartOf(site) {
   return { "@type": "WebSite", name: site.name, url: site.url };
 }
 
+function siteBase(site) {
+  return String(site.url).replace(/\/+$/, "");
+}
+
+function postalAddress(site) {
+  if (site.streetAddress || site.postalCode || site.addressLocality) {
+    return {
+      "@type": "PostalAddress",
+      streetAddress: site.streetAddress || site.address,
+      addressLocality: site.addressLocality || "Delhi",
+      addressRegion: site.addressRegion || site.addressLocality || "Delhi",
+      postalCode: site.postalCode || "110095",
+      addressCountry: site.addressCountry || "IN",
+    };
+  }
+  return site.address
+    ? { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" }
+    : undefined;
+}
+
+function sameAsList(site) {
+  return Array.isArray(site.sameAs) && site.sameAs.length ? site.sameAs : undefined;
+}
+
+function organizationNode(site, description) {
+  const base = siteBase(site);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": base + "/#organization",
+    name: site.name,
+    url: base + "/",
+    logo: { "@type": "ImageObject", url: site.logo || base + "/logo.svg" },
+    description,
+    telephone: site.phone || undefined,
+    email: site.email || undefined,
+    address: postalAddress(site),
+    areaServed: { "@type": "Country", name: "India" },
+    sameAs: sameAsList(site),
+    contactPoint: site.phone || site.email
+      ? {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: site.phone || undefined,
+          email: site.email || undefined,
+          areaServed: "IN",
+          availableLanguage: ["en", "hi"],
+        }
+      : undefined,
+  };
+}
+
+function giftShopNode(site, description) {
+  const base = siteBase(site);
+  return {
+    "@context": "https://schema.org",
+    "@type": "GiftShop",
+    "@id": base + "/#store",
+    name: site.name,
+    url: base + "/",
+    image: site.ogImage || undefined,
+    logo: { "@type": "ImageObject", url: site.logo || base + "/logo.svg" },
+    description,
+    telephone: site.phone || undefined,
+    email: site.email || undefined,
+    address: postalAddress(site),
+    areaServed: { "@type": "Country", name: "India" },
+    parentOrganization: { "@id": base + "/#organization" },
+    sameAs: sameAsList(site),
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "21:00",
+      },
+    ],
+  };
+}
+
 function buildJsonLd(page, cfg, site, products) {
   if (cfg.type === "admin") return null;
 
-  const url = page === "index.html" ? site.url + "/" : site.url + "/" + page;
+  const base = siteBase(site);
+  const url = page === "index.html" ? base + "/" : base + "/" + page;
   const blocks = [];
 
   if (cfg.type === "home") {
     blocks.push({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": base + "/#website",
       name: site.name,
-      url: site.url,
+      url: base + "/",
       description: cfg.description,
+      publisher: { "@id": base + "/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: base + "/?q={search_term_string}" },
+        "query-input": {
+          "@type": "PropertyValueSpecification",
+          valueRequired: true,
+          valueName: "search_term_string",
+        },
+      },
     });
-    blocks.push({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      description: cfg.description,
-      telephone: site.phone || undefined,
-      email: site.email || undefined,
-      address: site.address
-        ? { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" }
-        : undefined,
-    });
+    blocks.push(organizationNode(site, cfg.description));
+    blocks.push(giftShopNode(site, cfg.description));
   } else {
     const pageName = cfg.category || cfg.title.split(" — ")[0];
     blocks.push(breadcrumbList([
@@ -195,7 +277,7 @@ function buildJsonLd(page, cfg, site, products) {
         description: cfg.description,
         url,
         isPartOf: sitePartOf(site),
-        about: { "@type": "Organization", name: site.name, url: site.url },
+        about: { "@type": "Organization", "@id": base + "/#organization", name: site.name, url: base + "/" },
       });
     } else if (cfg.type === "contact") {
       blocks.push({
@@ -207,14 +289,23 @@ function buildJsonLd(page, cfg, site, products) {
         isPartOf: sitePartOf(site),
         mainEntity: {
           "@type": "Organization",
+          "@id": base + "/#organization",
           name: site.name,
-          url: site.url,
+          url: base + "/",
+          logo: { "@type": "ImageObject", url: site.logo || base + "/logo.svg" },
           telephone: site.phone || undefined,
           email: site.email || undefined,
-          address: site.address
-            ? { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" }
-            : undefined,
-          contactPoint: { "@type": "ContactPoint", telephone: site.phone, contactType: "customer service" },
+          address: postalAddress(site),
+          areaServed: { "@type": "Country", name: "India" },
+          sameAs: sameAsList(site),
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone: site.phone,
+            email: site.email,
+            contactType: "customer service",
+            areaServed: "IN",
+            availableLanguage: ["en", "hi"],
+          },
         },
       });
     } else {
@@ -547,6 +638,6 @@ function apply() {
   console.log("Done. Re-run this script any time after editing seo/keywords.json.");
 }
 
-module.exports = { apply, loadConfig, loadProducts, esc, writeRobots, writeSitemap, todayIso, injectCookieConsent, injectCookieSettingsLink };
+module.exports = { apply, buildJsonLd, loadConfig, loadProducts, esc, writeRobots, writeSitemap, todayIso, injectCookieConsent, injectCookieSettingsLink };
 
 if (require.main === module) apply();

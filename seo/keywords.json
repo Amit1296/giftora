@@ -8,6 +8,17 @@
     "phone": "+91 70880 84046",
     "phoneHref": "+917088084046",
     "address": "Dilshad Colony, Delhi - 110095",
+    "streetAddress": "Dilshad Colony",
+    "addressLocality": "Delhi",
+    "addressRegion": "Delhi",
+    "postalCode": "110095",
+    "addressCountry": "IN",
+    "openingHours": "Mo-Su 09:00-21:00",
+    "logo": "https://gift-ora.online/logo.svg",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61592856517972",
+      "https://www.instagram.com/amitwebdev1632026"
+    ],
     "ogImage": "https://gift-ora.online/uploads/og-image.jpg",
     "googleVerification": "ZswpaM65gvYE2ojyUcyWDhmb5MWd0n-XYvnLdthC9sU",
     "bingVerification": "3e17f5817712417594605f5f18d7cb37"
@@ -578,8 +589,8 @@
     },
     "christmas-gifts.html": {
       "type": "page",
-      "title": "Christmas Gifts Online India — Hampers, Cakes & Flowers | Giftora",
-      "description": "Shop Christmas gifts online in India — Christmas gift hampers, cakes, flowers, plants, combos, kids' gifts and Secret Santa gifts under ₹1,000 with delivery across India.",
+      "title": "Christmas Gifts Online India — Hampers, Cakes & Flowers",
+      "description": "Shop Christmas gifts online in India — hampers, cakes, flowers, plants, combos, kids' gifts and Secret Santa gifts under ₹1,000, delivered across India.",
       "keywords": [
         "Christmas gifts online India",
         "Christmas gift hampers",
@@ -600,8 +611,8 @@
     },
     "new-year-gifts.html": {
       "type": "page",
-      "title": "New Year Gifts Online — Cakes, Flowers & Corporate Hampers | Giftora",
-      "description": "Order New Year gifts online in India — cakes, flowers, gift combos, dry fruit hampers and corporate gifts for colleagues, employees, family and friends.",
+      "title": "New Year Gifts Online — Cakes, Flowers & Corporate Gifts",
+      "description": "Order New Year gifts online in India — cakes, flowers, gift combos, dry fruit hampers and corporate gifts for colleagues, employees and family.",
       "keywords": [
         "New Year gifts online India",
         "New Year gifts for colleagues India",

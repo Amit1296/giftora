@@ -454,6 +454,16 @@
   const OCCASION_EXCLUDE = PAGE_OCCASION
     ? OCCASION_EXCLUDES[document.body.getAttribute("data-occasion")] || null
     : null;
+  /* The homepage catalogue has 187+ products. Rendering all of them up front
+     built a ~5,000-node page; reveal a 24-card batch and let "Load more" append
+     the next batch instead. Category/occasion pages keep rendering their own
+     smaller filtered sets in full. */
+  const HOME_PAGE_SIZE = 24;
+  const IS_HOME_GRID = !PAGE_CATEGORY && !PAGE_FESTIVAL && !PAGE_RAKHI && !PAGE_NRI && !PAGE_OCCASION;
+  const productsMore = $("#productsMore");
+  const productsMoreBtn = $("#productsMoreBtn");
+  let homeVisible = HOME_PAGE_SIZE;
+  let lastGridKey = "";
   let cart = loadCart();
   let activeFilter = "all";
   let searchQuery = "";
@@ -1599,7 +1609,7 @@
      (cuts the throttle-amplified style/layout long task). A render token
      stops a stale render that a filter/search re-render superseded. */
   let renderToken = 0;
-  function renderProducts() {
+  function renderProducts(appendFrom) {
     if (!allGrids.length) return;
     const query = searchQuery.trim().toLowerCase();
     const base = PRODUCTS.filter((p) => {
@@ -1623,6 +1633,15 @@
     const token = ++renderToken;
     let matched = 0;
     const hasGenderGrids = allGrids.some((g) => g.getAttribute("data-gender"));
+    const gridKey = query + "|" + activeFilter + "|" + PRODUCTS.length;
+    let appendMode = Number(appendFrom) > 0 && IS_HOME_GRID;
+    if (gridKey !== lastGridKey) {
+      lastGridKey = gridKey;
+      homeVisible = HOME_PAGE_SIZE;
+      appendMode = false;
+    }
+    if (!appendMode && productsMore) productsMore.hidden = true;
+    else if (appendMode && productsMore) productsMore.hidden = true;
 
     allGrids.forEach((grid) => {
       const want = grid.getAttribute("data-gender") || "";
@@ -1639,18 +1658,22 @@
           ? base.filter((p) => !p.gender)
           : base;
       matched += list.length;
-      grid.innerHTML = "";
+      const isHomeGrid = IS_HOME_GRID && grid === productsGrid;
+      const doAppend = appendMode && isHomeGrid && grid.children.length > 0;
+      if (!doAppend) grid.innerHTML = "";
 
+      const startIdx = doAppend ? Math.max(0, parseInt(appendFrom, 10) || 0) : 0;
+      const limit = isHomeGrid ? Math.min(Math.max(homeVisible, startIdx), list.length) : list.length;
       const batch = 5;
-      let idx = 0;
+      let idx = startIdx;
 
       function step() {
         if (token !== renderToken) return;
-        const end = Math.min(idx + batch, list.length);
+        const end = Math.min(idx + batch, limit);
         let html = "";
         for (; idx < end; idx++) html += cardHTML(list[idx]);
-        grid.insertAdjacentHTML("beforeend", html);
-        if (idx < list.length) {
+        if (html) grid.insertAdjacentHTML("beforeend", html);
+        if (idx < limit) {
           if (typeof requestIdleCallback === "function") {
             requestIdleCallback(step, { timeout: 30 });
           } else {
@@ -1664,6 +1687,17 @@
               ? "Pieces for him are being hand-picked right now \u2014 please check back shortly."
               : "Pieces for her are being hand-picked right now \u2014 please check back shortly.";
             grid.appendChild(note);
+          }
+          if (productsMore) {
+            const remaining = isHomeGrid ? Math.max(0, list.length - limit) : 0;
+            if (remaining > 0) {
+              productsMore.hidden = false;
+              if (productsMoreBtn) {
+                productsMoreBtn.textContent = "Load more gifts (" + remaining + " remaining)";
+              }
+            } else if (isHomeGrid) {
+              productsMore.hidden = true;
+            }
           }
           requestAnimationFrame(() => observeReveals());
         }
@@ -1895,6 +1929,15 @@
     renderCart();
     if (checkoutModal && checkoutModal.classList.contains("open")) renderOrderSummary();
   });
+
+  if (productsMoreBtn) {
+    productsMoreBtn.addEventListener("click", () => {
+      const previous = homeVisible;
+      homeVisible += HOME_PAGE_SIZE;
+      if (productsMore) productsMore.hidden = true;
+      renderProducts(previous);
+    });
+  }
 
   if (filterBtns) {
     filterBtns.addEventListener("click", (e) => {

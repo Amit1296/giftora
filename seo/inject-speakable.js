@@ -218,6 +218,21 @@ for (const page of TARGETS) {
     console.log("  SKIP (already has speakable): " + page);
     continue;
   }
+  const skipDuplicate = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].some((m) => {
+    const before = html.slice(Math.max(0, m.index - 80), m.index);
+    if (before.includes("SITEWIDE-SPEAKABLE-SCHEMA")) return false;
+    try {
+      const parsed = JSON.parse(m[1]);
+      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      return arr.some((x) => x && x["@type"] === "WebPage" && x.speakable);
+    } catch (e) {
+      return false;
+    }
+  });
+  if (skipDuplicate) {
+    console.log("  SKIP (page already has WebPage speakable schema): " + page);
+    continue;
+  }
   const anchor = html.includes(TARGET) ? TARGET : html.includes("</head>") ? "</head>" : null;
   if (!anchor) {
     console.log("  SKIP (no FAQ block or </head>): " + page);

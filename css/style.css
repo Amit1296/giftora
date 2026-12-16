@@ -2859,3 +2859,6 @@ main [id], .hero [id] { scroll-margin-top: 120px; }
   .ny-champagne-slide .ny-fw .fw-burst,
   .ny-champagne-slide .ny-fw .fw-tips { animation: none; opacity: 0.45; }
 }
+/* Homepage product grid: reveal-batches of 24 cards keep the initial DOM small. */
+.products-more { display: flex; justify-content: center; margin-top: 28px; }
+.products-more[hidden] { display: none; }
