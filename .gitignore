@@ -25,6 +25,10 @@ pagespeed-result.json
 perf-result.json
 
 *.log
+# old local logs / deploy archive — never ship to git
+/server.err.txt
+/server.out.txt
+/giftora-deploy.zip
 
 start_app.sh
 # dev previews + reports (never ship)

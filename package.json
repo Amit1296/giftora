@@ -23,7 +23,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^10.6.7",
     "pg": "^8.13.1"
   },
   "devDependencies": {
