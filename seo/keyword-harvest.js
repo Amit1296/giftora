@@ -152,11 +152,13 @@ function clusterSeeds() {
     teddy: 'teddy-bear-gifts.html', sunglasses: 'sunglasses.html', belts: 'belts.html',
     clothes: 'clothes.html', toys: 'toys.html', plants: 'plant-gifts.html',
     flowers: 'flowers.html', shoes: 'shoes.html', cakes: 'cakes.html', combo: 'combo.html',
+    jewellery: 'jewellery.html', 'dry fruit hampers': 'dry-fruit-hampers.html',
   };
   const LABEL = {
     teddy: 'Teddy Bear Gifts', sunglasses: 'Sunglasses', belts: 'Belts',
     clothes: 'Clothes', toys: 'Toys', plants: 'Plant Gifts',
     flowers: 'Flowers', shoes: 'Shoes', cakes: 'Cakes', combo: 'Gift Combos',
+    jewellery: 'Jewellery', 'dry fruit hampers': 'Dry Fruit Hampers',
   };
   return Object.entries(byCat).map(([cat, list]) => ({
     cluster: cat,
@@ -177,16 +179,21 @@ function clusterSeeds() {
 /* ---------- harvest ---------- */
 
 const normTerm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+/* Same base-query rule keyword-apply.js uses, so "online cake delivery in agra"
+   is not proposed when "cake delivery in Agra" is already live. */
+const baseForm = (s) => normTerm(s)
+  .replace(/\b(under|best|online|in)\b/g, '')
+  .replace(/\s+/g, ' ').replace(/\s+s$/, '').trim();
 
 /* Autocomplete happily returns competitors' brand queries and unrelated cities.
    Targeting "cakewala delivery in agra" on our page would be misleading copy and
    would hand them the click, so brand tokens are rejected outright rather than
    merely down-ranked. */
-const BRAND = /\b(amazon|flipkart|myntra|meesho|ajio|swiggy|zomato|justdial|just dial|indiamart|sulekha|times|india|town|citybazaar|bigbasket|blinkit|zepto|dmart|decathlon|tata|airtel|jio|reliance|milk|confectioner)\b/;
+const BRAND = /\b(amazon|flipkart|myntra|meesho|ajio|swiggy|zomato|justdial|just dial|indiamart|sulekha|times|india|town|citybazaar|bigbasket|blinkit|zepto|dmart|decathlon|tata|airtel|jio|reliance|milk|confectioner|monginis|fnp|ferns n petals|fern n petals|floweraura|myflowertree|igp|indiagift|giftcart|bloomsvilla|cakewala|bakingo|cakezone|fortnum|winni|kfc)\b/;
 
 /* Indian gift and bakery brands, plus the generic "-wala" / "bhai" naming that
    marks a real shop rather than a category. */
-const BRAND_SUFFIX = /\b\w*(wala|bhai|hai|emporium|store|shop|house|point|hub|zone|plaza|centre|center|mart|bazaar|bazar|bakery|pastry|sweets|confectioner)\b/;
+const BRAND_SUFFIX = /\b\w*(wala|bhai|hai|emporium|stores?|shops?|house|point|hub|zone|plaza|centre|center|mart|bazaar|bazar|bakery|pastry|sweets|confectioner)\b/;
 
 /* Autosuggest occasionally returns malformed strings with stray punctuation
    ("ambala.gift delivery"). Never a real query. */
@@ -200,8 +207,8 @@ const SYMBOL = /[₹$€£¥%]/;
    "plant gift delivery adelaide" names an Australian city, and "best flower
    gifts uk" ends in a bare country code. Both are checked here so an
    off-market term can never reach a page. */
-const OFF_MARKET_COUNTRY = /\b(uk|u k|usa|u s a|canada|australia|new zealand|germany|france|ireland|pakistan|bangladesh|nepal|sri lanka|malaysia|singapore|indonesia|philippines|uae|dubai|abu dhabi|qatar|saudi arabia|kuwait|oman|bahrain|japan|china|hong kong|korea|thailand|vietnam|philippines|russia|ukraine|italy|spain|portugal|netherlands|sweden|norway|denmark|finland|poland|brazil|mexico|argentina|chile|peru|colombia|kenya|ghana|nigeria|south africa|egypt|israel|uae)\b/;
-const OFF_MARKET_CITY = /\b(london|manchester|edinburgh|dublin|sydney|melbourne|brisbane|perth|adelaide|canberra|auckland|wellington|toronto|vancouver|montreal|dubai|sharjah|abu dhabi|doha|manama|muscat|colombo|kathmandu|karachi|lahore|dhaka|chittagong|kual lumpur|jakarta|manila|bangkok|berlin|munich|paris|amsterdam|rome|madrid)\b/;
+const OFF_MARKET_COUNTRY = /\b(uk|u k|usa|u s a|united states|united kingdom|great britain|england|scotland|wales|canada|australia|new zealand|germany|france|ireland|pakistan|bangladesh|nepal|sri lanka|maldives|bhutan|myanmar|burma|malaysia|singapore|indonesia|philippines|uae|dubai|abu dhabi|qatar|saudi arabia|kuwait|oman|bahrain|jordan|lebanon|syria|iraq|iran|japan|china|taiwan|hong kong|macau|korea|south korea|north korea|mongolia|thailand|vietnam|cambodia|laos|brunei|russia|ukraine|belarus|italy|spain|portugal|netherlands|belgium|switzerland|austria|czech|czechia|hungary|romania|bulgaria|croatia|serbia|slovenia|slovakia|greece|turkey|cyprus|malta|iceland|luxembourg|monaco|sweden|norway|denmark|finland|poland|lithuania|latvia|estonia|moldova|albania|macedonia|bosnia|montenegro|brazil|mexico|argentina|chile|peru|colombia|venezuela|ecuador|bolivia|paraguay|uruguay|guyana|suriname|panama|costa rica|guatemala|honduras|el salvador|nicaragua|belize|cuba|jamaica|haiti|dominican republic|bahamas|barbados|trinidad|kenya|ghana|nigeria|south africa|egypt|morocco|algeria|tunisia|libya|sudan|ethiopia|tanzania|uganda|rwanda|zimbabwe|zambia|botswana|namibia|mozambique|angola|cameroon|senegal|madagascar|mauritius|seychelles|israel|palestine|afghanistan|kazakhstan|uzbekistan|turkmenistan|kyrgyzstan|tajikistan|azerbaijan|armenia|georgia country|papua new guinea|fiji|samoa|tonga|vanuatu)\b/;
+const OFF_MARKET_CITY = /\b(london|manchester|edinburgh|dublin|sydney|melbourne|brisbane|perth|adelaide|canberra|auckland|wellington|toronto|vancouver|montreal|ottawa|calgary|edmonton|winnipeg|dubai|sharjah|ajman|abu dhabi|doha|manama|muscat|colombo|kathmandu|karachi|lahore|dhaka|chittagong|kuala lumpur|johor|bahru|penang|jakarta|manila|bangkok|berlin|munich|paris|amsterdam|rome|madrid|brussels|vienna|zurich|geneva|stockholm|oslo|copenhagen|helsinki|warsaw|prague|budapest|athens|lisbon|milan|barcelona)\b/;
 
 /* Name-collision traps. Several Indian cities share a name with a city
    abroad, so autosuggest happily returns the foreign one for an Indian seed:
@@ -217,13 +224,38 @@ const OFF_MARKET_PLACE = /\b(kinabalu|bharu|damansara|sabah|oregon|indiana|winst
    Lumpur. Kept as a separate list because these are exactly the cases the
    spelled-out city list misses, and standalone two-letter tokens in gift
    queries are otherwise rare. */
-const OFF_MARKET_ABBR = /\b(kl|nyc|lax|sin|dxb|cmb)\b/;
+const OFF_MARKET_ABBR = /\b(kl|nyc|lax|sin|dxb|cmb|nz)\b/;
 
 /* A year in the query means the suggestion was captured from a stale index.
    "best toy gifts 2025" is already out of date and will decay further. */
 const STALE_YEAR = /\b(20(1[0-9]|2[0-5]))\b/;
 const OFF_MARKET_TOPIC = /\b(reddit|quora|wiki|wikipedia)\b/;
 const FOOD_ORDERING = /\b(burger|pizza|chinese food|chinese combo|thali|biryani|samosa|chicken ?wings|food order|food delivery)\b/;
+
+/* Giftora sells gifts, not medicines, groceries or a delivery app. These came
+   back in the Dec 2026 harvest ("same day medicine delivery agra", "gift
+   delivery app in delhi") even though the Sep 2026 cleanup removed them. */
+const OFF_CATEGORY = /\b(medicines?|medical|pharmacy|pharmacies|chemist|drugs?|grocery|groceries|vegetables?|restaurants?|hotels?|flights?|insurance|loans?|laundry|electronics|mobile phone|laptops?|furniture|mattress)\b/;
+const APP_QUERY = /\b(app|apps)\b/;
+const GIFT_CARD = /\bgift cards?\b/;
+
+/* Physical shops and wholesale queries cannot be fulfilled by an online gift
+   delivery site, and "one day courier service" is a logistics query. */
+const LOCAL_SHOP = /\b(?:gift|cake|flower|return gift|packing|fancy|party|wholesale)\s+shops?\b|\bwholesale\b/;
+const COURIER = /\b(couriers?|parcels?|consignments?)\b/;
+const INTERCITY = /\b(?:same|one|next)[ -]?day (?:delivery|shipping)\b.*\bto\b|\bfrom\b.*\bto\b/;
+const REVIEWS = /\breviews?\b/;
+const DELIVERY_CLAIM = /\bdelivery in \d+ ?(hours?|hrs?|minutes?|mins?|days?)\b/;
+const EXTRA_OFF_TOPIC = /\b(boutiques?|bento|salem nh|salem va|kota kemuning|antar kota|garhwal|jodhpurs|15 ad|panipat to delhi|kfc)\b|^one day in\b|^gift in\b|\bby post\b|\b(chinese|lunar) new year\b|\bposter\b|\bdiy\b|within \d+\s*m\b|^engagement (biscuits|card|dress)\b/;
+const LOW_PRICE = /\bunder\s+(?:rs\.?\s*|inr\s*)?(\d{1,3})\b/;
+function priceTooLow(s) {
+  const m = s.match(LOW_PRICE);
+  if (!m) return false;
+  const n = +m[1];
+  if (n >= 400) return false; // cheapest product in data/products.json is Rs 449
+  if (/\b(kids?|children|child|years? old|year old|age)\b/.test(s) && n <= 18) return false;
+  return true;
+}
 
 /* Speed promises Giftora cannot keep. It hand-delivers gifts, so it is not
    competing with a 10-minute courier, and ranking for it would cost clicks
@@ -308,14 +340,29 @@ function judge(suggestion, seed, group) {
   if (OFF_MARKET_COUNTRY.test(s) || OFF_MARKET_CITY.test(s) || OFF_MARKET_ABBR.test(s) || OFF_MARKET_PLACE.test(s) || OFF_MARKET_TOPIC.test(s) || FOOD_ORDERING.test(s)) {
     return { score: -99, reasons: ['outside the Indian delivery market'], reject: true };
   }
+  if (OFF_CATEGORY.test(s)) {
+    return { score: -99, reasons: ['off-category (not a gift product)'], reject: true };
+  }
+  if (APP_QUERY.test(s)) {
+    return { score: -99, reasons: ['no delivery app exists'], reject: true };
+  }
+  if (GIFT_CARD.test(s)) {
+    return { score: -99, reasons: ['gift cards are not sold'], reject: true };
+  }
+  if (LOCAL_SHOP.test(s) || COURIER.test(s) || INTERCITY.test(s) || REVIEWS.test(s) || DELIVERY_CLAIM.test(s) || EXTRA_OFF_TOPIC.test(s)) {
+    return { score: -99, reasons: ['physical shop / logistics / off-intent query'], reject: true };
+  }
+  if (priceTooLow(s)) {
+    return { score: -99, reasons: ['below the cheapest product price'], reject: true };
+  }
   if (STALE_YEAR.test(s)) {
     return { score: -99, reasons: ['stale year in query'], reject: true };
   }
   if (FRANCHISE.test(s)) {
     return { score: -99, reasons: ['franchise merchandise we do not stock'], reject: true };
   }
-  if (/^(who|what|how|why|when|where|can|is|do|does|are)\b/.test(s) && w.length <= 4) {
-    return { score: -99, reasons: ['generic question, no buying intent'], reject: true };
+  if (/^(who|what|how|why|when|where|which|can|is|do|does|are|should)\b/.test(s)) {
+    return { score: -99, reasons: ['question, not a buying query'], reject: true };
   }
   if (/(free|download|job|career|salary|wiki|movie|photo|hd|wallpaper|crack|apk|login|sign in|amazon)/.test(s)) {
     return { score: -99, reasons: ['off-intent'], reject: true };
@@ -334,7 +381,7 @@ function judge(suggestion, seed, group) {
   return { score, reasons };
 }
 
-async function harvestGroup(groups, liveKeywords, label) {
+async function harvestGroup(groups, liveKeywords, label, liveBases) {
   const results = [];
   let done = 0;
   const total = groups.length;
@@ -347,6 +394,7 @@ async function harvestGroup(groups, liveKeywords, label) {
         const n = norm(s);
         if (!n || found.has(n)) continue;
         if (liveKeywords.has(n)) continue;          // already live sitewide
+        if (liveBases && liveBases.has(baseForm(s))) continue; // near-duplicate of a live query
         const j = judge(s, seed, g);
         if (j.reject || j.score < 3) { rejected.push({ keyword: s.trim(), why: j.reasons[0] }); continue; }
         found.set(n, { keyword: s.trim(), score: j.score, reasons: j.reasons, seed });
@@ -369,8 +417,9 @@ async function harvestGroup(groups, liveKeywords, label) {
 async function main() {
   console.log('=== keyword harvest (READ-ONLY) ===\n');
   const liveKeywords = collectSitewideKeywords();
+  const liveBases = new Set([...liveKeywords.keys()].map((k) => baseForm(k)));
   console.log('  keywords already live sitewide : ' + liveKeywords.size);
-  console.log('  (anything already present is excluded, so every row here is NEW)\n');
+  console.log('  (anything already present, or a near-duplicate of a live query, is excluded)\n');
 
   const out = {
     generatedFrom: 'Google autosuggest (suggestqueries.google.com, gl=in)',
@@ -386,13 +435,13 @@ async function main() {
     let cities = citySeeds();
     if (cityLimit) cities = cities.slice(0, cityLimit);
     console.log('  harvesting ' + cities.length + ' city pages...');
-    out.cities = await harvestGroup(cities, liveKeywords, 'cities');
+    out.cities = await harvestGroup(cities, liveKeywords, 'cities', liveBases);
   }
 
   if (only === 'all' || only === 'products') {
     const products = productSeeds();
     console.log('  harvesting ' + products.length + ' product pages...');
-    out.products = await harvestGroup(products, liveKeywords, 'products');
+    out.products = await harvestGroup(products, liveKeywords, 'products', liveBases);
   }
 
   /* Enforce the one-owner-per-term rule from c84264f6.
@@ -438,7 +487,7 @@ async function main() {
   if (only === 'all' || only === 'clusters') {
     const clusters = clusterSeeds();
     console.log('  harvesting ' + clusters.length + ' clusters...');
-    out.clusters = await harvestGroup(clusters, liveKeywords, 'clusters');
+    out.clusters = await harvestGroup(clusters, liveKeywords, 'clusters', liveBases);
   }
 
   /* Route harvested terms to their correct owner.
@@ -499,9 +548,7 @@ async function main() {
      Keeping all three spends keyword slots on one intent and reads as padding, so
      only the shortest form of each base query is kept. */
   {
-    const base = (s) => normTerm(s)
-      .replace(/\b(under|best|online|in)\b/g, '')
-      .replace(/\s+/g, ' ').replace(/\s+s$/, '').trim();
+    const base = baseForm;
     let collapsed = 0;
     const allGroups = []
       .concat(out.cities.map((c) => ({ node: c, arr: 'cities' })))

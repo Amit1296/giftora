@@ -36,8 +36,9 @@ const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
 const only = (() => { const i = args.indexOf('--only'); return i !== -1 && args[i + 1] ? args[i + 1] : 'all'; })();
 const limitN = (() => { const i = args.indexOf('--limit'); return i !== -1 && args[i + 1] ? parseInt(args[i + 1], 10) : 0; })();
+const maxArg = (() => { const i = args.indexOf('--max'); return i !== -1 && args[i + 1] ? parseInt(args[i + 1], 10) : 0; })();
 
-const MAX_ADD = 10;
+const MAX_ADD = maxArg > 0 ? maxArg : 10;
 
 const hard = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 /* "flower delivery Agra" and "flower delivery in agra" are one query to Google,

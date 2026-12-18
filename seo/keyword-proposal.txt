@@ -1,13 +1,13 @@
 === Giftora keyword proposal (NOT APPLIED) ===
 
   source        : Google autosuggest (suggestqueries.google.com, gl=in)
-  generated     : 2026-09-30T18:26:03.205Z
-  already live  : 3384 sitewide (all excluded from proposals)
-  NEW proposed  : 700
+  generated     : 2026-12-18T15:17:10.963Z
+  already live  : 3851 sitewide (all excluded from proposals)
+  NEW proposed  : 551
 
-  city pages    : 99 pages, 684 keywords
-  product pages : 146 pages, 0 keywords
-  clusters      : 10, 16 keywords
+  city pages    : 99 pages, 325 keywords
+  product pages : 187 pages, 6 keywords
+  clusters      : 42, 220 keywords
 
   Every term is a real Google autosuggest response for India, filtered to one
   owning page. Nothing has been written to any HTML page.
@@ -15,183 +15,457 @@
 
 ########## CITY PAGES (top 10 by volume of new terms) ##########
 
---- gift-delivery-hyderabad.html  [Hyderabad, Telangana]  +12
-      flower delivery in hyderabad
-      one day delivery hyderabad
-      online cake delivery in hyderabad
-      online gift delivery in hyderabad
-      online gift delivery in hyderabad same day
-      same day delivery hyderabad
-      same day delivery hyderabad clothes
-      same day delivery hyderabad flowers
-      same day delivery hyderabad gifts
-      same day delivery hyderabad to bangalore
-      same day delivery hyderabad to chennai
-      same day delivery hyderabad to delhi
+--- gift-delivery-bengaluru.html  [Bengaluru, Karnataka]  +12
+      send gift to bengaluru
+      bouquet delivery in bangalore   [from city-alias:Bangalore]
+      cake delivery in bangalore   [from city-alias:Bangalore]
+      cake delivery in bangalore at midnight   [from city-alias:Bangalore]
+      cake delivery in bangalore electronic city   [from city-alias:Bangalore]
+      cake delivery in bangalore same day   [from city-alias:Bangalore]
+      cake delivery in bangalore today   [from city-alias:Bangalore]
+      cake delivery in bangalore whitefield   [from city-alias:Bangalore]
+      cake order in bangalore   [from city-alias:Bangalore]
+      flower delivery in bangalore   [from city-alias:Bangalore]
+      flower delivery in bangalore cheap   [from city-alias:Bangalore]
+      flower delivery in bangalore marathahalli   [from city-alias:Bangalore]
 
---- gift-delivery-pune.html  [Pune, Maharashtra]  +12
-      flower delivery in pune
-      flower delivery in pune hadapsar
-      flower delivery in pune kharadi
-      flower delivery in pune koregaon park
-      flower delivery in pune today
-      flower delivery in pune viman nagar
-      flowers delivery in pune hinjewadi
-      gift delivery in pune on same day
-      gift hamper delivery in pune
-      instant gift delivery in pune
-      one day delivery pune to mumbai
-      online cake delivery in pune
+--- gift-delivery-chennai.html  [Chennai, Tamil Nadu]  +12
+      fresh flower delivery in chennai
+      same day delivery chennai
+      same day delivery chennai clothes
+      same day delivery chennai dress
+      same day delivery chennai gifts
+      send gift to chennai online
+      surprise cake delivery in chennai
+      surprise gift delivery in chennai
+      gift basket in chennai
+      gift items chennai
+      send cakes to chennai
+      send diwali gifts to chennai
 
---- gift-delivery-salem.html  [Salem, Tamil Nadu]  +12
-      flower delivery in salem
-      flower delivery in salem tamil nadu
-      flower delivery in salem va
-      gift delivery in salem tamil nadu
-      gift delivery salem
-      midnight cake delivery in salem
-      one day delivery in salem
-      online cake delivery in salem
-      same day delivery gifts salem
-      same day delivery salem
-      same day flower delivery salem
-      same day flower delivery salem ma
+--- gift-delivery-mumbai.html  [Mumbai, Maharashtra]  +12
+      flower delivery in mumbai andheri
+      same day delivery mumbai
+      same day delivery mumbai clothes
+      same day delivery mumbai flowers
+      same day delivery mumbai gifts
+      send gifts online mumbai
+      deliver cake in mumbai
+      deliver gift in mumbai
+      gift basket in mumbai
+      gift items mumbai
+      send diwali gifts to mumbai
+      send gifts to navi mumbai
 
---- gift-delivery-gorakhpur.html  [Gorakhpur, Uttar Pradesh]  +12
-      flower delivery in gorakhpur
-      online cake and flower delivery in gorakhpur
-      online cake delivery in gorakhpur
-      online cake order in gorakhpur
-      online gift delivery in gorakhpur
-      same day delivery app in gorakhpur
-      same day delivery gifts gorakhpur
-      same day delivery gorakhpur
-      same day flower delivery gorakhpur
-      same day gift delivery in gorakhpur
-      same day rakhi delivery in gorakhpur
+--- gift-delivery-visakhapatnam.html  [Visakhapatnam, Andhra Pradesh]  +12
+      bouquet delivery in visakhapatnam
+      online gifts delivery in visakhapatnam
+      cake delivery in vizag   [from city-alias:Vizag]
+      flower delivery in vizag   [from city-alias:Vizag]
+      bouquet delivery in vizag   [from city-alias:Vizag]
+      cake and flower delivery in vizag   [from city-alias:Vizag]
+      cake home delivery in vizag   [from city-alias:Vizag]
+      cake order in vizag   [from city-alias:Vizag]
+      eggless cake delivery in vizag   [from city-alias:Vizag]
+      flower bouquet delivery in vizag   [from city-alias:Vizag]
+      gift delivery in vizag   [from city-alias:Vizag]
+      gifts delivery in vizag   [from city-alias:Vizag]
 
---- gift-delivery-agra.html  [Agra, Uttar Pradesh]  +11
-      flower delivery in agra
-      online bouquet delivery in agra
-      online cake delivery in agra
-      online cake order in agra
-      online gift delivery in agra
-      same day delivery agra
-      same day delivery app in agra
-      same day delivery clothes agra
-      same day delivery delhi to agra
-      same day delivery gifts agra
-      same day flower delivery agra
+--- gift-delivery-kochi.html  [Kochi, Kerala]  +11
+      flower delivery in kochi kerala
+      same day delivery clothes kochi
+      same day delivery gifts kochi
+      same day delivery kochi
+      same day dress delivery kochi
+      same day flower delivery kochi
+      same day gift delivery in kochi
+      surprise cake delivery in kochi
+      surprise gift delivery in kochi
+      gift basket kochi
+      gift items kochi
 
---- gift-delivery-delhi.html  [Delhi, Delhi]  +11
-      best cake delivery in delhi
-      flower delivery in delhi
-      flower delivery in delhi same day
-      flower delivery in delhi today
-      flowers delivery in delhi cheap
-      gift delivery app in delhi
-      gift hamper delivery in delhi
-      instant gift delivery in delhi
-      online gift delivery in delhi
-      online gift delivery in delhi ncr
-      online gift delivery in delhi same day
+--- gift-delivery-kolkata.html  [Kolkata, West Bengal]  +10
+      same day cake delivery kolkata
+      same day delivery gifts kolkata
+      same day delivery kolkata
+      same day delivery kolkata clothes
+      same day flower delivery kolkata
+      surprise gift delivery in kolkata
+      gift basket in kolkata
+      gift items kolkata
+      flower delivery in calcutta   [from city-alias:Calcutta]
+      online cake delivery in calcutta   [from city-alias:Calcutta]
 
---- gift-delivery-kolkata.html  [Kolkata, West Bengal]  +11
-      best cake delivery in kolkata
-      flower delivery in kolkata
-      flower gift delivery in kolkata
-      gift hamper delivery in kolkata
-      instant gift delivery in kolkata
-      midnight gift delivery in kolkata
-      next day delivery kolkata
-      one day delivery kolkata
-      online cake delivery in kolkata monginis
-      online gift delivery in kolkata
-      same day book delivery kolkata
+--- gift-delivery-pune.html  [Pune, Maharashtra]  +10
+      online gift delivery in pune same day
+      same day delivery pune
+      same day delivery pune clothes
+      same day delivery pune gifts
+      sending gifts online to pune
+      valentine gift delivery in pune
+      gift basket in pune
+      gift items pune
+      send cakes to pune
+      send diwali gifts to pune
 
---- gift-delivery-mumbai.html  [Mumbai, Maharashtra]  +11
-      flower delivery in mumbai
-      flower delivery in mumbai same day
-      flower delivery in mumbai today
-      flowers delivery in mumbai kandivali
-      flowers delivery in mumbai santacruz
-      flowers delivery in mumbai thane
-      gift delivery in mumbai same day
-      gift delivery in navi mumbai
-      gift hamper delivery in mumbai
-      instant gift delivery in mumbai
-      online cake delivery in mumbai
+--- gift-delivery-belagavi.html  [Belagavi, Karnataka]  +10
+      bouquet delivery in belgaum   [from city-alias:Belgaum]
+      cake and flower delivery in belgaum   [from city-alias:Belgaum]
+      cake delivery in belgaum   [from city-alias:Belgaum]
+      cake home delivery in belgaum   [from city-alias:Belgaum]
+      cake order in belgaum   [from city-alias:Belgaum]
+      flower bouquet delivery in belgaum   [from city-alias:Belgaum]
+      flower delivery in belgaum   [from city-alias:Belgaum]
+      gift delivery in belgaum   [from city-alias:Belgaum]
+      same day delivery belgaum   [from city-alias:Belgaum]
+      same day flower delivery belgaum   [from city-alias:Belgaum]
 
---- gift-delivery-nashik.html  [Nashik, Maharashtra]  +11
-      flower delivery in nashik
-      online bouquet delivery in nashik
-      online cake delivery in nashik
-      online gift delivery in nashik
-      same day cake delivery in nashik
-      same day delivery clothes nashik
-      same day delivery gifts nashik
-      same day delivery nashik
-      same day delivery nashik to mumbai
-      same day delivery pune to nashik
-      same day flower delivery nashik
+--- gift-delivery-delhi.html  [Delhi, Delhi]  +9
+      same day delivery delhi
+      same day delivery delhi clothes
+      same day delivery delhi ncr
+      send gifts online delhi
+      surprise gift delivery in delhi
+      gift basket in delhi
+      gift items delhi
+      send diwali gifts to delhi
+      send rakhi gifts to delhi
 
---- gift-delivery-noida.html  [Noida, Uttar Pradesh]  +11
-      flower delivery in noida
-      gift delivery in greater noida
-      instant gift delivery in noida
-      one day delivery noida
-      cake delivery noida   [from cluster:cakes]
-      online gift delivery in noida
-      online gift delivery in noida same day
-      rakhi same day delivery noida
-      same day cake delivery noida
-      same day delivery noida
-      same day delivery noida clothes
+--- gift-delivery-gurugram.html  [Gurugram, Haryana]  +9
+      cake delivery in gurgaon   [from city-alias:Gurgaon]
+      bouquet delivery in gurgaon   [from city-alias:Gurgaon]
+      cake delivery in gurgaon at midnight   [from city-alias:Gurgaon]
+      cake delivery in gurgaon today   [from city-alias:Gurgaon]
+      cake order in gurgaon   [from city-alias:Gurgaon]
+      customised cake delivery in gurgaon   [from city-alias:Gurgaon]
+      diwali gift delivery in gurgaon   [from city-alias:Gurgaon]
+      flower bouquet delivery in gurgaon   [from city-alias:Gurgaon]
+      flower delivery in gurgaon   [from city-alias:Gurgaon]
 
   ... plus 89 more city pages (full list in keyword-proposal.json)
 
 
 ########## CLUSTERS ##########
 
---- teddy  -> owner teddy-bear-gifts.html  +11
-      chocolate and teddy bear gift delivery
-      order big teddy bear online
-      order teddy bear cake online
-      order teddy bear hamster online
-      order teddy bear online
-      order teddy online
-      send teddy bear gift delivery
-      teddy bear gift delivery
-      teddy bear gift delivery same day
-      teddy bear gift instant delivery
-      teddy bear gift ideas
+--- teddy  -> owner teddy-bear-gifts.html  +0
 
 --- sunglasses  -> owner sunglasses.html  +0
 
---- belts  -> owner belts.html  +0
+--- belts  -> owner belts.html  +6
+      belt delivery near me
+      belt delivery now
+      belt delivery today
+      belt delivery tomorrow
+      best belt gift for men
+      order leather belt online
 
---- clothes  -> owner clothes.html  +0
-
---- toys  -> owner toys.html  +0
+--- toys  -> owner toys.html  +2
+      best toy gifts for 4 year old
+      best toy gifts for 8 year old
 
 --- plants  -> owner plant-gifts.html  +0
 
---- flowers  -> owner flowers.html  +0
+--- shoes  -> owner shoes.html  +3
+      best shoe gifts
+      best shoe gifts for men
+      best shoe gifts for women
 
---- shoes  -> owner shoes.html  +0
+--- jewellery  -> owner jewellery.html  +8
+      jewellery gift under 1500
+      best jewellery gifts for girlfriend
+      best jewellery gifts for girls
+      best jewellery gifts for her
+      best jewellery gifts for mother
+      best jewellery gifts for sister
+      best jewellery gifts for wife
+      jewellery delivery in minutes
+
+--- clothes  -> owner clothes.html  +0
+
+--- flowers  -> owner flowers.html  +3
+      best flower gifts for girlfriend
+      best flower gifts for her
+      best flower gifts for men
+
+--- combo  -> owner combo.html  +12
+      gift combo under 1500
+      best combo gift for boyfriend
+      best combo gift for brother
+      best combo gift for girlfriend
+      best combo gift for sister
+      best combo gift for wife
+      best combo gifts
+      best combo gifts for girls
+      best combo gifts for men
+      best combo gifts for women
+      buy combo online
+      gift combo instant delivery
 
 --- cakes  -> owner cakes.html  +0
 
---- combo  -> owner combo.html  +5
-      combo order online
-      gift combo instant delivery
-      mobile combo order online
-      order nexgard combo online
-      good combo gifts for parents
+--- dry fruit hampers  -> owner dry-fruit-hampers.html  +11
+      dry fruit hamper delivery
+      dry fruit hamper near me
+      dry fruit hamper same day delivery
+      corporate diwali dry fruits hampers
+      corporate dry fruit gift hamper
+      diwali dry fruit box hamper
+      diwali dry fruit gift boxes online
+      diwali dry fruit gift hamper
+      diwali dry fruit hampers near me
+      dry fruit diwali gift hampers for corporate
+      dry fruit diwali gift hampers under 500
+
+--- page:anniversary-gifts  -> owner anniversary-gifts.html  +8
+      anniversary best gift for couple
+      anniversary cake delivery near me
+      anniversary cake delivery today
+      anniversary cake online order
+      anniversary cake online order near me
+      anniversary cake online order nearby
+      anniversary flowers delivered today
+      anniversary flowers delivery near me
+
+--- page:baby-shower-gifts  -> owner baby-shower-gifts.html  +2
+      baby gift delivery to hospital
+      baby shower cake near me
+
+--- page:chocolate-bouquets  -> owner chocolate-bouquets.html  +7
+      bouquet chocolate combo
+      chocolate bouquet and cake combo
+      chocolate bouquet delivery near me
+      chocolate bouquet delivery today
+      chocolate bouquet near me delivery
+      chocolate bouquet near me open now
+      chocolate bouquet near me under 500
+
+--- page:christmas-gifts  -> owner christmas-gifts.html  +7
+      christmas gift hampers for kids
+      christmas gift hampers for men
+      christmas gift hampers for women
+      christmas gift hampers ideas
+      christmas gift hampers kerala
+      christmas gift hampers under 500
+      christmas gifts under 1000 rupees
+
+--- page:congratulations-gifts  -> owner congratulations-gifts.html  +5
+      congratulations hamper for her
+      congratulations hamper for him
+      congratulations hamper ideas
+      success gift box
+      success gift hampers
+
+--- page:corporate-gifts  -> owner corporate-gifts.html  +5
+      bulk gifts near me
+      corporate gifts near me
+      corporate gifts under 1000
+      corporate gifts under 500
+      diwali corporate gifting hampers
+
+--- page:deepawali-gifts  -> owner deepawali-gifts.html  +8
+      chocolate diwali gift hampers for corporate
+      chocolate diwali gift hampers ideas
+      diwali chocolate gift hamper
+      diwali chocolate hamper box
+      diwali chocolate hamper ideas
+      diwali gift hampers near me
+      diwali gifts for family home decor
+      diwali gifts for family under 1000
+
+--- page:dried-preserved-flowers  -> owner dried-preserved-flowers.html  +8
+      dried and preserved flowers near me
+      dried flower arrangements delivery
+      dried flower bouquet instant delivery
+      dried flower bouquet next day delivery
+      dried flower bouquet online
+      dried flower bouquet same day delivery
+      dried flowers gift box
+      dried flowers gift delivery
+
+--- page:eco-friendly-gifts  -> owner eco-friendly-gifts.html  +1
+      green gift basket near me
+
+--- page:engagement-gifts  -> owner engagement-gifts.html  +5
+      engagement cake same day delivery
+      engagement flowers delivery
+      engagement flowers near me
+      engagement flowers same day delivery
+      engagement gift same day delivery
+
+--- page:everyday-occasion-gifts  -> owner everyday-occasion-gifts.html  +2
+      just because delivery gifts for him
+      just because gift delivery same day
+
+--- page:ferrero-rocher-gifts  -> owner ferrero-rocher-gifts.html  +8
+      ferrero rocher bouquet box
+      ferrero rocher bouquet near me
+      ferrero rocher bouquet price
+      ferrero rocher bouquet under 500
+      ferrero rocher box ideas
+      ferrero rocher chocolate combo
+      ferrero rocher chocolate combo pack
+      ferrero rocher chocolate gift box
+
+--- page:flower-teddy-cake-combos  -> owner flower-teddy-cake-combos.html  +3
+      cake and flowers combo box
+      flower bouquet and cake combo
+      flowers and cake combo delivery
+
+--- page:gifts-for-girlfriend  -> owner gifts-for-girlfriend.html  +4
+      gifts for girlfriend under 2000
+      gifts for girlfriend under 500
+      gifts for girlfriend under 5000
+      roses for girlfriend near me
+
+--- page:gifts-for-kids  -> owner gifts-for-kids.html  +7
+      gifts for kids under 10
+      gifts for kids under 5
+      kids cycle price
+      kids toys online instant delivery
+      kids toys online quick delivery
+      kids toys online shopping
+      ride on car for kids instant delivery
+
+--- page:gifts-for-men  -> owner gifts-for-men.html  +8
+      gifts for him instant delivery
+      gifts for him under 500
+      gifts for men under 1000
+      gifts for men under 1500
+      gifts for men under 500
+      leather belt gift set for men
+      men gift ideas under 500
+      sunglasses for men under 500
+
+--- page:gifts-for-women  -> owner gifts-for-women.html  +8
+      anniversary gifts for her near me
+      flowers for her near me
+      gifts for her instant delivery
+      gifts for her under 1000
+      gifts for her under 2000
+      gifts for her under 500
+      gifts for her under 5000
+      gifts for women under 1000
+
+--- page:graduation-gifts  -> owner graduation-gifts.html  +8
+      congrats grad gift box
+      congrats grad gifts near me
+      graduation flowers near me
+      graduation gift hampers
+      graduation gift same day delivery
+      graduation hampers for her
+      graduation hampers for him
+      graduation hampers for kids
+
+--- page:housewarming-gifts  -> owner housewarming-gifts.html  +8
+      gift basket for new home buyer
+      gift basket for new home ideas
+      gift basket new home
+      gift for new home instant delivery
+      housewarming gift ideas for best friend
+      housewarming gift ideas under 500
+      housewarming gift ideas under 5000
+      housewarming gifts instant delivery
+
+--- page:karwa-chauth-gifts  -> owner karwa-chauth-gifts.html  +7
+      karwa chauth gift for wife instant delivery
+      karwa chauth gift for wife under 1000
+      karwa chauth gift for wife under 2000
+      karwa chauth gift for wife under 500
+      karwa chauth gift for wife under 5000
+      karwa chauth gift instant delivery
+      karwa chauth sargi gift box
+
+--- page:luxury-flower-boxes  -> owner luxury-flower-boxes.html  +7
+      designer flower box
+      flower box gift bag
+      flower box gift basket
+      flower box gift ideas
+      flower box gift near me
+      flower box gift set
+      flower box gifts for her
+
+--- page:new-year-gifts  -> owner new-year-gifts.html  +4
+      new year cake order
+      new year gift hamper for boyfriend
+      new year gift hamper for employees
+      new year gift hamper for husband
+
+--- page:personalized-flowers  -> owner personalized-flowers.html  +3
+      custom flower bouquet near me
+      custom name flower box
+      personalized flower bouquet near me
+
+--- page:rakhi-gifts  -> owner rakhi-gifts.html  +8
+      best rakhi gift under 10000
+      best rakhi gift under 5000
+      girls rakhi gifts under 500
+      online send rakhi gifts for brother
+      personalized rakhi combo gifts for bhaiya bhabhi
+      rakhi combo gift pack
+      rakhi combo gift set
+      rakhi combo gift set for brother
+
+--- page:same-day-gift-delivery  -> owner same-day-gift-delivery.html  +7
+      last minute gift delivery ideas
+      midnight delivery cakes
+      same day cake order near me
+      same day flower delivery goa
+      same day flower delivery near me
+      same day gift basket delivery near me
+      same day gift delivery men
+
+--- page:snack-bouquets  -> owner snack-bouquets.html  +8
+      chips bouquet price
+      diet coke bouquet delivery
+      diet coke bouquet near me
+      diet coke bouquet price
+      snack box gift for him
+      snack gift box ideas for him
+      snack gift hamper for girls
+      snack hamper gift box
+
+--- page:special-offers  -> owner special-offers.html  +3
+      cheap gift sets next day delivery
+      cheap gifts next day delivery
+      cheap gifts same day delivery
+
+--- page:teachers-day-gifts  -> owner teachers-day-gifts.html  +4
+      best gift for teacher from student christmas
+      best gift for teacher from student handmade
+      teacher appreciation gifts near me
+      teachers day gifts near me
+
+--- page:thank-you-gifts  -> owner thank-you-gifts.html  +4
+      thank you flowers near me
+      thank you hamper for hospital staff
+      thank you hamper gifts
+      thank you hamper ideas
+
+--- page:wedding-gifts  -> owner wedding-gifts.html  +8
+      custom wedding cakes near me
+      wedding gift delivery ideas
+      wedding gift delivery in kerala
+      wedding gift delivery today
+      wedding gift delivery tomorrow
+      wedding gift ideas for best friend
+      wedding gift ideas under 500
+      wedding gifts for couple under 1000
 
 
 ########## PRODUCT PAGES (all, with counts) ##########
 
   pages gaining 3+ new terms: 0
-  pages gaining 1-2 terms  : 0
-  pages with none          : 146
+  pages gaining 1-2 terms  : 5
+  pages with none          : 182
+
+--- products/red-velvet-caramel-craze-cake.html  [cakes, Rs 999]  +2
+      cake red velvet price 1kg
+      cake red velvet price
+--- products/sweet-love-teddy-blossom-delight.html  [teddy, Rs 2499]  +1
+      love teddy bear price
+--- products/asian-men-streetwear-logo-print-casual-shoes.html  [shoes, Rs 899]  +1
+      asian shoes men price
+--- products/red-roses-hand-bunch.html  [flowers, Rs 499]  +1
+      flowers red roses delivery
+--- products/ferrero-rocher-hazelnut-drizzle-cake.html  [cakes, Rs 1999]  +1
+      cake ferrero rocher price
