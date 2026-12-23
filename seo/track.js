@@ -30,7 +30,7 @@ const flag = (f) => args.includes(f);
 const val = (f, d) => { const i = args.indexOf(f); return i !== -1 && args[i + 1] ? args[i + 1] : d; };
 const DAYS = parseInt(val('--days', '28'), 10);
 const PAGES = flag('--pages');
-const SITE = val('--site', 'https://gift-ora.online');
+const SITE = val('--site', 'https://gift-ora.online/');
 
 function b64url(b) {
   return Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -145,7 +145,7 @@ async function main() {
     console.log('\n=== the ' + added.length + ' pages that gained Speakable in e4384a09 ===');
     let c = 0, i = 0;
     added.forEach((f) => {
-      const r = byPage.get(SITE + '/' + f);
+      const r = byPage.get(SITE.replace(/\/$/, '') + '/' + f);
       if (r) { c += r.clicks; i += r.impressions; }
       console.log('  ' + (r ? String(r.clicks).padStart(4) + ' clicks  ' + String(r.impressions).padStart(5) + ' impr  pos ' + r.position.toFixed(1) : '    no data yet') + '  ' + f);
     });

@@ -9,6 +9,10 @@
  *   node seo/check-indexing.js            # tiers 1-3 (the pages that matter)
  *   node seo/check-indexing.js --all      # every URL in the list
  *   node seo/check-indexing.js --tier 2   # one tier only
+ *   node seo/check-indexing.js --site "sc-domain:gift-ora.online"  # Domain property
+ *
+ * Default property is the URL-prefix property "https://gift-ora.online/"
+ * (trailing slash matters: the API rejects the same host without it).
  *
  * It always runs a live technical preflight (HTTP status, self-canonical,
  * no noindex, present in sitemap.xml, has crawler-visible product links).
@@ -44,7 +48,7 @@ const flag = (f) => args.includes(f);
 const val = (f, d) => { const i = args.indexOf(f); return i !== -1 && args[i + 1] ? args[i + 1] : d; };
 const TIER = val('--tier', null);
 const ALL = flag('--all');
-const SITE = val('--site', 'sc-domain:gift-ora.online');
+const SITE = val('--site', 'https://gift-ora.online/');
 const UA = 'Mozilla/5.0 (compatible; GiftoraIndexMonitor/1.0; +https://gift-ora.online/)';
 const THROTTLE_MS = 250;
 

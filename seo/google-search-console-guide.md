@@ -6,22 +6,25 @@ into files I've prepared.
 
 Total time: ~10 minutes.
 
-## Current status (last checked 2026-10-19)
+## Current status (last checked 2026-12-23)
 
 - [x] Site verified in Search Console (meta tag + `google7700e6aeefbc94c5.html`)
-- [x] `sitemap.xml` generated — **363 URLs** (187 products, 101 city/delivery pages,
-      16 blog pages, 59 category/occasion/guide/policy pages)
+- [x] `sitemap.xml` generated — **368 URLs** (187 products, 101 city/delivery pages,
+      16 blog pages, 64 category/occasion/guide/policy pages)
 - [x] `robots.txt` points to both sitemaps (`sitemap.xml`, `image-sitemap.xml`)
 - [x] `lastmod` refreshed via `apply-seo.js` / `generate-products.js`
-- [x] Live sitemap is byte-identical in URL set to the one on disk (verified 2026-10-19)
+- [x] Live sitemap is byte-identical in URL set to the one on disk (verified 2026-12-23)
 - [x] **Bing Webmaster Tools** — verified via `BingSiteAuth.xml`, sitemap submitted
-- [x] **IndexNow** set up — key hosted, `seo/ping-indexnow.js` pings all URLs
+- [x] **IndexNow** set up — key hosted, `seo/ping-indexnow.js` pings all URLs (368 submitted 2026-12-23)
 - [x] UptimeRobot / Render free tier — **no longer relevant**: the site is now served
       by `nginx/1.18.0 (Ubuntu)` on our own host, so there is no cold-start 503 window
-- [ ] Sitemap submitted in Search Console (Google) — cannot be confirmed from the
-      repo; check GSC -> Sitemaps
-- [ ] Real index status for the 363 URLs — **blocked: no Google API credentials on
-      this machine** (see "Reading real index status" below)
+- [x] Sitemap submitted in Search Console (Google) — lastSubmitted 2026-12-05,
+      lastDownloaded 2026-12-22, 0 errors / 0 warnings
+- [x] Real index status checked via URL Inspection API (service account on the
+      URL-prefix property `https://gift-ora.online/`) on 2026-12-23:
+      **1 indexed (homepage), 156 crawled–not indexed, 210 unknown to Google,
+      1 duplicate canonical (`gift-delivery-chandigarh.html`) of 368**.
+      See `artifacts/indexing-report-2026-12-23.md` (local, gitignored) for the full list.
 
 ### Live technical audit — 2026-10-19
 
@@ -57,15 +60,21 @@ it after any product/page addition, or the lists silently fall behind (they had
 drifted to 226, 169 and 332 URLs respectively before the 2026-10-19 refresh). The
 script is append-only for the tiered list and never writes `sitemap.xml`.
 
-## Reading real index status (needs credentials — not set up yet)
+## Reading real index status (creds configured 2026-12-23)
 
-`node seo/check-indexing.js` runs a live technical preflight on every URL and, if
-`seo/gsc-service-account.json` exists, **also** asks Google directly via the URL
-Inspection API whether each URL is indexed. Without that file it prints
-`GSC creds: not set up - preflight only` and every `gscCoverage`/`gscVerdict`
-stays `null` in `artifacts/indexing-status.json`.
+`node seo/check-indexing.js` runs a live technical preflight on every URL and
+asks Google directly via the URL Inspection API whether each URL is indexed.
+Credentials live in `seo/gsc-service-account.json` (gitignored). Results are
+written to `artifacts/indexing-status.json` (gitignored) so runs can be diffed
+day over day.
 
-To enable it:
+The service account is a member of the **URL-prefix property**
+`https://gift-ora.online/` — the trailing slash matters for the API. That is now
+the default for `check-indexing.js`, `track.js`, `fetch-keywords.js` and the
+generated GSC links. If you ever switch to the Domain property, pass
+`--site "sc-domain:gift-ora.online"` explicitly (or update the default).
+
+To re-create credentials from scratch:
 
 1. Google Cloud Console -> enable the **Google Search Console API**.
 2. IAM & Admin -> Service Accounts -> create one -> **Keys -> Add key -> JSON**.
@@ -75,15 +84,7 @@ To enable it:
    -> paste the key's `client_email` -> permission **Full**.
 
 Then `node seo/check-indexing.js --all`. Quota is 2,000 inspections/day, so all
-363 URLs fit easily. Results are written to `artifacts/indexing-status.json`
-(gitignored) so runs can be diffed day over day.
-
-**Property-type gotcha:** `seo/check-indexing.js` defaults to the *Domain*
-property `sc-domain:gift-ora.online`, and `gsc-inspection-links.md` uses the same
-`resource_id`. Steps 1-5 of this guide create a *URL prefix* property instead. If
-your property is the URL-prefix kind, pass it explicitly:
-`node seo/check-indexing.js --all --site https://gift-ora.online`, otherwise the
-API returns 403.
+368 URLs fit easily (the run takes ~30–35 minutes at Google's ~5s/URL pace).
 
 ---
 

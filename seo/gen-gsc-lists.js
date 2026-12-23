@@ -33,7 +33,7 @@ const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const LIST = path.join(__dirname, 'url-inspection-list.txt');
 const INSPECT_MD = path.join(ROOT, 'gsc-inspection-links.md');
 const BATCHES_MD = path.join(ROOT, '.opencode', 'SEO-URL-BATCHES.md');
-const RESOURCE = 'sc-domain%3Agift-ora.online';
+const RESOURCE = 'https%3A%2F%2Fgift-ora.online%2F';
 const PER_DAY = 15;
 
 const readSitemapUrls = () => {

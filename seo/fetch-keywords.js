@@ -126,10 +126,10 @@ function resolveSite(opts) {
   if (fs.existsSync(KEYWORDS_FILE)) {
     try {
       const kw = JSON.parse(fs.readFileSync(KEYWORDS_FILE, 'utf8'));
-      if (kw.site && kw.site.url) return kw.site.url.replace(/\/$/, '');
+      if (kw.site && kw.site.url) return kw.site.url.replace(/\/?$/, '/');
     } catch (e) { /* fall through to default */ }
   }
-  return 'https://gift-ora.online';
+  return 'https://gift-ora.online/';
 }
 
 function isoDaysAgo(n) {
