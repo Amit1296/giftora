@@ -108,6 +108,9 @@ const RATE_LIMITS = {
   track: { limit: 120, window: RATE_WINDOW_MS },
   admin: { limit: 90, window: RATE_WINDOW_MS },
   login: { limit: 20, window: RATE_WINDOW_MS },
+  // Fake/automated checkout submissions were inflating GA4 purchase events.
+  // Keeps legit retries working while capping order spam per IP.
+  order: { limit: 10, window: 10 * 60 * 1000 },
 };
 const rateBuckets = new Map();
 
@@ -549,7 +552,8 @@ async function handleRequest(req, res) {
 
   if (url.pathname.startsWith("/api/")) {
     let allowed = true;
-    if (url.pathname === "/api/track") allowed = rateLimit("track:" + ip, RATE_LIMITS.track.limit, RATE_LIMITS.track.window);
+    if (url.pathname === "/api/order") allowed = rateLimit("order:" + ip, RATE_LIMITS.order.limit, RATE_LIMITS.order.window);
+    else if (url.pathname === "/api/track") allowed = rateLimit("track:" + ip, RATE_LIMITS.track.limit, RATE_LIMITS.track.window);
     else if (url.pathname === "/api/admin/login") allowed = rateLimit("login:" + ip, RATE_LIMITS.login.limit, RATE_LIMITS.login.window);
     else if (url.pathname.startsWith("/api/admin")) allowed = rateLimit("admin:" + ip, RATE_LIMITS.admin.limit, RATE_LIMITS.admin.window);
     else if (method === "POST" || method === "PUT") allowed = rateLimit("post:" + ip, RATE_LIMITS.post.limit, RATE_LIMITS.post.window);
@@ -2224,7 +2228,7 @@ async function placeOrder(data) {
   const orderData = { name, phone, email, message: customerMessage, address, payment, items, total, deliveryDate: String(data.deliveryDate || "").trim().slice(0, 20), midnightDelivery, midnightFee, paid: isOnline, coupon: cart.coupon ? cart.coupon.code : "", couponDiscount: cart.couponDiscount || 0, senderName, senderPhone, senderCity };
   sendOrderEmail(orderData, orderId);
   if (email) sendCustomerReceipt(orderData, orderId);
-  return { success: true, orderId, total };
+  return { success: true, orderId, total, paid: isOnline, payment };
 }
 
 function sendOrderEmail(order, orderId) {

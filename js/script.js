@@ -1150,19 +1150,24 @@
       const emailNote = document.getElementById("successEmailNote");
       if (emailNote) emailNote.hidden = !email;
       saveOrder({ orderId: String(res.orderId), name: name || "", phone: phone || "", total: payableTotal(), date: new Date().toISOString(), payment, senderName });
-      try {
-        window.gtag && window.gtag("event", "purchase", {
-          currency: "INR",
-          value: Number(payload.total) || 0,
-          transaction_id: "giftora-" + res.orderId,
-          items: items.map((it) => ({
-            item_id: String(it.id),
-            item_name: it.name || "Item",
-            price: Number(it.price) || 0,
-            quantity: Number(it.qty) || 1,
-          })),
-        });
-      } catch (e) {}
+      /* Only verified paid orders count as a GA4 purchase. Pending UPI-QR
+         orders are saved server-side but must not inflate conversions, and
+         value comes from the server-computed res.total, not the client payload. */
+      if (res.paid === true) {
+        try {
+          window.gtag && window.gtag("event", "purchase", {
+            currency: "INR",
+            value: Number(res.total) || 0,
+            transaction_id: "giftora-" + res.orderId,
+            items: items.map((it) => ({
+              item_id: String(it.id),
+              item_name: it.name || "Item",
+              price: Number(it.price) || 0,
+              quantity: Number(it.qty) || 1,
+            })),
+          });
+        } catch (e) {}
+      }
       const waTrack = checkoutSuccess.querySelector(".wa-track");
       if (!waTrack) {
         const a = document.createElement("a");
