@@ -204,6 +204,52 @@ function giftShopNode(site, description) {
   };
 }
 
+/* Merchant listing / organic shopping structured data. The store delivers
+   within India only (INR checkout + Indian pincodes), with free standard
+   delivery and a 24-hour damage/wrong-item return window per refund-policy.html. */
+function shippingDetails(site) {
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0",
+      currency: site.currency || "INR",
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: "IN",
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 1,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: 3,
+        unitCode: "DAY",
+      },
+    },
+  };
+}
+
+function merchantReturnPolicy(site) {
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "IN",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 1,
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/FreeReturn",
+    refundType: "https://schema.org/FullRefund",
+    merchantReturnLink: (site.url || "https://gift-ora.online").replace(/\/$/, "") + "/refund-policy.html",
+  };
+}
+
 function buildJsonLd(page, cfg, site, products) {
   if (cfg.type === "admin") return null;
 
@@ -263,7 +309,14 @@ function buildJsonLd(page, cfg, site, products) {
               "@type": "Product",
               name: p.name,
               image: p.image ? `${site.url.replace(/\/$/, "")}${p.image}` : site.ogImage,
-              offers: { "@type": "Offer", price: String(p.price), priceCurrency: site.currency, availability: "https://schema.org/InStock" },
+              offers: {
+                "@type": "Offer",
+                price: String(p.price),
+                priceCurrency: site.currency,
+                availability: "https://schema.org/InStock",
+                shippingDetails: shippingDetails(site),
+                hasMerchantReturnPolicy: merchantReturnPolicy(site),
+              },
             },
           })),
         };
@@ -472,7 +525,7 @@ function writeSitemap(site, pages, extraUrls = [], sitemapOnly = {}) {
     addUrl(site.url + "/" + file, c.priority, c.changefreq, file);
   }
 
-  const excluded = ["admin.html", "product.html", "404.html", "checkout-preview.html", "banner-template.html", "blog-template.html", "logos/logo-concepts.html", "banner-eggless-bold.html", "banner-eggless-cakes-clean.html", "banner-eggless-cakes-pro.html", "banner-eggless-cakes.html", "banner-eggless-simple.html", "banner-eggless-strong.html", "eggless-cakes-banner.html"];
+  const excluded = ["admin.html", "product.html", "404.html", "checkout-preview.html", "banner-template.html", "blog-template.html", "logos/logo-concepts.html", "banner-eggless-bold.html", "banner-eggless-cakes-clean.html", "banner-eggless-cakes-pro.html", "banner-eggless-cakes.html", "banner-eggless-simple.html", "banner-eggless-strong.html", "eggless-cakes-banner.html", "banner-eggless-cake-preview.html"];
   // Only root-level *.html and the products/ directory may appear in the
   // sitemap. Any other folder (a separate project dropped into the repo,
   // uploads, previews, ...) is rejected by construction so a foreign page can
@@ -638,6 +691,6 @@ function apply() {
   console.log("Done. Re-run this script any time after editing seo/keywords.json.");
 }
 
-module.exports = { apply, buildJsonLd, loadConfig, loadProducts, esc, writeRobots, writeSitemap, todayIso, injectCookieConsent, injectCookieSettingsLink };
+module.exports = { apply, buildJsonLd, shippingDetails, merchantReturnPolicy, loadConfig, loadProducts, esc, writeRobots, writeSitemap, todayIso, injectCookieConsent, injectCookieSettingsLink };
 
 if (require.main === module) apply();

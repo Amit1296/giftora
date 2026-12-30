@@ -574,9 +574,20 @@ function rebuildFooterList(cities) {
     const indent = liMatch ? liMatch[1] : '\t\t\t\t\t';
     const prefixMatch = inner.match(/<li[^>]*>\s*<a href="((?:\.\.\/)?)gift-delivery-/);
     const prefix = prefixMatch ? prefixMatch[1] : '';
-    const hub = /<li class="hub">/.test(inner) ? `<li class="hub"><a href="${prefix}gift-delivery-india.html">All India</a></li>` : '';
+    const hub = /<li class="hub">/.test(inner) ? `<li class="hub"><a href="${prefix}gift-delivery-india.html">All 100+ cities</a></li>` : '';
+    // Only the top cities stay in the sitewide footer; the complete directory
+    // lives on gift-delivery-india.html (and is searched client-side via
+    // js/footer.js), so every page does not link all 100 city pages.
+    const TOP_FOOTER_CITIES = [
+      ["delhi", "Delhi"], ["delhi-ncr", "Delhi NCR"], ["noida", "Noida"],
+      ["gurugram", "Gurugram"], ["faridabad", "Faridabad"], ["ghaziabad", "Ghaziabad"],
+      ["mumbai", "Mumbai"], ["bengaluru", "Bengaluru"], ["chennai", "Chennai"],
+      ["kolkata", "Kolkata"], ["hyderabad", "Hyderabad"], ["pune", "Pune"],
+      ["ahmedabad", "Ahmedabad"], ["jaipur", "Jaipur"], ["lucknow", "Lucknow"],
+      ["chandigarh", "Chandigarh"],
+    ];
     const list = [hub].concat(
-      cities.map((c) => `${indent}<li><a href="${prefix}gift-delivery-${c.slug}.html">${esc(c.name)}</a></li>`)
+      TOP_FOOTER_CITIES.map(([slug, name]) => `${indent}<li><a href="${prefix}gift-delivery-${slug}.html">${esc(name)}</a></li>`)
     ).filter(Boolean).join(eol);
     const next = html.replace(re, `${open}${eol}${list}${eol}${indent.slice(0, -1)}</ul>`);
     if (next !== html) {

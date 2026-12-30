@@ -23,6 +23,8 @@
 const fs = require("fs");
 const path = require("path");
 const apply = require("./apply-seo");
+const rp = require("./render-product");
+const { readStaticProductKeywords } = require("./product-keywords");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC_PAGE = path.join(ROOT, "clothes.html");
@@ -59,131 +61,6 @@ const CATEGORY_META = {
   "chocolate bouquets": { name: "Chocolate Bouquets", file: "chocolate-bouquets.html" },
   "snack bouquets": { name: "Snack Bouquets", file: "snack-bouquets.html" },
   "dry fruit hampers": { name: "Dry Fruit Hampers", file: "dry-fruit-hampers.html" },
-};
-
-// Product-specific long-tail keywords, keyed by product id (js/products.js).
-// These replace the generic "buy <category> online" keywords on the product page.
-const PRODUCT_KEYWORDS = {
-  9: [
-    "red rose bouquet price online",
-    "send red roses to Delhi same day",
-    "romantic rose bouquet for girlfriend",
-    "fresh red roses delivery India",
-    "rose bouquet under 1000",
-    "anniversary rose delivery online",
-    "red roses birthday gift",
-    "buy fresh red rose bouquet",
-  ],
-  10: [
-    "sunflower bouquet price India",
-    "send sunflowers to Delhi",
-    "sunflower bunch 12 stems",
-    "sunflower delivery online India",
-    "cheerful sunflower gift bouquet",
-    "sunflowers under 1000",
-    "buy sunflower bouquet online",
-    "sunflower gift same day delivery",
-  ],
-  11: [
-    "tulip bouquet online price",
-    "send tulips to India",
-    "hand tied tulip bouquet delivery",
-    "tulip flower delivery Delhi",
-    "premium tulip bouquet gift",
-    "tulips for anniversary",
-    "buy tulip bouquet online India",
-    "tulip bouquet same day delivery",
-  ],
-  12: [
-    "orchid plant online India",
-    "orchid in ceramic pot price",
-    "send orchid plant as gift",
-    "orchid planter delivery Delhi",
-    "orchid plant gift for housewarming",
-    "buy orchid plant online",
-    "orchid same day delivery",
-    "ceramic pot orchid plant price",
-  ],
-  13: [
-    "chocolate truffle cake 1kg price",
-    "order chocolate cake online India",
-    "best chocolate truffle cake online",
-    "chocolate cake same day delivery Delhi",
-    "birthday chocolate cake 1kg",
-    "eggless chocolate truffle cake online",
-    "send chocolate cake to Delhi",
-    "buy chocolate truffle cake 1kg",
-  ],
-  14: [
-    "vanilla birthday cake price",
-    "plain vanilla cake online India",
-    "eggless vanilla cake 1kg",
-    "vanilla birthday cake same day delivery",
-    "order vanilla cake online Delhi",
-    "best vanilla cake under 1000",
-    "classic vanilla cake for birthday",
-    "buy vanilla birthday cake online",
-  ],
-  15: [
-    "red velvet cake 1kg price",
-    "order red velvet cake online",
-    "red velvet birthday cake delivery Delhi",
-    "best red velvet cake India",
-    "red velvet celebration cake same day",
-    "send red velvet cake online",
-    "red velvet cake for anniversary",
-    "buy red velvet cake 1kg",
-  ],
-  16: [
-    "strawberry cream cake price 1kg",
-    "order strawberry cake online India",
-    "strawberry cake birthday delivery",
-    "fresh strawberry cake same day Delhi",
-    "best strawberry cake under 1500",
-    "strawberry cream cake for kids birthday",
-    "send strawberry cake online",
-    "buy strawberry cream cake 1kg",
-  ],
-  25: [
-    "money plant online price",
-    "money plant in ceramic pot delivery",
-    "buy money plant online Delhi",
-    "money plant gift for housewarming",
-    "money plant same day delivery",
-    "lucky money plant for home",
-    "money plant in pot under 500",
-    "buy money plant online India",
-  ],
-  26: [
-    "lucky bamboo plant price online",
-    "buy lucky bamboo plant India",
-    "lucky bamboo gift for office",
-    "feng shui lucky bamboo plant",
-    "lucky bamboo delivery Delhi",
-    "lucky bamboo under 1000",
-    "lucky bamboo plant same day",
-    "buy lucky bamboo online",
-  ],
-  27: [
-    "snake plant online price",
-    "buy snake plant online India",
-    "snake plant in decor pot delivery",
-    "air purifying snake plant gift",
-    "snake plant bedroom plant online",
-    "snake plant same day delivery",
-    "snake plant under 1000",
-    "buy snake plant in pot online",
-  ],
-  28: [
-    "peace lily plant online price",
-    "buy peace lily plant India",
-    "peace lily in bloom pot delivery",
-    "flowering plant gift for home",
-    "peace lily air purifying plant",
-    "peace lily delivery Delhi",
-    "peace lily plant same day",
-    "buy peace lily online",
-  ],
 };
 
 const SELF_HOSTED_FONTS_CSS = (() => {
@@ -343,30 +220,23 @@ function buildMeta(product, slug, catMeta, site, description) {
   const url = `${site.url}/products/${slug}.html`;
   const draft = isDraft(product);
   const title = titleFor(product.name, draft);
-  const custom = PRODUCT_KEYWORDS[product.id];
-  const keywords = keywordList(custom && custom.length
-    ? custom
+  const existing = readStaticProductKeywords(product, slug);
+  const keywords = keywordList(existing && existing.length
+    ? existing
     : draft
       ? [
         product.name,
         `${product.name} online`,
         `${product.name} coming soon`,
-        `${catMeta.name} gifts`,
-        "online gift shop India",
-        "gift delivery India",
       ]
       : [
         product.name,
         `${product.name} online`,
-        `buy ${catMeta.name} online`,
-        `${catMeta.name} gifts`,
         `${product.name} price`,
-        `same day ${catMeta.name} delivery`,
-        "online gift shop India",
-        "gift delivery India",
       ]);
   const lines = [
     "<!-- SEO-BLOCK-START -->",
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
     `<meta name="keywords" content="${esc(keywords.join(", "))}">`,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:site_name" content="${site.name}">`,
@@ -615,6 +485,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
         const availability = typeof product.stock === "number" && product.stock <= 0
           ? "https://schema.org/OutOfStock"
           : "https://schema.org/InStock";
+        const shippingDetails = apply.shippingDetails(site);
+        const hasMerchantReturnPolicy = apply.merchantReturnPolicy(site);
         if (hasSizePrices(product) && product.sizes.length) {
           const perSize = product.sizes.map((s) => ({
             "@type": "Offer",
@@ -624,6 +496,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
             availability,
             itemCondition: "https://schema.org/NewCondition",
             url,
+            shippingDetails,
+            hasMerchantReturnPolicy,
           }));
           const prices = product.sizes.map((s) => basePriceOf(product, s));
           return {
@@ -632,6 +506,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
             highPrice: String(Math.max.apply(null, prices)),
             priceCurrency: site.currency,
             availability,
+            shippingDetails,
+            hasMerchantReturnPolicy,
             offers: perSize,
           };
         }
@@ -642,6 +518,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
           availability,
           itemCondition: "https://schema.org/NewCondition",
           url,
+          shippingDetails,
+          hasMerchantReturnPolicy,
         };
       })(),
       ...(aggregateRating ? { aggregateRating } : {}),
@@ -786,7 +664,7 @@ function productBody(product, slug, catMeta, site, products, faqs) {
           <span class="price" id="detailPrice">${displayPrice(product, basePriceOf(product, startSize))}</span>${oldPrice}
         </div>
         ${stockLine}
-        <p class="product-detail-desc">${esc(product.description || productDescription(product, site))}</p>
+        ${rp.productParagraphs(product, site).map((p) => `<p class="product-detail-desc">${esc(p)}</p>`).join("\n        ")}
         ${sizeSelector}
         <div class="product-detail-actions">
           ${draft ? "" : `<div class="qty-selector" data-id="${product.id}">
@@ -911,8 +789,8 @@ function pageScript(product) {
 }
 
 function buildPage(product, slug, catMeta, site, chrome, products) {
-  const description = productDescription(product, site);
-  const metaDescription = fit(description, 160);
+  const description = rp.productDescription(product, site);
+  const metaDescription = rp.buildMetaDescription(product, rp.cleanCatalogText(product.description), site);
   const faqs = faqEntries(product);
   const meta = buildMeta(product, slug, catMeta, site, metaDescription);
   const jsonLd = JSON.stringify(buildJsonLd(product, slug, catMeta, site, description, faqs), null, 2);

@@ -1,6 +1,7 @@
 ﻿const fs = require("fs");
 const path = require("path");
 const apply = require("./apply-seo");
+const { readStaticProductKeywords } = require("./product-keywords");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC_PAGE = path.join(ROOT, "clothes.html");
@@ -34,20 +35,6 @@ const CATEGORY_META = {
   "chocolate bouquets": { name: "Chocolate Bouquets", file: "chocolate-bouquets.html" },
   "snack bouquets": { name: "Snack Bouquets", file: "snack-bouquets.html" },
   "dry fruit hampers": { name: "Dry Fruit Hampers", file: "dry-fruit-hampers.html" },
-};
-
-const PRODUCT_KEYWORDS = {
-  9: ["red rose bouquet price online", "send red roses to Delhi same day", "romantic rose bouquet for girlfriend", "fresh red roses delivery India", "rose bouquet under 1000", "anniversary rose delivery online", "red roses birthday gift", "buy fresh red rose bouquet"],
-  10: ["sunflower bouquet price India", "send sunflowers to Delhi", "sunflower bunch 12 stems", "sunflower delivery online India", "cheerful sunflower gift bouquet", "sunflowers under 1000", "buy sunflower bouquet online", "sunflower gift same day delivery"],
-  11: ["tulip bouquet online price", "send tulips to India", "hand tied tulip bouquet delivery", "tulip flower delivery Delhi", "premium tulip bouquet gift", "tulips for anniversary", "buy tulip bouquet online India", "tulip bouquet same day delivery"],
-  12: ["orchid plant online India", "orchid in ceramic pot price", "send orchid plant as gift", "orchid planter delivery Delhi", "orchid plant gift for housewarming", "buy orchid plant online", "orchid same day delivery", "ceramic pot orchid plant price"],
-  13: ["chocolate truffle cake 1kg price", "order chocolate cake online India", "best chocolate truffle cake online", "chocolate cake same day delivery Delhi", "birthday chocolate cake 1kg", "eggless chocolate truffle cake online", "send chocolate cake to Delhi", "buy chocolate truffle cake 1kg"],
-  14: ["vanilla birthday cake price", "plain vanilla cake online India", "eggless vanilla cake 1kg", "vanilla birthday cake same day delivery", "order vanilla cake online Delhi", "best vanilla cake under 1000", "classic vanilla cake for birthday", "buy vanilla birthday cake online"],
-  15: ["red velvet cake 1kg price", "order red velvet cake online", "red velvet birthday cake delivery Delhi", "best red velvet cake India", "red velvet celebration cake same day", "send red velvet cake online", "red velvet cake under 1000", "buy red velvet cake 1kg"],
-  25: ["money plant in pot online India", "buy money plant online", "lucky money plant gift", "money plant delivery Delhi", "money plant for office desk", "low maintenance indoor plant gift", "money plant under 500", "money plant in pot under 500", "buy money plant online India"],
-  26: ["lucky bamboo plant price online", "buy lucky bamboo plant India", "lucky bamboo gift for office", "feng shui lucky bamboo plant", "lucky bamboo delivery Delhi", "lucky bamboo under 1000", "lucky bamboo plant same day", "buy lucky bamboo online"],
-  27: ["snake plant online price", "buy snake plant online India", "snake plant in decor pot delivery", "air purifying snake plant gift", "snake plant bedroom plant online", "snake plant same day delivery", "snake plant under 1000", "buy snake plant in pot online"],
-  28: ["peace lily plant online price", "buy peace lily plant India", "peace lily in bloom pot delivery", "flowering plant gift for home", "peace lily air purifying plant", "peace lily delivery Delhi", "peace lily plant same day", "buy peace lily online"],
 };
 
 const SELF_HOSTED_FONTS_CSS = (() => {
@@ -225,30 +212,23 @@ function buildMeta(product, slug, catMeta, site, description) {
   const url = `${site.url}/products/${slug}.html`;
   const draft = isDraft(product);
   const title = titleFor(product.name, draft);
-  const custom = PRODUCT_KEYWORDS[product.id];
-  const keywords = keywordList(custom && custom.length
-    ? custom
+  const existing = readStaticProductKeywords(product, slug);
+  const keywords = keywordList(existing && existing.length
+    ? existing
     : draft
       ? [
         product.name,
         `${product.name} online`,
         `${product.name} coming soon`,
-        `${catMeta.name} gifts`,
-        "online gift shop India",
-        "gift delivery India",
       ]
       : [
         product.name,
         `${product.name} online`,
-        `buy ${catMeta.name} online`,
-        `${catMeta.name} gifts`,
         `${product.name} price`,
-        `same day ${catMeta.name} delivery`,
-        "online gift shop India",
-        "gift delivery India",
       ]);
   const lines = [
     "<!-- SEO-BLOCK-START -->",
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
     `<meta name="keywords" content="${esc(keywords.join(", "))}">`,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:site_name" content="${site.name}">`,
@@ -446,6 +426,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
           ? "https://schema.org/OutOfStock"
           : "https://schema.org/InStock";
         const priceValidUntil = "2027-01-01";
+        const shippingDetails = apply.shippingDetails(site);
+        const hasMerchantReturnPolicy = apply.merchantReturnPolicy(site);
         if (hasSizePrices(product) && product.sizes.length) {
           const perSize = product.sizes.map((s) => ({
             "@type": "Offer",
@@ -455,6 +437,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
             availability,
             itemCondition: "https://schema.org/NewCondition",
             url,
+            shippingDetails,
+            hasMerchantReturnPolicy,
           }));
           const prices = product.sizes.map((s) => basePriceOf(product, s));
           return {
@@ -464,6 +448,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
             priceCurrency: site.currency,
             availability,
             priceValidUntil,
+            shippingDetails,
+            hasMerchantReturnPolicy,
             offers: perSize,
           };
         }
@@ -475,6 +461,8 @@ function buildJsonLd(product, slug, catMeta, site, description, faqs) {
           itemCondition: "https://schema.org/NewCondition",
           priceValidUntil,
           url,
+          shippingDetails,
+          hasMerchantReturnPolicy,
         };
       })(),
       ...(aggregateRating ? { aggregateRating } : {}),
@@ -864,4 +852,12 @@ function renderProductPage(product, products, site) {
   return versionProductScripts(buildPage(product, slug, catMeta, site, chrome, products));
 }
 
-module.exports = { renderProductPage, slugifyName, CATEGORY_META };
+module.exports = {
+  renderProductPage,
+  slugifyName,
+  CATEGORY_META,
+  cleanCatalogText,
+  buildMetaDescription,
+  productParagraphs,
+  productDescription,
+};
